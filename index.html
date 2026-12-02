@@ -474,7 +474,34 @@ button:disabled {
     border-radius: 8px;
     border: 1px solid #ded1bc;
 }
-/* ... existing code ... -->
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+#quiz-result {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+a {
+    color: #235b78;
+}
+
+footer {
+    background: #172b3a;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer a {
+    color: #e9c98f;
+}
+
 @media (max-width: 600px) {
     nav {
         position: static;
@@ -976,22 +1003,21 @@ button:disabled {
         question: What does it truly mean to be free?
     </div>
 </section>
-
-<!-- ===== INTERACTIVE MARIO-STYLE PLATFORMER SECTION ===== -->
+<!-- ===== INTERACTIVE SIDE-SCROLLING ACTION PLATFORMER SECTION ===== -->
 <section id="game">
-    <h2>Two Roads To Freedom: Platformer Adventure</h2>
+    <h2>Two Roads To Freedom: Historical Action Platformer</h2>
     <p>
-        Run, jump, stomp enemies, smash <strong>?</strong> blocks for power-ups, and capture the flagpole in this
-        classic side-scrolling adventure! Choose to lead <strong>George Washington's Continental Army</strong>
-        or walk with <strong>Moses in the Exodus</strong>.
+        Run, leap across treacherous terrain, battle diverse historical enemies, bump open
+        <strong>Supply Crates</strong> &amp; <strong>Relic Chests</strong> for armaments, and defeat
+        commanding <strong>End-of-Stage Bosses</strong> before raising the banner of freedom!
     </p>
 
     <div class="game-container" id="game-app">
         <!-- Top Commendations & Sound Bar -->
         <div class="game-top-bar">
             <div>
-                <strong>🍄 Retro Adventure Mode</strong>
-                <div style="font-size: 0.85rem; color: #d8cbb6;">Clear all 3 worlds in both campaigns to earn Master Historian!</div>
+                <strong>⚔️ Two Roads Action Adventure</strong>
+                <div style="font-size: 0.85rem; color: #d8cbb6;">Defeat all 6 Bosses across both campaigns to earn Master Historian!</div>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                 <div class="badge-shelf" id="badge-shelf">
@@ -1008,9 +1034,10 @@ button:disabled {
         <!-- SCREEN 1: CAMPAIGN SELECTOR -->
         <div id="screen-select">
             <h3 style="margin-top: 0; text-align: center;">Choose Your Hero &amp; Campaign</h3>
-            <p style="text-align: center; max-width: 720px; margin: 0 auto 16px;">
-                Jump on enemies to defeat them, bump <strong>?</strong> blocks from underneath for Liberty Coins &amp;
-                <strong>Power-Ups</strong> (Musket Shot / Staff of Light), and reach the Goal Flag!
+            <p style="text-align: center; max-width: 750px; margin: 0 auto 16px;">
+                Stomp foes from above, bump <strong>Continental Supply Crates (★)</strong> or
+                <strong>Covenant Relic Chests (✦)</strong> from underneath to unlock ranged attacks,
+                watch out for crumbling ledges &amp; hazards, and defeat each level's Boss!
             </p>
 
             <div class="mode-selector-grid">
@@ -1019,12 +1046,12 @@ button:disabled {
                         <div class="mode-icon">🇺🇸</div>
                         <h4>George Washington: Road to Independence</h4>
                         <p style="font-size: 0.95rem;">
-                            Lead the Continental Army across 3 classic side-scrolling stages:
+                            Battle Redcoats, Grenadiers, Dragoons, Cannoneers &amp; Sharpshooters across 3 extended stages:
                         </p>
                         <ul class="chapter-preview-list">
-                            <li><strong>World 1-1: Lexington &amp; Concord</strong> — Stomp Redcoats &amp; grab Musket Power-Ups</li>
-                            <li><strong>World 1-2: Frozen Delaware River</strong> — Leap across moving ice floes &amp; dodge cannonballs</li>
-                            <li><strong>World 1-3: Siege of Yorktown</strong> — Defeat Cornwallis's Siege Cannon Boss!</li>
+                            <li><strong>Stage 1-1: Lexington &amp; Concord</strong> — Boss: <em>Major Pitcairn</em> (Musket Volleys &amp; Bayonet Charge)</li>
+                            <li><strong>Stage 1-2: Crossing the Frozen Delaware</strong> — Boss: <em>Colonel Rall</em> (Armored Hessian Grenadier)</li>
+                            <li><strong>Stage 1-3: Siege of Yorktown</strong> — Final Boss: <em>Gen. Lord Cornwallis</em> (Multi-Phase Mortar &amp; Saber)</li>
                         </ul>
                     </div>
                     <button type="button" onclick="startCampaign('revolution')">▶ Play Washington's Campaign</button>
@@ -1035,12 +1062,12 @@ button:disabled {
                         <div class="mode-icon">🏜️</div>
                         <h4>Moses: The Exodus Journey</h4>
                         <p style="font-size: 0.95rem;">
-                            Guide the Israelites from Egypt to Mount Sinai across 3 side-scrolling stages:
+                            Outmaneuver Taskmasters, Royal Archers, War Chariots, Scorpions &amp; Sentinels across 3 extended stages:
                         </p>
                         <ul class="chapter-preview-list">
-                            <li><strong>World 2-1: Escape from Egypt</strong> — Pyramid ruins, Manna ?-blocks &amp; Staff Power-Ups</li>
-                            <li><strong>World 2-2: Parting of the Red Sea</strong> — Sprint between towering walls of parted water</li>
-                            <li><strong>World 2-3: Ascent of Mount Sinai</strong> — Climb rocky cliffs &amp; claim the Covenant Tablets!</li>
+                            <li><strong>Stage 2-1: Escape from Egypt</strong> — Boss: <em>Chief Taskmaster</em> (Whip Shockwaves &amp; Chariot Call)</li>
+                            <li><strong>Stage 2-2: Parting of the Red Sea</strong> — Boss: <em>Captain of Pharaoh's Chariots</em> (Seabed Charges)</li>
+                            <li><strong>Stage 2-3: Ascent of Mount Sinai</strong> — Final Boss: <em>Desert Colossus</em> (Multi-Phase Slams &amp; Fire Pillars)</li>
                         </ul>
                     </div>
                     <button type="button" onclick="startCampaign('exodus')">▶ Play Moses's Campaign</button>
@@ -1051,27 +1078,27 @@ button:disabled {
         <!-- SCREEN 2: ACTIVE PLATFORMER ARENA -->
         <div id="screen-play" class="hidden">
             <div class="arcade-cabinet">
-                <!-- Classic Mario-Style Top HUD -->
+                <!-- Top HUD -->
                 <div class="mario-hud">
                     <div class="hud-item">
                         <span class="hud-label" id="hud-hero-name">WASHINGTON</span>
                         <span id="hud-score">000000</span>
                     </div>
                     <div class="hud-item">
-                        <span class="hud-label" id="hud-collect-label">COINS</span>
-                        <span id="hud-coins">🪙 x00</span>
+                        <span class="hud-label" id="hud-collect-label">STARS</span>
+                        <span id="hud-coins">⭐ x00</span>
                     </div>
                     <div class="hud-item">
-                        <span class="hud-label">WORLD</span>
+                        <span class="hud-label">STAGE</span>
                         <span id="hud-world">1-1</span>
                     </div>
                     <div class="hud-item">
-                        <span class="hud-label">POWER</span>
-                        <span id="hud-power">NORMAL</span>
+                        <span class="hud-label">ARMAMENT</span>
+                        <span id="hud-power">STANDARD</span>
                     </div>
                     <div class="hud-item">
-                        <span class="hud-label">LIVES</span>
-                        <span id="hud-lives">❤️ x3</span>
+                        <span class="hud-label">RESOLVE</span>
+                        <span id="hud-lives">❤️ x4</span>
                     </div>
                 </div>
 
@@ -1080,7 +1107,7 @@ button:disabled {
 
                 <!-- Desktop Controls Hint & Quick Menu -->
                 <div class="controls-strip">
-                    <span><strong>Controls:</strong> ◀/▶ or A/D = Run | SPACE / W / ▲ = Jump | F / Z / Shift = Fire Power | R = Restart Stage</span>
+                    <span><strong>Controls:</strong> ◀/▶ or A/D = Run | SPACE / W / ▲ = Jump | F / Z / Shift = Fire | R = Restart Stage</span>
                     <button type="button" style="margin: 0; padding: 6px 12px; font-size: 0.82rem; background: #6c757d;" onclick="returnToMenu()">
                         ← Change Hero
                     </button>
@@ -1107,7 +1134,7 @@ button:disabled {
                     <strong>📚 Historical Connection:</strong> <span id="banner-insight"></span>
                 </div>
                 <div style="margin-top: 12px;">
-                    <button type="button" id="btn-banner-next" onclick="handleBannerNext()">Next World →</button>
+                    <button type="button" id="btn-banner-next">Next Stage →</button>
                 </div>
             </div>
         </div>
@@ -1311,8 +1338,10 @@ const SFX = {
     jump: () => playTone(260, "square", 0.16, 0.1, 560),
     coin: () => { playTone(987, "sine", 0.08, 0.12); setTimeout(() => playTone(1318, "sine", 0.2, 0.12), 75); },
     stomp: () => playTone(180, "triangle", 0.14, 0.15, 70),
+    armorClank: () => playTone(440, "square", 0.09, 0.12, 320),
     powerup: () => { [330, 392, 659, 523, 587, 784].forEach((f, i) => setTimeout(() => playTone(f, "square", 0.11, 0.1), i * 65)); },
     fire: () => playTone(720, "sawtooth", 0.11, 0.1, 210),
+    bossRoar: () => playTone(130, "sawtooth", 0.35, 0.15, 55),
     hurt: () => playTone(220, "sawtooth", 0.3, 0.14, 65),
     win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, "square", 0.18, 0.12), i * 110)); }
 };
@@ -1322,7 +1351,7 @@ function toggleSound() {
     document.getElementById("btn-sound-toggle").textContent = soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
 }
 
-// ===== PLATFORMER LEVEL DESIGNS (6 HANDCRAFTED MARIO-STYLE STAGES) =====
+// ===== EXTENDED, CHALLENGING PLATFORMER LEVELS (4,700px - 5,400px WIDE) =====
 const PLATFORMER_CAMPAIGNS = {
     revolution: {
         heroName: "WASHINGTON",
@@ -1331,121 +1360,205 @@ const PLATFORMER_CAMPAIGNS = {
         levels: [
             {
                 world: "1-1",
-                title: "World 1-1: Lexington & Concord",
+                title: "Stage 1-1: Lexington & Concord",
                 theme: "grass",
-                length: 3400,
-                insight: "In April 1775, colonial militia stood their ground at Lexington and Concord, igniting the American Revolutionary War.",
+                length: 4800,
+                insight: "In April 1775, colonial militia stood their ground against British regulars at Lexington and Concord, igniting the Revolutionary War.",
                 platforms: [
-                    // Ground segments with gaps
-                    { x: 0, y: 340, w: 950, h: 60, type: "ground" },
-                    { x: 1040, y: 340, w: 820, h: 60, type: "ground" },
-                    { x: 1960, y: 340, w: 1440, h: 60, type: "ground" },
-                    // Classic Mario-style Brick & '?' Blocks
-                    { x: 260, y: 230, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    { x: 380, y: 230, w: 40, h: 40, type: "brick" },
-                    { x: 420, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    { x: 460, y: 230, w: 40, h: 40, type: "brick" },
-                    { x: 420, y: 135, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    // Stone walls / pipes
-                    { x: 640, y: 280, w: 55, h: 60, type: "pipe" },
-                    { x: 820, y: 250, w: 55, h: 90, type: "pipe" },
-                    // Elevated steps after gap
-                    { x: 1180, y: 245, w: 40, h: 40, type: "brick" },
-                    { x: 1220, y: 245, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    { x: 1260, y: 245, w: 40, h: 40, type: "brick" },
-                    { x: 1460, y: 195, w: 160, h: 24, type: "stone" },
-                    { x: 1520, y: 115, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    // Staircase before flagpole
-                    { x: 2250, y: 260, w: 120, h: 24, type: "stone" },
-                    { x: 2450, y: 210, w: 120, h: 24, type: "stone" },
-                    { x: 2780, y: 300, w: 45, h: 40, type: "stone" },
-                    { x: 2825, y: 260, w: 45, h: 80, type: "stone" },
-                    { x: 2870, y: 220, w: 45, h: 120, type: "stone" },
-                    { x: 2915, y: 180, w: 45, h: 160, type: "stone" }
+                    // Multi-segment ground with pits
+                    { x: 0, y: 340, w: 860, h: 60, type: "ground" },
+                    { x: 960, y: 340, w: 780, h: 60, type: "ground" },
+                    { x: 1860, y: 340, w: 920, h: 60, type: "ground" },
+                    { x: 2900, y: 340, w: 680, h: 60, type: "ground" },
+                    { x: 3680, y: 340, w: 1120, h: 60, type: "ground" },
+
+                    // Continental Supply Crates ('crate') & Timber Barricades ('timber')
+                    { x: 240, y: 230, w: 40, h: 40, type: "crate", reward: "coin" },
+                    { x: 360, y: 230, w: 40, h: 40, type: "timber" },
+                    { x: 400, y: 230, w: 40, h: 40, type: "crate", reward: "powerup" },
+                    { x: 440, y: 230, w: 40, h: 40, type: "timber" },
+                    { x: 400, y: 130, w: 40, h: 40, type: "crate", reward: "coin" },
+
+                    // Stone walls & elevated sniper nests
+                    { x: 620, y: 275, w: 55, h: 65, type: "wall" },
+                    { x: 1120, y: 245, w: 150, h: 22, type: "stone" },
+                    { x: 1350, y: 185, w: 160, h: 22, type: "stone" },
+                    { x: 1410, y: 100, w: 40, h: 40, type: "crate", reward: "powerup" },
+
+                    // Crumbling wooden bridges over chasm
+                    { x: 1755, y: 285, w: 90, h: 20, type: "crumble" },
+                    { x: 2040, y: 245, w: 40, h: 40, type: "crate", reward: "coin" },
+                    { x: 2220, y: 220, w: 170, h: 22, type: "stone" },
+                    { x: 2480, y: 165, w: 160, h: 22, type: "stone" },
+                    { x: 2540, y: 85, w: 40, h: 40, type: "crate", reward: "powerup" },
+
+                    // Moving patrol platform & canyon
+                    { x: 2790, y: 280, w: 95, h: 20, type: "moving", moveY: 42, speed: 1.9 },
+                    { x: 3120, y: 255, w: 140, h: 22, type: "stone" },
+                    { x: 3340, y: 205, w: 140, h: 22, type: "stone" },
+                    { x: 3590, y: 265, w: 80, h: 20, type: "crumble" },
+
+                    // Boss Arena Upper Ledges (Pitcairn's Ridge)
+                    { x: 3880, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4220, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4050, y: 155, w: 40, h: 40, type: "crate", reward: "powerup" }
+                ],
+                hazards: [
+                    { x: 760, y: 326, w: 60, h: 14, type: "spikes" },
+                    { x: 1560, y: 326, w: 75, h: 14, type: "spikes" },
+                    { x: 2340, y: 326, w: 90, h: 14, type: "spikes" },
+                    { x: 3220, y: 326, w: 75, h: 14, type: "spikes" }
                 ],
                 enemies: [
-                    { x: 520, y: 304, minX: 340, maxX: 620, vx: -75, type: "redcoat" },
-                    { x: 740, y: 304, minX: 700, maxX: 805, vx: 65, type: "redcoat" },
-                    { x: 1320, y: 304, minX: 1120, maxX: 1550, vx: -85, type: "redcoat" },
-                    { x: 1700, y: 304, minX: 1550, maxX: 1830, vx: 80, type: "redcoat" },
-                    { x: 2150, y: 304, minX: 2000, maxX: 2400, vx: -90, type: "redcoat" },
-                    { x: 2560, y: 304, minX: 2400, maxX: 2740, vx: -95, type: "redcoat" }
+                    { x: 500, y: 304, minX: 320, maxX: 610, vx: -85, type: "redcoat", hp: 1 },
+                    { x: 1080, y: 304, minX: 980, maxX: 1450, vx: -95, type: "redcoat", hp: 1 },
+                    { x: 1390, y: 149, minX: 1355, maxX: 1495, vx: 0, type: "sharpshooter", hp: 1 },
+                    { x: 1980, y: 304, minX: 1880, maxX: 2280, vx: -100, type: "grenadier", hp: 2 },
+                    { x: 2520, y: 129, minX: 2485, maxX: 2625, vx: 0, type: "sharpshooter", hp: 1 },
+                    { x: 2720, y: 304, minX: 2460, maxX: 2770, vx: -110, type: "dragoon", hp: 1 },
+                    { x: 3060, y: 304, minX: 2920, maxX: 3200, vx: 0, type: "cannoneer", hp: 2 },
+                    { x: 3480, y: 304, minX: 3320, maxX: 3560, vx: -105, type: "grenadier", hp: 2 },
+                    // Stage 1-1 Boss: Major John Pitcairn
+                    {
+                        x: 4320, y: 280, minX: 3820, maxX: 4440, vx: -125,
+                        type: "boss", bossId: "pitcairn", hp: 8, maxHp: 8, name: "MAJOR PITCAIRN"
+                    }
                 ],
                 coins: [
-                    { x: 300, y: 180 }, { x: 340, y: 180 }, { x: 980, y: 230 }, { x: 1010, y: 230 },
-                    { x: 1480, y: 155 }, { x: 1520, y: 155 }, { x: 1560, y: 155 },
-                    { x: 2270, y: 215 }, { x: 2310, y: 215 }, { x: 2470, y: 165 }, { x: 2510, y: 165 }
+                    { x: 280, y: 180 }, { x: 320, y: 180 }, { x: 900, y: 220 }, { x: 930, y: 220 },
+                    { x: 1160, y: 205 }, { x: 1210, y: 205 }, { x: 1790, y: 235 },
+                    { x: 2260, y: 180 }, { x: 2310, y: 180 }, { x: 3160, y: 215 }, { x: 3380, y: 165 },
+                    { x: 3920, y: 200 }, { x: 4260, y: 200 }
                 ],
-                flagX: 3140
+                flagX: 4620
             },
             {
                 world: "1-2",
-                title: "World 1-2: Crossing the Frozen Delaware",
+                title: "Stage 1-2: Crossing the Frozen Delaware",
                 theme: "winter",
-                length: 3500,
-                insight: "On December 25–26, 1776, Washington led the Continental Army across the icy Delaware River to launch a surprise attack on Trenton.",
+                length: 5100,
+                insight: "On the stormy night of December 25, 1776, Washington crossed the ice-choked Delaware River and defeated Colonel Rall's Hessian garrison at Trenton.",
                 platforms: [
-                    { x: 0, y: 340, w: 520, h: 60, type: "snow" },
-                    // Moving & floating ice floes across the river
-                    { x: 600, y: 300, w: 130, h: 24, type: "ice", moveX: 55, speed: 1.6 },
-                    { x: 840, y: 255, w: 130, h: 24, type: "ice", moveY: 35, speed: 1.8 },
-                    { x: 1080, y: 280, w: 140, h: 24, type: "ice", moveX: 65, speed: 1.5 },
-                    // Mid-river island
-                    { x: 1340, y: 340, w: 680, h: 60, type: "snow" },
-                    { x: 1480, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    { x: 1520, y: 230, w: 40, h: 40, type: "brick" },
-                    { x: 1560, y: 230, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    { x: 1760, y: 275, w: 55, h: 65, type: "pipe" },
-                    // Second ice crossing
-                    { x: 2120, y: 295, w: 135, h: 24, type: "ice", moveX: 60, speed: 1.9 },
-                    { x: 2380, y: 245, w: 135, h: 24, type: "ice", moveY: 40, speed: 1.7 },
-                    // New Jersey Shore & Trenton Outpost
-                    { x: 2640, y: 340, w: 860, h: 60, type: "snow" },
-                    { x: 2920, y: 270, w: 45, h: 70, type: "stone" },
-                    { x: 2965, y: 220, w: 45, h: 120, type: "stone" }
+                    { x: 0, y: 340, w: 560, h: 60, type: "snow" },
+                    { x: 260, y: 230, w: 40, h: 40, type: "crate", reward: "powerup" },
+                    // Treacherous ice floes & crumbling ice sheets
+                    { x: 640, y: 300, w: 120, h: 22, type: "ice", moveX: 55, speed: 1.9 },
+                    { x: 860, y: 250, w: 115, h: 22, type: "ice", moveY: 42, speed: 2.1 },
+                    { x: 1080, y: 285, w: 105, h: 20, type: "crumble" },
+                    { x: 1270, y: 245, w: 125, h: 22, type: "ice", moveX: 60, speed: 1.8 },
+
+                    // Mid-River Frozen Sandbar
+                    { x: 1500, y: 340, w: 840, h: 60, type: "snow" },
+                    { x: 1660, y: 230, w: 40, h: 40, type: "crate", reward: "coin" },
+                    { x: 1700, y: 230, w: 40, h: 40, type: "timber" },
+                    { x: 1740, y: 230, w: 40, h: 40, type: "crate", reward: "powerup" },
+                    { x: 1960, y: 200, w: 150, h: 22, type: "stone" },
+
+                    // Second Ice Crossing (Rapid Current)
+                    { x: 2430, y: 295, w: 115, h: 22, type: "ice", moveY: 45, speed: 2.2 },
+                    { x: 2640, y: 240, w: 110, h: 20, type: "crumble" },
+                    { x: 2840, y: 270, w: 125, h: 22, type: "ice", moveX: 65, speed: 2.0 },
+                    { x: 3070, y: 220, w: 115, h: 22, type: "ice", moveY: 38, speed: 2.3 },
+
+                    // Trenton Outpost & Colonel Rall Boss Arena
+                    { x: 3290, y: 340, w: 1810, h: 60, type: "snow" },
+                    { x: 3480, y: 245, w: 140, h: 22, type: "stone" },
+                    { x: 3720, y: 190, w: 140, h: 22, type: "stone" },
+                    { x: 3770, y: 105, w: 40, h: 40, type: "crate", reward: "powerup" },
+                    // Boss platforms
+                    { x: 4160, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4500, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4330, y: 155, w: 40, h: 40, type: "crate", reward: "powerup" }
+                ],
+                hazards: [
+                    { x: 1840, y: 326, w: 75, h: 14, type: "spikes" },
+                    { x: 2150, y: 326, w: 85, h: 14, type: "spikes" },
+                    { x: 3620, y: 326, w: 80, h: 14, type: "spikes" }
                 ],
                 enemies: [
-                    { x: 420, y: 304, minX: 250, maxX: 490, vx: -75, type: "hessian" },
-                    { x: 1620, y: 304, minX: 1400, maxX: 1730, vx: -85, type: "hessian" },
-                    { x: 1920, y: 304, minX: 1830, maxX: 1990, vx: 80, type: "hessian" },
-                    { x: 2800, y: 304, minX: 2680, maxX: 2900, vx: -90, type: "hessian" }
+                    { x: 440, y: 304, minX: 280, maxX: 530, vx: -90, type: "grenadier", hp: 2 },
+                    { x: 1780, y: 304, minX: 1530, maxX: 1820, vx: -105, type: "dragoon", hp: 1 },
+                    { x: 2010, y: 164, minX: 1965, maxX: 2095, vx: 0, type: "sharpshooter", hp: 1 },
+                    { x: 2260, y: 304, minX: 2240, maxX: 2320, vx: 0, type: "cannoneer", hp: 2 },
+                    { x: 3540, y: 304, minX: 3320, maxX: 3600, vx: -100, type: "grenadier", hp: 2 },
+                    { x: 3920, y: 304, minX: 3720, maxX: 4020, vx: -115, type: "dragoon", hp: 1 },
+                    // Stage 1-2 Boss: Colonel Johann Rall
+                    {
+                        x: 4600, y: 280, minX: 4100, maxX: 4720, vx: -135,
+                        type: "boss", bossId: "rall", hp: 10, maxHp: 10, name: "COLONEL RALL"
+                    }
                 ],
                 coins: [
-                    { x: 650, y: 245 }, { x: 890, y: 195 }, { x: 1130, y: 225 },
-                    { x: 1500, y: 175 }, { x: 1540, y: 175 }, { x: 2170, y: 240 }, { x: 2430, y: 190 }
+                    { x: 685, y: 245 }, { x: 905, y: 195 }, { x: 1315, y: 190 },
+                    { x: 1680, y: 180 }, { x: 2475, y: 240 }, { x: 2885, y: 215 },
+                    { x: 3520, y: 205 }, { x: 3760, y: 150 }, { x: 4200, y: 200 }, { x: 4540, y: 200 }
                 ],
-                flagX: 3220
+                flagX: 4920
             },
             {
                 world: "1-3",
-                title: "World 1-3: Siege of Yorktown (Boss Battle)",
+                title: "Stage 1-3: Siege of Yorktown (Final Boss)",
                 theme: "fort",
-                length: 3400,
-                insight: "In October 1781, combined American and French forces trapped General Cornwallis at Yorktown, securing American independence!",
+                length: 5400,
+                insight: "In October 1781, American and French siege lines breached British redoubts at Yorktown, forcing General Lord Cornwallis to surrender.",
                 platforms: [
-                    { x: 0, y: 340, w: 1100, h: 60, type: "ground" },
-                    { x: 320, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    { x: 540, y: 260, w: 140, h: 24, type: "stone" },
-                    { x: 780, y: 210, w: 140, h: 24, type: "stone" },
-                    { x: 1200, y: 280, w: 150, h: 24, type: "ice", moveX: 70, speed: 1.8 },
-                    { x: 1480, y: 235, w: 150, h: 24, type: "ice", moveX: 70, speed: 2.0 },
-                    // Yorktown Boss Arena
-                    { x: 1760, y: 340, w: 1640, h: 60, type: "ground" },
-                    { x: 1960, y: 240, w: 140, h: 24, type: "stone" },
-                    { x: 2260, y: 240, w: 140, h: 24, type: "stone" },
-                    { x: 2110, y: 160, w: 40, h: 40, type: "qblock", reward: "powerup" }
+                    { x: 0, y: 340, w: 940, h: 60, type: "ground" },
+                    { x: 280, y: 230, w: 40, h: 40, type: "crate", reward: "powerup" },
+                    { x: 520, y: 255, w: 140, h: 22, type: "stone" },
+                    { x: 740, y: 195, w: 140, h: 22, type: "stone" },
+
+                    // Fortified Trench Gauntlet
+                    { x: 1040, y: 280, w: 110, h: 20, type: "crumble" },
+                    { x: 1240, y: 235, w: 130, h: 22, type: "moving", moveX: 60, speed: 2.1 },
+                    { x: 1490, y: 340, w: 960, h: 60, type: "ground" },
+                    { x: 1680, y: 230, w: 40, h: 40, type: "crate", reward: "coin" },
+                    { x: 1720, y: 230, w: 40, h: 40, type: "crate", reward: "powerup" },
+                    { x: 1960, y: 210, w: 160, h: 22, type: "stone" },
+                    { x: 2200, y: 155, w: 150, h: 22, type: "stone" },
+
+                    // Redoubt #9 & #10 Sky Bridges
+                    { x: 2550, y: 270, w: 120, h: 22, type: "moving", moveY: 48, speed: 2.2 },
+                    { x: 2780, y: 220, w: 100, h: 20, type: "crumble" },
+                    { x: 2980, y: 260, w: 120, h: 22, type: "moving", moveX: 65, speed: 2.0 },
+                    { x: 3220, y: 205, w: 100, h: 20, type: "crumble" },
+
+                    // Yorktown Citadel & Cornwallis Final Arena
+                    { x: 3420, y: 340, w: 1980, h: 60, type: "ground" },
+                    { x: 3620, y: 250, w: 140, h: 22, type: "stone" },
+                    { x: 3860, y: 190, w: 140, h: 22, type: "stone" },
+                    { x: 3910, y: 105, w: 40, h: 40, type: "crate", reward: "powerup" },
+
+                    // Final Boss Multi-Tiered Arena
+                    { x: 4320, y: 245, w: 140, h: 22, type: "stone" },
+                    { x: 4720, y: 245, w: 140, h: 22, type: "stone" },
+                    { x: 4520, y: 155, w: 40, h: 40, type: "crate", reward: "powerup" }
+                ],
+                hazards: [
+                    { x: 640, y: 326, w: 85, h: 14, type: "spikes" },
+                    { x: 1840, y: 326, w: 90, h: 14, type: "spikes" },
+                    { x: 2120, y: 326, w: 95, h: 14, type: "spikes" },
+                    { x: 3760, y: 326, w: 90, h: 14, type: "spikes" }
                 ],
                 enemies: [
-                    { x: 620, y: 304, minX: 420, maxX: 980, vx: -95, type: "redcoat" },
-                    { x: 900, y: 304, minX: 700, maxX: 1060, vx: 90, type: "redcoat" },
-                    // Boss: General Cornwallis's Redoubt Commander
-                    { x: 2480, y: 284, minX: 1900, maxX: 2620, vx: -115, type: "boss", hp: 5, maxHp: 5, name: "GEN. CORNWALLIS" }
+                    { x: 560, y: 219, minX: 525, maxX: 645, vx: 0, type: "sharpshooter", hp: 1 },
+                    { x: 860, y: 304, minX: 740, maxX: 920, vx: 0, type: "cannoneer", hp: 2 },
+                    { x: 1640, y: 304, minX: 1510, maxX: 1820, vx: -115, type: "dragoon", hp: 1 },
+                    { x: 2020, y: 174, minX: 1965, maxX: 2105, vx: 0, type: "sharpshooter", hp: 1 },
+                    { x: 2340, y: 304, minX: 2230, maxX: 2430, vx: -105, type: "grenadier", hp: 2 },
+                    { x: 3680, y: 304, minX: 3450, maxX: 3740, vx: -110, type: "grenadier", hp: 2 },
+                    { x: 4060, y: 304, minX: 3870, maxX: 4140, vx: -125, type: "dragoon", hp: 1 },
+                    // Final Boss: General Lord Charles Cornwallis
+                    {
+                        x: 4840, y: 276, minX: 4260, maxX: 4980, vx: -145,
+                        type: "boss", bossId: "cornwallis", hp: 12, maxHp: 12, name: "GEN. LORD CORNWALLIS"
+                    }
                 ],
                 coins: [
-                    { x: 560, y: 215 }, { x: 610, y: 215 }, { x: 800, y: 165 }, { x: 850, y: 165 },
-                    { x: 2000, y: 195 }, { x: 2300, y: 195 }
+                    { x: 560, y: 215 }, { x: 780, y: 155 }, { x: 1280, y: 180 },
+                    { x: 1700, y: 180 }, { x: 2240, y: 115 }, { x: 2590, y: 215 },
+                    { x: 3020, y: 205 }, { x: 3660, y: 210 }, { x: 4370, y: 205 }, { x: 4770, y: 205 }
                 ],
-                flagX: 3060
+                flagX: 5200
             }
         ]
     },
@@ -1457,111 +1570,204 @@ const PLATFORMER_CAMPAIGNS = {
         levels: [
             {
                 world: "2-1",
-                title: "World 2-1: Escape from Egypt",
+                title: "Stage 2-1: Escape from Egypt",
                 theme: "desert",
-                length: 3400,
-                insight: "In the Book of Exodus, Moses led the Israelites out of bondage in Egypt toward freedom after Pharaoh finally relented.",
+                length: 4800,
+                insight: "In the Book of Exodus, Moses led the Israelites out of centuries of bondage in Egypt, evading Pharaoh's taskmasters and patrols.",
                 platforms: [
-                    { x: 0, y: 340, w: 980, h: 60, type: "sand" },
-                    { x: 1080, y: 340, w: 860, h: 60, type: "sand" },
-                    { x: 2040, y: 340, w: 1360, h: 60, type: "sand" },
-                    // Sandstone blocks & '?' blocks
-                    { x: 270, y: 230, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    { x: 400, y: 230, w: 40, h: 40, type: "brick" },
-                    { x: 440, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    { x: 480, y: 230, w: 40, h: 40, type: "brick" },
-                    // Sandstone pillars
-                    { x: 680, y: 275, w: 55, h: 65, type: "pillar" },
-                    { x: 860, y: 240, w: 55, h: 100, type: "pillar" },
-                    { x: 1250, y: 230, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    { x: 1480, y: 195, w: 160, h: 24, type: "stone" },
-                    { x: 1540, y: 115, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    // Steps to Red Sea shore
-                    { x: 2340, y: 255, w: 130, h: 24, type: "stone" },
-                    { x: 2560, y: 205, w: 130, h: 24, type: "stone" },
-                    { x: 2820, y: 295, w: 45, h: 45, type: "stone" },
-                    { x: 2865, y: 250, w: 45, h: 90, type: "stone" },
-                    { x: 2910, y: 205, w: 45, h: 135, type: "stone" }
+                    { x: 0, y: 340, w: 880, h: 60, type: "sand" },
+                    { x: 980, y: 340, w: 820, h: 60, type: "sand" },
+                    { x: 1920, y: 340, w: 940, h: 60, type: "sand" },
+                    { x: 2980, y: 340, w: 720, h: 60, type: "sand" },
+                    { x: 3800, y: 340, w: 1000, h: 60, type: "sand" },
+
+                    // Covenant Relic Chests ('chest') & Sandstone Blocks ('sandblock')
+                    { x: 250, y: 230, w: 40, h: 40, type: "chest", reward: "coin" },
+                    { x: 370, y: 230, w: 40, h: 40, type: "sandblock" },
+                    { x: 410, y: 230, w: 40, h: 40, type: "chest", reward: "powerup" },
+                    { x: 450, y: 230, w: 40, h: 40, type: "sandblock" },
+                    { x: 410, y: 130, w: 40, h: 40, type: "chest", reward: "coin" },
+
+                    // Temple Pillars & Elevated Ledges
+                    { x: 640, y: 270, w: 55, h: 70, type: "pillar" },
+                    { x: 1140, y: 245, w: 150, h: 22, type: "stone" },
+                    { x: 1370, y: 185, w: 160, h: 22, type: "stone" },
+                    { x: 1430, y: 100, w: 40, h: 40, type: "chest", reward: "powerup" },
+
+                    // Crumbling Sandstone Bridges
+                    { x: 1815, y: 285, w: 90, h: 20, type: "crumble" },
+                    { x: 2100, y: 240, w: 40, h: 40, type: "chest", reward: "coin" },
+                    { x: 2280, y: 215, w: 170, h: 22, type: "stone" },
+                    { x: 2540, y: 160, w: 160, h: 22, type: "stone" },
+                    { x: 2600, y: 80, w: 40, h: 40, type: "chest", reward: "powerup" },
+
+                    // Desert Dunes & Oasis Crossing
+                    { x: 2875, y: 280, w: 90, h: 20, type: "moving", moveY: 42, speed: 1.9 },
+                    { x: 3180, y: 250, w: 140, h: 22, type: "stone" },
+                    { x: 3420, y: 195, w: 140, h: 22, type: "stone" },
+                    { x: 3705, y: 265, w: 80, h: 20, type: "crumble" },
+
+                    // Boss Arena (Chief Taskmaster's Outpost)
+                    { x: 3960, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4300, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4130, y: 155, w: 40, h: 40, type: "chest", reward: "powerup" }
+                ],
+                hazards: [
+                    { x: 770, y: 326, w: 65, h: 14, type: "fire" },
+                    { x: 1580, y: 326, w: 80, h: 14, type: "fire" },
+                    { x: 2400, y: 326, w: 90, h: 14, type: "fire" },
+                    { x: 3300, y: 326, w: 75, h: 14, type: "fire" }
                 ],
                 enemies: [
-                    { x: 540, y: 304, minX: 350, maxX: 660, vx: -75, type: "guard" },
-                    { x: 1350, y: 304, minX: 1140, maxX: 1580, vx: -85, type: "guard" },
-                    { x: 1760, y: 304, minX: 1600, maxX: 1900, vx: 80, type: "guard" },
-                    { x: 2220, y: 304, minX: 2080, maxX: 2450, vx: -90, type: "guard" },
-                    { x: 2660, y: 304, minX: 2480, maxX: 2800, vx: -95, type: "guard" }
+                    { x: 520, y: 304, minX: 320, maxX: 620, vx: -85, type: "taskmaster", hp: 1 },
+                    { x: 1100, y: 316, minX: 990, maxX: 1450, vx: -115, type: "scorpion", hp: 1, jumpTimer: 1.4 },
+                    { x: 1410, y: 149, minX: 1375, maxX: 1515, vx: 0, type: "archer", hp: 1 },
+                    { x: 2040, y: 304, minX: 1940, maxX: 2350, vx: -95, type: "sentinel", hp: 2 },
+                    { x: 2580, y: 124, minX: 2545, maxX: 2685, vx: 0, type: "archer", hp: 1 },
+                    { x: 2780, y: 304, minX: 2510, maxX: 2840, vx: -120, type: "chariot", hp: 1 },
+                    { x: 3140, y: 316, minX: 3000, maxX: 3280, vx: 120, type: "scorpion", hp: 1, jumpTimer: 1.2 },
+                    { x: 3560, y: 304, minX: 3390, maxX: 3680, vx: -100, type: "sentinel", hp: 2 },
+                    // Stage 2-1 Boss: Pharaoh's Chief Taskmaster
+                    {
+                        x: 4400, y: 280, minX: 3880, maxX: 4520, vx: -125,
+                        type: "boss", bossId: "taskmaster_chief", hp: 8, maxHp: 8, name: "CHIEF TASKMASTER"
+                    }
                 ],
                 coins: [
-                    { x: 320, y: 180 }, { x: 360, y: 180 }, { x: 1010, y: 230 }, { x: 1050, y: 230 },
-                    { x: 1500, y: 155 }, { x: 1540, y: 155 }, { x: 1580, y: 155 },
-                    { x: 2360, y: 210 }, { x: 2580, y: 160 }
+                    { x: 290, y: 180 }, { x: 330, y: 180 }, { x: 920, y: 220 }, { x: 950, y: 220 },
+                    { x: 1180, y: 205 }, { x: 1230, y: 205 }, { x: 1850, y: 235 },
+                    { x: 2320, y: 175 }, { x: 2370, y: 175 }, { x: 3220, y: 210 }, { x: 3460, y: 155 },
+                    { x: 4000, y: 200 }, { x: 4340, y: 200 }
                 ],
-                flagX: 3140
+                flagX: 4650
             },
             {
                 world: "2-2",
-                title: "World 2-2: Crossing the Parted Red Sea",
+                title: "Stage 2-2: Crossing the Parted Red Sea",
                 theme: "redsea",
-                length: 3500,
-                insight: "According to Exodus 14, the waters of the Red Sea parted so the Israelites could cross on dry ground away from Pharaoh's army.",
+                length: 5100,
+                insight: "According to Exodus 14, the waters of the Red Sea stood like walls on either side while the Israelites crossed on dry seabed ahead of Pharaoh's chariots.",
                 platforms: [
-                    { x: 0, y: 340, w: 680, h: 60, type: "sand" },
-                    { x: 340, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    // Seabed reef platforms
-                    { x: 770, y: 290, w: 140, h: 24, type: "coral", moveX: 55, speed: 1.6 },
-                    { x: 1020, y: 240, w: 140, h: 24, type: "coral", moveY: 35, speed: 1.7 },
-                    { x: 1270, y: 285, w: 150, h: 24, type: "coral", moveX: 60, speed: 1.5 },
-                    // Dry seabed sandbar
-                    { x: 1520, y: 340, w: 720, h: 60, type: "sand" },
-                    { x: 1700, y: 230, w: 40, h: 40, type: "qblock", reward: "coin" },
-                    { x: 1740, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    { x: 1960, y: 270, w: 55, h: 70, type: "pillar" },
-                    // Final seabed leaps to eastern shore
-                    { x: 2340, y: 285, w: 145, h: 24, type: "coral", moveX: 65, speed: 1.8 },
-                    { x: 2600, y: 235, w: 145, h: 24, type: "coral", moveY: 35, speed: 1.7 },
-                    { x: 2840, y: 340, w: 660, h: 60, type: "sand" }
+                    { x: 0, y: 340, w: 600, h: 60, type: "sand" },
+                    { x: 280, y: 230, w: 40, h: 40, type: "chest", reward: "powerup" },
+                    // Coral Reefs & Shifting Seabed Sandbars
+                    { x: 680, y: 295, w: 125, h: 22, type: "coral", moveX: 55, speed: 1.9 },
+                    { x: 910, y: 245, w: 120, h: 22, type: "coral", moveY: 42, speed: 2.1 },
+                    { x: 1130, y: 280, w: 105, h: 20, type: "crumble" },
+                    { x: 1320, y: 235, w: 130, h: 22, type: "coral", moveX: 60, speed: 1.8 },
+
+                    // Mid-Sea Dry Canyon Island
+                    { x: 1560, y: 340, w: 860, h: 60, type: "sand" },
+                    { x: 1720, y: 230, w: 40, h: 40, type: "chest", reward: "coin" },
+                    { x: 1760, y: 230, w: 40, h: 40, type: "sandblock" },
+                    { x: 1800, y: 230, w: 40, h: 40, type: "chest", reward: "powerup" },
+                    { x: 2020, y: 195, w: 150, h: 22, type: "stone" },
+
+                    // Second Deep Sea Crossing
+                    { x: 2510, y: 290, w: 120, h: 22, type: "coral", moveY: 45, speed: 2.2 },
+                    { x: 2720, y: 235, w: 110, h: 20, type: "crumble" },
+                    { x: 2920, y: 265, w: 130, h: 22, type: "coral", moveX: 65, speed: 2.0 },
+                    { x: 3150, y: 215, w: 120, h: 22, type: "coral", moveY: 38, speed: 2.3 },
+
+                    // Eastern Shore & Chariot Captain Boss Arena
+                    { x: 3370, y: 340, w: 1730, h: 60, type: "sand" },
+                    { x: 3560, y: 245, w: 140, h: 22, type: "stone" },
+                    { x: 3800, y: 190, w: 140, h: 22, type: "stone" },
+                    { x: 3850, y: 105, w: 40, h: 40, type: "chest", reward: "powerup" },
+                    // Boss platforms
+                    { x: 4220, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4560, y: 240, w: 130, h: 22, type: "stone" },
+                    { x: 4390, y: 155, w: 40, h: 40, type: "chest", reward: "powerup" }
+                ],
+                hazards: [
+                    { x: 1900, y: 326, w: 75, h: 14, type: "spikes" },
+                    { x: 2220, y: 326, w: 85, h: 14, type: "spikes" },
+                    { x: 3700, y: 326, w: 80, h: 14, type: "spikes" }
                 ],
                 enemies: [
-                    { x: 520, y: 304, minX: 280, maxX: 640, vx: -85, type: "chariot" },
-                    { x: 1820, y: 304, minX: 1560, maxX: 1940, vx: -95, type: "chariot" },
-                    { x: 2140, y: 304, minX: 2030, maxX: 2210, vx: 85, type: "chariot" },
-                    { x: 2980, y: 304, minX: 2870, maxX: 3100, vx: -90, type: "chariot" }
+                    { x: 480, y: 304, minX: 260, maxX: 570, vx: -115, type: "chariot", hp: 1 },
+                    { x: 1840, y: 304, minX: 1580, maxX: 1880, vx: -100, type: "sentinel", hp: 2 },
+                    { x: 2070, y: 159, minX: 2025, maxX: 2155, vx: 0, type: "archer", hp: 1 },
+                    { x: 2340, y: 316, minX: 2310, maxX: 2400, vx: -120, type: "scorpion", hp: 1, jumpTimer: 1.3 },
+                    { x: 3620, y: 304, minX: 3400, maxX: 3680, vx: -125, type: "chariot", hp: 1 },
+                    { x: 4000, y: 304, minX: 3800, maxX: 4080, vx: -105, type: "sentinel", hp: 2 },
+                    // Stage 2-2 Boss: Captain of Pharaoh's Chariots
+                    {
+                        x: 4660, y: 280, minX: 4160, maxX: 4780, vx: -145,
+                        type: "boss", bossId: "chariot_captain", hp: 10, maxHp: 10, name: "CHARIOT CAPTAIN"
+                    }
                 ],
                 coins: [
-                    { x: 820, y: 235 }, { x: 1070, y: 185 }, { x: 1320, y: 230 },
-                    { x: 1720, y: 175 }, { x: 2390, y: 230 }, { x: 2650, y: 180 }
+                    { x: 725, y: 240 }, { x: 955, y: 190 }, { x: 1365, y: 180 },
+                    { x: 1740, y: 180 }, { x: 2555, y: 235 }, { x: 2965, y: 210 },
+                    { x: 3600, y: 205 }, { x: 3840, y: 150 }, { x: 4260, y: 200 }, { x: 4600, y: 200 }
                 ],
-                flagX: 3240
+                flagX: 4940
             },
             {
                 world: "2-3",
-                title: "World 2-3: Journey to Mount Sinai",
+                title: "Stage 2-3: Ascent of Mount Sinai (Final Boss)",
                 theme: "sinai",
-                length: 3400,
-                insight: "At Mount Sinai, the Israelites received laws and formed a unified community built on shared justice and responsibility.",
+                length: 5400,
+                insight: "At Mount Sinai, the Israelites received laws and entered a covenant that transformed a freed people into a unified nation.",
                 platforms: [
-                    { x: 0, y: 340, w: 1050, h: 60, type: "stone" },
-                    { x: 300, y: 230, w: 40, h: 40, type: "qblock", reward: "powerup" },
-                    { x: 520, y: 260, w: 140, h: 24, type: "stone" },
-                    { x: 760, y: 205, w: 140, h: 24, type: "stone" },
-                    { x: 1160, y: 270, w: 150, h: 24, type: "coral", moveY: 45, speed: 1.8 },
-                    { x: 1440, y: 215, w: 150, h: 24, type: "coral", moveX: 65, speed: 1.9 },
-                    // Mount Sinai Summit Plateau
-                    { x: 1720, y: 340, w: 1680, h: 60, type: "stone" },
-                    { x: 1940, y: 240, w: 140, h: 24, type: "stone" },
-                    { x: 2240, y: 240, w: 140, h: 24, type: "stone" },
-                    { x: 2090, y: 155, w: 40, h: 40, type: "qblock", reward: "powerup" }
+                    { x: 0, y: 340, w: 940, h: 60, type: "stone" },
+                    { x: 280, y: 230, w: 40, h: 40, type: "chest", reward: "powerup" },
+                    { x: 520, y: 255, w: 140, h: 22, type: "stone" },
+                    { x: 740, y: 195, w: 140, h: 22, type: "stone" },
+
+                    // Steep Mountain Crags
+                    { x: 1040, y: 280, w: 110, h: 20, type: "crumble" },
+                    { x: 1240, y: 235, w: 130, h: 22, type: "moving", moveX: 60, speed: 2.1 },
+                    { x: 1490, y: 340, w: 960, h: 60, type: "stone" },
+                    { x: 1680, y: 230, w: 40, h: 40, type: "chest", reward: "coin" },
+                    { x: 1720, y: 230, w: 40, h: 40, type: "chest", reward: "powerup" },
+                    { x: 1960, y: 210, w: 160, h: 22, type: "stone" },
+                    { x: 2200, y: 155, w: 150, h: 22, type: "stone" },
+
+                    // High Cliffs & Crumbling Ledges
+                    { x: 2550, y: 270, w: 120, h: 22, type: "moving", moveY: 48, speed: 2.2 },
+                    { x: 2780, y: 220, w: 100, h: 20, type: "crumble" },
+                    { x: 2980, y: 260, w: 120, h: 22, type: "moving", moveX: 65, speed: 2.0 },
+                    { x: 3220, y: 205, w: 100, h: 20, type: "crumble" },
+
+                    // Mount Sinai Summit & Desert Colossus Final Arena
+                    { x: 3420, y: 340, w: 1980, h: 60, type: "stone" },
+                    { x: 3620, y: 250, w: 140, h: 22, type: "stone" },
+                    { x: 3860, y: 190, w: 140, h: 22, type: "stone" },
+                    { x: 3910, y: 105, w: 40, h: 40, type: "chest", reward: "powerup" },
+
+                    // Final Boss Summit Sanctuary
+                    { x: 4320, y: 245, w: 140, h: 22, type: "stone" },
+                    { x: 4720, y: 245, w: 140, h: 22, type: "stone" },
+                    { x: 4520, y: 155, w: 40, h: 40, type: "chest", reward: "powerup" }
+                ],
+                hazards: [
+                    { x: 640, y: 326, w: 85, h: 14, type: "fire" },
+                    { x: 1840, y: 326, w: 90, h: 14, type: "fire" },
+                    { x: 2120, y: 326, w: 95, h: 14, type: "fire" },
+                    { x: 3760, y: 326, w: 90, h: 14, type: "fire" }
                 ],
                 enemies: [
-                    { x: 620, y: 304, minX: 400, maxX: 960, vx: -90, type: "guard" },
-                    { x: 920, y: 304, minX: 700, maxX: 1020, vx: 85, type: "guard" },
-                    // Guardian of the Mountain Pass
-                    { x: 2460, y: 284, minX: 1880, maxX: 2620, vx: -110, type: "boss", hp: 5, maxHp: 5, name: "DESERT WARLORD" }
+                    { x: 560, y: 219, minX: 525, maxX: 645, vx: 0, type: "archer", hp: 1 },
+                    { x: 840, y: 304, minX: 740, maxX: 920, vx: -105, type: "sentinel", hp: 2 },
+                    { x: 1640, y: 316, minX: 1510, maxX: 1820, vx: -125, type: "scorpion", hp: 1, jumpTimer: 1.1 },
+                    { x: 2020, y: 174, minX: 1965, maxX: 2105, vx: 0, type: "archer", hp: 1 },
+                    { x: 2340, y: 304, minX: 2230, maxX: 2430, vx: -110, type: "sentinel", hp: 2 },
+                    { x: 3680, y: 304, minX: 3450, maxX: 3740, vx: -125, type: "chariot", hp: 1 },
+                    { x: 4060, y: 304, minX: 3870, maxX: 4140, vx: -110, type: "sentinel", hp: 2 },
+                    // Final Boss: Guardian of the Summit / Desert Colossus
+                    {
+                        x: 4840, y: 272, minX: 4260, maxX: 4980, vx: -140,
+                        type: "boss", bossId: "colossus", hp: 12, maxHp: 12, name: "DESERT COLOSSUS"
+                    }
                 ],
                 coins: [
-                    { x: 540, y: 215 }, { x: 590, y: 215 }, { x: 780, y: 160 }, { x: 830, y: 160 },
-                    { x: 1980, y: 195 }, { x: 2280, y: 195 }
+                    { x: 560, y: 215 }, { x: 780, y: 155 }, { x: 1280, y: 180 },
+                    { x: 1700, y: 180 }, { x: 2240, y: 115 }, { x: 2590, y: 215 },
+                    { x: 3020, y: 205 }, { x: 3660, y: 210 }, { x: 4370, y: 205 }, { x: 4770, y: 205 }
                 ],
-                flagX: 3060
+                flagX: 5200
             }
         ]
     }
@@ -1573,7 +1779,7 @@ let platState = {
     levelIdx: 0,
     score: 0,
     coins: 0,
-    lives: 3,
+    lives: 4,
     powered: false,
     badges: { rev: false, exodus: false, master: false }
 };
@@ -1586,9 +1792,11 @@ let engine = {
     cameraX: 0,
     level: null,
     platforms: [],
+    hazards: [],
     enemies: [],
     coins: [],
     fireballs: [],
+    enemyProjectiles: [],
     powerups: [],
     popups: [],
     particles: [],
@@ -1638,7 +1846,7 @@ function startCampaign(campaignKey) {
     platState.levelIdx = 0;
     platState.score = 0;
     platState.coins = 0;
-    platState.lives = 3;
+    platState.lives = 4;
     platState.powered = false;
 
     const cData = PLATFORMER_CAMPAIGNS[campaignKey];
@@ -1656,8 +1864,8 @@ function updateMarioHud() {
     document.getElementById("hud-coins").textContent = cData.collectIcon + " x" + String(platState.coins).padStart(2, "0");
     document.getElementById("hud-world").textContent = lvl.world;
     document.getElementById("hud-power").textContent = platState.powered
-        ? (platState.campaign === "revolution" ? "🔥 MUSKET" : "✨ STAFF")
-        : "NORMAL";
+        ? (platState.campaign === "revolution" ? "🔥 FLINTLOCK" : "✨ STAFF LIGHT")
+        : "STANDARD";
     document.getElementById("hud-lives").textContent = "❤️ x" + Math.max(0, platState.lives);
 }
 
@@ -1686,26 +1894,34 @@ function loadLevel(idx) {
     engine.clearingLevel = false;
     engine.flagAnimY = 120;
     engine.fireballs = [];
+    engine.enemyProjectiles = [];
     engine.powerups = [];
     engine.popups = [];
     engine.particles = [];
 
-    // Deep clone platforms & enemies so replays reset cleanly
     engine.platforms = template.platforms.map(p => ({
         ...p,
         origX: p.x,
         origY: p.y,
+        deltaX: 0,
         used: false,
-        bumpOffset: 0
+        bumpOffset: 0,
+        crumbleTimer: -1,
+        collapsed: false
     }));
+
+    engine.hazards = (template.hazards || []).map(h => ({ ...h }));
 
     engine.enemies = template.enemies.map(e => ({
         ...e,
-        w: e.type === "boss" ? 44 : 28,
-        h: e.type === "boss" ? 56 : 36,
+        w: e.type === "boss" ? 48 : (e.type === "chariot" ? 44 : (e.type === "scorpion" ? 30 : 28)),
+        h: e.type === "boss" ? 60 : (e.type === "scorpion" ? 22 : 36),
+        vy: 0,
         alive: true,
         squishTimer: 0,
-        shootTimer: 2.0
+        attackTimer: 1.8,
+        dashTimer: 0,
+        phase2Triggered: false
     }));
 
     engine.coins = template.coins.map(c => ({
@@ -1752,15 +1968,15 @@ function platformerLoop(timestamp) {
 }
 
 function addPopup(x, y, text, color = "#ffd166") {
-    engine.popups.push({ x, y, text, color, life: 0.9 });
+    engine.popups.push({ x, y, text, color, life: 0.95 });
 }
 
 function spawnBurst(x, y, color, count = 8) {
     for (let i = 0; i < count; i++) {
         engine.particles.push({
             x, y,
-            vx: (Math.random() - 0.5) * 220,
-            vy: -80 - Math.random() * 160,
+            vx: (Math.random() - 0.5) * 240,
+            vy: -90 - Math.random() * 170,
             color,
             life: 0.45 + Math.random() * 0.25
         });
@@ -1772,16 +1988,31 @@ function updatePhysics(dt, viewW, viewH) {
     p.invuln = Math.max(0, p.invuln - dt);
     p.fireCooldown = Math.max(0, p.fireCooldown - dt);
 
-    // Update moving platforms & block bump animations
+    // Update moving & crumbling platforms
     engine.platforms.forEach(plat => {
+        const prevX = plat.x;
         if (plat.moveX) {
             plat.x = plat.origX + Math.sin(engine.timeElapsed * plat.speed) * plat.moveX;
         }
+        plat.deltaX = plat.x - prevX;
+
         if (plat.moveY) {
             plat.y = plat.origY + Math.sin(engine.timeElapsed * plat.speed) * plat.moveY;
         }
         if (plat.bumpOffset < 0) {
             plat.bumpOffset = Math.min(0, plat.bumpOffset + 45 * dt);
+        }
+        if (plat.type === "crumble" && plat.crumbleTimer > 0) {
+            plat.crumbleTimer -= dt;
+            if (plat.crumbleTimer <= 0) {
+                plat.collapsed = true;
+                spawnBurst(plat.x + plat.w / 2, plat.y + 10, "#d4a373", 10);
+                // Respawn crumbling bridge after 3.5 seconds so level never soft-locks
+                setTimeout(() => {
+                    plat.collapsed = false;
+                    plat.crumbleTimer = -1;
+                }, 3500);
+            }
         }
     });
 
@@ -1795,14 +2026,14 @@ function updatePhysics(dt, viewW, viewH) {
         return;
     }
 
-    // Horizontal movement with crisp Mario acceleration & friction
-    const maxSpeed = 245;
+    // Horizontal movement
+    const maxSpeed = 250;
     if (engine.keys.left) {
-        p.vx = Math.max(-maxSpeed, p.vx - 1350 * dt);
+        p.vx = Math.max(-maxSpeed, p.vx - 1400 * dt);
         p.facing = -1;
         p.walkFrame += dt * 10;
     } else if (engine.keys.right) {
-        p.vx = Math.min(maxSpeed, p.vx + 1350 * dt);
+        p.vx = Math.min(maxSpeed, p.vx + 1400 * dt);
         p.facing = 1;
         p.walkFrame += dt * 10;
     } else {
@@ -1813,44 +2044,44 @@ function updatePhysics(dt, viewW, viewH) {
 
     // Coyote time & variable jump height
     if (p.grounded) {
-        p.coyoteTimer = 0.1;
+        p.coyoteTimer = 0.11;
     } else {
         p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
     }
 
     if (engine.keys.jump && p.coyoteTimer > 0) {
-        p.vy = -510;
+        p.vy = -520;
         p.grounded = false;
         p.coyoteTimer = 0;
         engine.keys.jump = false;
         SFX.jump();
     }
 
-    // Cut jump upward velocity early if player releases jump button
     if (!engine.keys.jumpHeld && p.vy < -200) {
-        p.vy += 900 * dt;
+        p.vy += 920 * dt;
     }
 
-    // Fire Musket Shot / Staff Light Orb when powered up
+    // Fire Flintlock Shot / Staff Light Orb when powered up
     if (engine.keys.fire && platState.powered && p.fireCooldown <= 0) {
-        p.fireCooldown = 0.35;
+        p.fireCooldown = 0.34;
         SFX.fire();
         engine.fireballs.push({
             x: p.facing === 1 ? p.x + p.w : p.x - 10,
             y: p.y + p.h * 0.45,
-            vx: p.facing * 430,
-            vy: 90,
+            vx: p.facing * 450,
+            vy: 85,
             life: 1.5
         });
     }
 
     // Apply Gravity
-    p.vy = Math.min(680, p.vy + 1280 * dt);
+    p.vy = Math.min(690, p.vy + 1280 * dt);
 
-    // Move X & resolve horizontal collisions
+    // Move X & resolve collisions
     p.x += p.vx * dt;
     p.x = Math.max(10, Math.min(engine.level.length - p.w - 10, p.x));
     for (const plat of engine.platforms) {
+        if (plat.collapsed) continue;
         if (rectsOverlap(p, plat)) {
             if (p.vx > 0) p.x = plat.x - p.w;
             else if (p.vx < 0) p.x = plat.x + plat.w;
@@ -1858,20 +2089,37 @@ function updatePhysics(dt, viewW, viewH) {
         }
     }
 
-    // Move Y & resolve vertical collisions (including hitting '?' blocks from below!)
+    // Move Y & resolve collisions
     p.y += p.vy * dt;
     p.grounded = false;
     for (let i = engine.platforms.length - 1; i >= 0; i--) {
         const plat = engine.platforms[i];
+        if (plat.collapsed) continue;
         if (rectsOverlap(p, plat)) {
             if (p.vy > 0) {
                 p.y = plat.y - p.h;
                 p.vy = 0;
                 p.grounded = true;
+                // Carry player smoothly on horizontally moving platforms
+                if (plat.deltaX) p.x += plat.deltaX;
+                // Trigger crumbling bridge timer when stepped on
+                if (plat.type === "crumble" && plat.crumbleTimer < 0) {
+                    plat.crumbleTimer = 0.65;
+                }
             } else if (p.vy < 0) {
                 p.y = plat.y + plat.h;
                 p.vy = 40;
                 handleBlockHit(plat, i);
+            }
+        }
+    }
+
+    // Check Ground Hazards (Spikes / Desert Fire Pits)
+    if (p.invuln <= 0) {
+        for (const h of engine.hazards) {
+            if (rectsOverlap(p, h)) {
+                hurtPlayer(false);
+                return;
             }
         }
     }
@@ -1882,7 +2130,7 @@ function updatePhysics(dt, viewW, viewH) {
         return;
     }
 
-    // Collect Coins / Manna
+    // Collect Stars / Manna
     engine.coins.forEach(c => {
         if (!c.collected && Math.hypot((p.x + p.w / 2) - c.x, (p.y + p.h / 2) - c.y) < 28) {
             c.collected = true;
@@ -1892,20 +2140,20 @@ function updatePhysics(dt, viewW, viewH) {
             addPopup(c.x, c.y - 10, "+100");
             if (platState.coins % 20 === 0) {
                 platState.lives++;
-                addPopup(p.x, p.y - 24, "1-UP!", "#52b788");
+                addPopup(p.x, p.y - 24, "+1 RESOLVE!", "#52b788");
             }
             updateMarioHud();
         }
     });
 
-    // Update Power-Ups popping from '?' blocks
+    // Update Power-Ups popping from Crates / Chests
     for (let i = engine.powerups.length - 1; i >= 0; i--) {
         const pu = engine.powerups[i];
         pu.vy = Math.min(400, pu.vy + 900 * dt);
         pu.x += pu.vx * dt;
         pu.y += pu.vy * dt;
         for (const plat of engine.platforms) {
-            if (rectsOverlap(pu, plat) && pu.vy > 0) {
+            if (!plat.collapsed && rectsOverlap(pu, plat) && pu.vy > 0) {
                 pu.y = plat.y - pu.h;
                 pu.vy = 0;
             }
@@ -1917,12 +2165,12 @@ function updatePhysics(dt, viewW, viewH) {
             p.y -= 8;
             platState.score += 500;
             SFX.powerup();
-            addPopup(p.x, p.y - 16, platState.campaign === "revolution" ? "MUSKET POWER!" : "STAFF OF LIGHT!", "#ffd166");
+            addPopup(p.x, p.y - 16, platState.campaign === "revolution" ? "FLINTLOCK UPGRADE!" : "STAFF OF LIGHT!", "#ffd166");
             updateMarioHud();
         }
     }
 
-    // Update Player Projectiles (bouncing Mario-style fireballs/light orbs)
+    // Update Player Projectiles
     for (let i = engine.fireballs.length - 1; i >= 0; i--) {
         const fb = engine.fireballs[i];
         fb.life -= dt;
@@ -1931,9 +2179,9 @@ function updatePhysics(dt, viewW, viewH) {
         fb.y += fb.vy * dt;
 
         for (const plat of engine.platforms) {
-            if (fb.x + 8 > plat.x && fb.x - 8 < plat.x + plat.w && fb.y + 8 > plat.y && fb.y - 8 < plat.y + plat.h) {
+            if (!plat.collapsed && fb.x + 8 > plat.x && fb.x - 8 < plat.x + plat.w && fb.y + 8 > plat.y && fb.y - 8 < plat.y + plat.h) {
                 fb.y = plat.y - 8;
-                fb.vy = -260; // Bounce along ground!
+                fb.vy = -265;
             }
         }
 
@@ -1941,7 +2189,7 @@ function updatePhysics(dt, viewW, viewH) {
         for (const e of engine.enemies) {
             if (e.alive && fb.x + 8 > e.x && fb.x - 8 < e.x + e.w && fb.y + 8 > e.y && fb.y - 8 < e.y + e.h) {
                 hitEnemy = true;
-                damageEnemy(e, 1);
+                damageEnemy(e, 1, false);
                 break;
             }
         }
@@ -1952,67 +2200,134 @@ function updatePhysics(dt, viewW, viewH) {
         }
     }
 
-    // Update Enemies & Bosses
-    for (const e of engine.enemies) {
+    // Update Enemies & Multi-Phase Bosses
+    for (let idx = engine.enemies.length - 1; idx >= 0; idx--) {
+        const e = engine.enemies[idx];
         if (!e.alive) {
             if (e.squishTimer > 0) e.squishTimer -= dt;
             continue;
         }
-        e.x += e.vx * dt;
-        if (e.x <= e.minX) { e.x = e.minX; e.vx = Math.abs(e.vx); }
-        if (e.x + e.w >= e.maxX) { e.x = e.maxX - e.w; e.vx = -Math.abs(e.vx); }
 
-        // Boss periodically fires cannonballs/rocks
-        if (e.type === "boss") {
-            e.shootTimer -= dt;
-            if (e.shootTimer <= 0 && Math.abs(e.x - p.x) < 520) {
-                e.shootTimer = 2.2;
-                engine.particles.push({
-                    isHazard: true,
-                    x: e.x, y: e.y + 24,
-                    vx: p.x < e.x ? -230 : 230,
-                    vy: -140,
-                    life: 2.5
+        const distToPlayer = Math.abs((e.x + e.w / 2) - (p.x + p.w / 2));
+
+        // Enemy Type Specific AI
+        if (e.type === "sharpshooter" || e.type === "archer" || e.type === "cannoneer") {
+            // Stationary/turning ranged enemies
+            e.attackTimer -= dt;
+            if (e.attackTimer <= 0 && distToPlayer < 490) {
+                e.attackTimer = e.type === "cannoneer" ? 2.4 : 2.1;
+                const dir = p.x < e.x ? -1 : 1;
+                engine.enemyProjectiles.push({
+                    x: e.x + (dir === 1 ? e.w : 0),
+                    y: e.y + 14,
+                    vx: dir * (e.type === "cannoneer" ? 240 : 290),
+                    vy: e.type === "cannoneer" ? -110 : 0,
+                    gravity: e.type === "cannoneer" ? 320 : 0,
+                    kind: e.type === "cannoneer" ? "cannonball" : (e.type === "archer" ? "arrow" : "musketball"),
+                    life: 2.6
                 });
             }
+        } else if (e.type === "dragoon" || e.type === "chariot") {
+            // Fast cavalry/chariot charge when player is in sight
+            const chargeSpeed = distToPlayer < 360 ? 225 : 105;
+            e.vx = Math.sign(e.vx || -1) * chargeSpeed;
+            e.x += e.vx * dt;
+        } else if (e.type === "scorpion") {
+            // Fast low scuttle + periodic hops
+            e.x += e.vx * dt;
+            e.jumpTimer = (e.jumpTimer || 1.5) - dt;
+            if (e.jumpTimer <= 0 && e.y >= 316) {
+                e.vy = -290;
+                e.jumpTimer = 1.6;
+            }
+            e.vy = (e.vy || 0) + 950 * dt;
+            e.y += e.vy * dt;
+            if (e.y >= 318) { e.y = 318; e.vy = 0; }
+        } else if (e.type === "grenadier") {
+            // Armored patrol that lobs grenades
+            e.x += e.vx * dt;
+            e.attackTimer -= dt;
+            if (e.attackTimer <= 0 && distToPlayer < 420) {
+                e.attackTimer = 2.6;
+                const dir = p.x < e.x ? -1 : 1;
+                engine.enemyProjectiles.push({
+                    x: e.x + e.w / 2, y: e.y + 8,
+                    vx: dir * 190, vy: -260, gravity: 620,
+                    kind: "grenade", life: 2.4
+                });
+            }
+        } else if (e.type === "boss") {
+            updateBossAI(e, p, dt, distToPlayer);
+        } else {
+            // Standard Redcoat / Taskmaster / Sentinel patrol
+            e.x += e.vx * dt;
+        }
+
+        // Keep patrolling enemies within bounds
+        if (e.minX !== undefined && e.maxX !== undefined && e.vx !== 0) {
+            if (e.x <= e.minX) { e.x = e.minX; e.vx = Math.abs(e.vx); }
+            if (e.x + e.w >= e.maxX) { e.x = e.maxX - e.w; e.vx = -Math.abs(e.vx); }
         }
 
         // Player vs Enemy Collision
         if (rectsOverlap(p, e)) {
-            const stomping = p.vy > 0 && (p.y + p.h - p.vy * dt) <= e.y + 14;
+            const stomping = p.vy > 0 && (p.y + p.h - p.vy * dt) <= e.y + 16;
             if (stomping) {
-                p.vy = -370; // Classic Mario bounce off enemy head!
-                damageEnemy(e, 1);
+                p.vy = -385;
+                damageEnemy(e, 1, true);
             } else if (p.invuln <= 0) {
                 hurtPlayer(false);
             }
         }
     }
 
-    // Update Particles & Boss Projectiles
+    // Update Enemy Projectiles
+    for (let i = engine.enemyProjectiles.length - 1; i >= 0; i--) {
+        const proj = engine.enemyProjectiles[i];
+        proj.life -= dt;
+        proj.vy += (proj.gravity || 0) * dt;
+        proj.x += proj.vx * dt;
+        proj.y += proj.vy * dt;
+
+        // Fire pillars rise from ground
+        if (proj.kind === "pillar") {
+            if (p.invuln <= 0 && rectsOverlap(p, { x: proj.x - 10, y: proj.y - proj.h, w: 20, h: proj.h })) {
+                hurtPlayer(false);
+                engine.enemyProjectiles.splice(i, 1);
+                continue;
+            }
+        } else if (p.invuln <= 0 && Math.hypot(proj.x - (p.x + p.w / 2), proj.y - (p.y + p.h / 2)) < 18) {
+            hurtPlayer(false);
+            engine.enemyProjectiles.splice(i, 1);
+            continue;
+        }
+
+        if (proj.life <= 0 || proj.y > viewH + 20) {
+            if (proj.kind === "grenade" || proj.kind === "mortar") {
+                spawnBurst(proj.x, proj.y, "#ff5400", 8);
+            }
+            engine.enemyProjectiles.splice(i, 1);
+        }
+    }
+
+    // Update Visual Particles
     for (let i = engine.particles.length - 1; i >= 0; i--) {
         const pt = engine.particles[i];
         pt.life -= dt;
         pt.vy += 420 * dt;
         pt.x += pt.vx * dt;
         pt.y += pt.vy * dt;
-
-        if (pt.isHazard && p.invuln <= 0 && Math.hypot(pt.x - (p.x + p.w / 2), pt.y - (p.y + p.h / 2)) < 20) {
-            hurtPlayer(false);
-            engine.particles.splice(i, 1);
-            continue;
-        }
         if (pt.life <= 0) engine.particles.splice(i, 1);
     }
 
-    // Update Floating Score Popups
+    // Update Floating Popups
     for (let i = engine.popups.length - 1; i >= 0; i--) {
         engine.popups[i].y -= 38 * dt;
         engine.popups[i].life -= dt;
         if (engine.popups[i].life <= 0) engine.popups.splice(i, 1);
     }
 
-    // Check Goal Flagpole!
+    // Check Goal Flagpole (only opens once Stage Boss is defeated!)
     const bossAlive = engine.enemies.some(e => e.type === "boss" && e.alive);
     if (!bossAlive && p.x + p.w >= engine.level.flagX) {
         engine.clearingLevel = true;
@@ -2020,7 +2335,7 @@ function updatePhysics(dt, viewW, viewH) {
         p.x = engine.level.flagX - 18;
         platState.score += 1000;
         SFX.win();
-        addPopup(engine.level.flagX, p.y - 20, "GOAL! +1000", "#ffd166");
+        addPopup(engine.level.flagX, p.y - 20, "STAGE CLEAR! +1000", "#ffd166");
         updateMarioHud();
     }
 
@@ -2029,15 +2344,118 @@ function updatePhysics(dt, viewW, viewH) {
     engine.cameraX += (Math.max(0, Math.min(engine.level.length - viewW, targetCam)) - engine.cameraX) * 0.14;
 }
 
+// ===== UNIQUE MULTI-PHASE BOSS AI =====
+function updateBossAI(boss, player, dt, dist) {
+    if (dist > 620) return; // Wait until hero enters boss arena
+
+    // Trigger Enraged Phase 2 at 50% HP
+    if (!boss.phase2Triggered && boss.hp <= Math.ceil(boss.maxHp / 2)) {
+        boss.phase2Triggered = true;
+        SFX.bossRoar();
+        addPopup(boss.x, boss.y - 30, "PHASE 2: ENRAGED!", "#ff4d6d");
+        spawnBurst(boss.x + boss.w / 2, boss.y + boss.h / 2, "#ff4d6d", 14);
+        // Final bosses summon a reinforcement guard in Phase 2
+        if (boss.bossId === "cornwallis" || boss.bossId === "taskmaster_chief") {
+            engine.enemies.push({
+                x: boss.minX + 20, y: 304, minX: boss.minX, maxX: boss.maxX,
+                vx: 110, type: boss.bossId === "cornwallis" ? "redcoat" : "taskmaster",
+                w: 28, h: 36, alive: true, squishTimer: 0
+            });
+        }
+    }
+
+    const speedMult = boss.phase2Triggered ? 1.35 : 1.0;
+    boss.attackTimer -= dt * speedMult;
+    boss.dashTimer = Math.max(0, (boss.dashTimer || 0) - dt);
+
+    // Horizontal movement or dash
+    const moveSpeed = (boss.dashTimer > 0 ? 290 : 125) * speedMult;
+    boss.vx = Math.sign(boss.vx || -1) * moveSpeed;
+    boss.x += boss.vx * dt;
+
+    // Boss jump physics
+    boss.vy = (boss.vy || 0) + 1150 * dt;
+    boss.y += boss.vy * dt;
+    const floorY = 340 - boss.h;
+    if (boss.y >= floorY) {
+        boss.y = floorY;
+        boss.vy = 0;
+    }
+
+    // Unique Boss Attack Patterns
+    if (boss.attackTimer <= 0) {
+        const dir = player.x < boss.x ? -1 : 1;
+        boss.vx = dir * Math.abs(boss.vx);
+
+        if (boss.bossId === "pitcairn") {
+            // Major Pitcairn: Musket volley + bayonet lunge
+            boss.attackTimer = 2.0;
+            boss.dashTimer = 0.65;
+            engine.enemyProjectiles.push({
+                x: boss.x + boss.w / 2, y: boss.y + 22,
+                vx: dir * 310, vy: 0, gravity: 0, kind: "musketball", life: 2.2
+            });
+        } else if (boss.bossId === "rall") {
+            // Colonel Rall: Twin Hessian Grenade Arc
+            boss.attackTimer = 2.1;
+            boss.vy = -360;
+            [-175, -245].forEach(vxMag => {
+                engine.enemyProjectiles.push({
+                    x: boss.x + boss.w / 2, y: boss.y + 14,
+                    vx: dir * Math.abs(vxMag), vy: -290, gravity: 640, kind: "grenade", life: 2.5
+                });
+            });
+        } else if (boss.bossId === "cornwallis") {
+            // General Cornwallis: Mortar barrage + saber dash
+            boss.attackTimer = 1.9;
+            boss.dashTimer = 0.7;
+            [-150, -230, -310].forEach(vxMag => {
+                engine.enemyProjectiles.push({
+                    x: boss.x + boss.w / 2, y: boss.y + 10,
+                    vx: dir * Math.abs(vxMag), vy: -340, gravity: 680, kind: "mortar", life: 2.8
+                });
+            });
+        } else if (boss.bossId === "taskmaster_chief") {
+            // Chief Taskmaster: Ground whip shockwave + jump
+            boss.attackTimer = 2.0;
+            boss.vy = -380;
+            engine.enemyProjectiles.push({
+                x: boss.x + (dir === 1 ? boss.w : 0), y: 332,
+                vx: dir * 280, vy: 0, gravity: 0, kind: "shockwave", life: 2.4
+            });
+        } else if (boss.bossId === "chariot_captain") {
+            // Chariot Captain: High-speed charge + spear throw
+            boss.attackTimer = 1.85;
+            boss.dashTimer = 0.85;
+            engine.enemyProjectiles.push({
+                x: boss.x + boss.w / 2, y: boss.y + 18,
+                vx: dir * 330, vy: -60, gravity: 150, kind: "arrow", life: 2.2
+            });
+        } else if (boss.bossId === "colossus") {
+            // Desert Colossus: Seismic leap + erupting fire pillars + falling boulders
+            boss.attackTimer = 2.0;
+            boss.vy = -440;
+            engine.enemyProjectiles.push({
+                x: player.x + 14, y: 340, vx: 0, vy: 0, gravity: 0,
+                kind: "pillar", h: 75, life: 1.1
+            });
+            engine.enemyProjectiles.push({
+                x: boss.x + dir * 140, y: 40, vx: dir * 60, vy: 120, gravity: 550,
+                kind: "cannonball", life: 2.4
+            });
+        }
+    }
+}
+
 function handleBlockHit(plat, idx) {
     plat.bumpOffset = -10;
-    if (plat.type === "qblock" && !plat.used) {
+    if ((plat.type === "crate" || plat.type === "chest") && !plat.used) {
         plat.used = true;
         if (plat.reward === "powerup") {
             SFX.coin();
             engine.powerups.push({
                 x: plat.x + 6, y: plat.y - 30, w: 28, h: 28,
-                vx: 75, vy: -180
+                vx: 80, vy: -180
             });
         } else {
             platState.coins++;
@@ -2046,9 +2464,9 @@ function handleBlockHit(plat, idx) {
             addPopup(plat.x + 10, plat.y - 20, "+100");
             updateMarioHud();
         }
-    } else if (plat.type === "brick") {
+    } else if (plat.type === "timber" || plat.type === "sandblock") {
         SFX.stomp();
-        spawnBurst(plat.x + 20, plat.y + 20, "#b5651d", 8);
+        spawnBurst(plat.x + 20, plat.y + 20, plat.type === "timber" ? "#8d5524" : "#dda15e", 8);
         engine.platforms.splice(idx, 1);
         platState.score += 50;
         updateMarioHud();
@@ -2057,24 +2475,32 @@ function handleBlockHit(plat, idx) {
     }
 }
 
-function damageEnemy(e, dmg) {
-    SFX.stomp();
+function damageEnemy(e, dmg, isStomp) {
+    // Armored enemies (Grenadiers, Cannoneers, Sentinels) & Bosses take multiple hits!
     if (e.type === "boss") {
+        SFX.stomp();
         e.hp -= dmg;
         spawnBurst(e.x + e.w / 2, e.y + e.h / 2, "#ffd166", 10);
         if (e.hp <= 0) {
             e.alive = false;
-            e.squishTimer = 0.6;
-            platState.score += 1500;
-            addPopup(e.x, e.y - 20, "BOSS DEFEATED! +1500", "#52b788");
+            e.squishTimer = 0.7;
+            platState.score += 2000;
+            SFX.win();
+            addPopup(e.x, e.y - 24, e.name + " DEFEATED! +2000", "#52b788");
         } else {
-            addPopup(e.x, e.y - 16, "HIT! (" + e.hp + " HP LEFT)", "#ffd166");
+            addPopup(e.x, e.y - 18, "HIT! (" + e.hp + "/" + e.maxHp + " HP)", "#ffd166");
         }
+    } else if (e.hp > 1) {
+        e.hp -= dmg;
+        SFX.armorClank();
+        spawnBurst(e.x + e.w / 2, e.y + 10, "#adb5bd", 6);
+        addPopup(e.x, e.y - 14, "ARMOR BROKEN!", "#90e0ef");
     } else {
+        SFX.stomp();
         e.alive = false;
         e.squishTimer = 0.45;
-        platState.score += 200;
-        addPopup(e.x, e.y - 12, "+200");
+        platState.score += 250;
+        addPopup(e.x, e.y - 12, "+250");
     }
     updateMarioHud();
 }
@@ -2082,11 +2508,10 @@ function damageEnemy(e, dmg) {
 function hurtPlayer(instantFall) {
     SFX.hurt();
     if (!instantFall && platState.powered) {
-        // Lose power-up instead of a life, just like Super Mario!
         platState.powered = false;
         engine.player.h = 34;
         engine.player.invuln = 1.6;
-        addPopup(engine.player.x, engine.player.y - 16, "SHIELD LOST!", "#ff4d6d");
+        addPopup(engine.player.x, engine.player.y - 16, "UPGRADE LOST!", "#ff4d6d");
         updateMarioHud();
         return;
     }
@@ -2098,15 +2523,14 @@ function hurtPlayer(instantFall) {
     if (platState.lives <= 0) {
         stopEngine();
         const banner = document.getElementById("level-banner");
-        document.getElementById("banner-title").textContent = "Out of Lives — Regroup & Try Again!";
-        document.getElementById("banner-text").textContent = "Every struggle for freedom takes perseverance. Jump on enemies from above and hit '?' blocks for power-ups!";
+        document.getElementById("banner-title").textContent = "Out of Resolve — Regroup & Try Again!";
+        document.getElementById("banner-text").textContent = "Stomp armored foes twice or bump Supply Crates / Relic Chests for ranged power-ups!";
         document.getElementById("banner-insight").textContent = engine.level.insight;
         const btn = document.getElementById("btn-banner-next");
         btn.textContent = "🔄 Restart Campaign";
         btn.onclick = () => startCampaign(platState.campaign);
         banner.classList.remove("hidden");
     } else {
-        // Respawn at start of current stage
         loadLevel(platState.levelIdx);
     }
 }
@@ -2117,9 +2541,9 @@ function completeCurrentStage() {
     const isFinal = platState.levelIdx + 1 >= cData.levels.length;
 
     const banner = document.getElementById("level-banner");
-    document.getElementById("banner-title").textContent = "🚩 " + engine.level.title + " — CLEAR!";
+    document.getElementById("banner-title").textContent = "🚩 " + engine.level.title + " — VICTORY!";
     document.getElementById("banner-text").textContent =
-        "You reached the Goal Flagpole with a score of " + platState.score + "!";
+        "You defeated the stage boss and raised the banner with a score of " + platState.score + "!";
     document.getElementById("banner-insight").textContent = engine.level.insight;
 
     const btn = document.getElementById("btn-banner-next");
@@ -2127,7 +2551,7 @@ function completeCurrentStage() {
         btn.textContent = "🏆 Claim Campaign Victory!";
         btn.onclick = () => finishCampaignVictory();
     } else {
-        btn.textContent = "Advance to " + cData.levels[platState.levelIdx + 1].world + " →";
+        btn.textContent = "Advance to Stage " + cData.levels[platState.levelIdx + 1].world + " →";
         btn.onclick = () => loadLevel(platState.levelIdx + 1);
     }
     banner.classList.remove("hidden");
@@ -2141,8 +2565,8 @@ function finishCampaignVictory() {
     document.getElementById("sum-rank").textContent =
         platState.campaign === "revolution" ? "Hero of American Independence" : "Leader of the Exodus";
     document.getElementById("sum-message").textContent =
-        "Congratulations! You cleared all 3 platforming worlds of " + cData.heroName +
-        "'s journey. Try the other historical road to compare both struggles for freedom!";
+        "Congratulations! You defeated all 3 bosses and cleared " + cData.heroName +
+        "'s extended journey. Try the other historical road to compare both struggles for freedom!";
     document.getElementById("sum-score").textContent = platState.score;
     document.getElementById("sum-coins").textContent = platState.coins;
 
@@ -2174,7 +2598,7 @@ function rectsOverlap(a, b) {
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-// ===== RENDER RETRO MARIO-STYLE WORLD =====
+// ===== RENDER ORIGINAL HISTORICAL PLATFORMER WORLD =====
 function renderWorld(ctx, w, h) {
     const theme = engine.level.theme;
     const cam = engine.cameraX;
@@ -2183,20 +2607,17 @@ function renderWorld(ctx, w, h) {
     if (theme === "grass") {
         ctx.fillStyle = "#5c94fc";
         ctx.fillRect(0, 0, w, h);
-        // Fluffy Mario-style clouds & hills
         drawClouds(ctx, w, cam, "rgba(255,255,255,0.88)");
         ctx.fillStyle = "#2d6a4f";
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 10; i++) {
             const hx = i * 480 - (cam * 0.35) % 480;
             ctx.beginPath(); ctx.arc(hx + 120, 340, 110, Math.PI, 0); ctx.fill();
         }
     } else if (theme === "winter") {
         ctx.fillStyle = "#14213d";
         ctx.fillRect(0, 0, w, h);
-        // Moon & Stars
         ctx.fillStyle = "#fefae0";
         ctx.beginPath(); ctx.arc(w - 110, 65, 26, 0, Math.PI * 2); ctx.fill();
-        // Freezing river water at bottom
         ctx.fillStyle = "#0077b6";
         ctx.fillRect(0, 355, w, 45);
     } else if (theme === "fort") {
@@ -2206,28 +2627,26 @@ function renderWorld(ctx, w, h) {
     } else if (theme === "desert") {
         ctx.fillStyle = "#f4a261";
         ctx.fillRect(0, 0, w, h);
-        // Distant Pyramids in parallax
         ctx.fillStyle = "#d4a373";
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 8; i++) {
             const px = i * 560 - (cam * 0.3) % 560;
             ctx.beginPath(); ctx.moveTo(px, 340); ctx.lineTo(px + 130, 170); ctx.lineTo(px + 260, 340); ctx.fill();
         }
     } else if (theme === "redsea") {
         ctx.fillStyle = "#e9d8a6";
         ctx.fillRect(0, 0, w, h);
-        // Towering parted walls of water in background!
         ctx.fillStyle = "rgba(0, 119, 182, 0.72)";
-        ctx.fillRect(0, 0, w, 95);
+        ctx.fillRect(0, 0, w, 92);
         ctx.fillStyle = "#90e0ef";
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 18; i++) {
             const wx = i * 160 - (cam * 0.5) % 160;
-            ctx.beginPath(); ctx.arc(wx + 40, 95, 45, 0, Math.PI); ctx.fill();
+            ctx.beginPath(); ctx.arc(wx + 40, 92, 45, 0, Math.PI); ctx.fill();
         }
     } else if (theme === "sinai") {
         ctx.fillStyle = "#6d597a";
         ctx.fillRect(0, 0, w, h);
         ctx.fillStyle = "#b56576";
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 8; i++) {
             const mx = i * 520 - (cam * 0.35) % 520;
             ctx.beginPath(); ctx.moveTo(mx, 340); ctx.lineTo(mx + 150, 130); ctx.lineTo(mx + 300, 340); ctx.fill();
         }
@@ -2236,79 +2655,132 @@ function renderWorld(ctx, w, h) {
     ctx.save();
     ctx.translate(-cam, 0);
 
-    // 2. Platforms, Bricks & '?' Blocks
+    // 2. Platforms, Continental Supply Crates & Covenant Relic Chests (NO '?' blocks!)
     engine.platforms.forEach(plat => {
+        if (plat.collapsed) return;
+        const shake = (plat.type === "crumble" && plat.crumbleTimer > 0) ? Math.sin(engine.timeElapsed * 55) * 3 : 0;
         const py = plat.y + (plat.bumpOffset || 0);
+        const px = plat.x + shake;
+
         if (plat.type === "ground") {
             ctx.fillStyle = "#8d5524";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.fillStyle = "#40916c";
-            ctx.fillRect(plat.x, py, plat.w, 12);
+            ctx.fillRect(px, py, plat.w, 12);
         } else if (plat.type === "snow") {
             ctx.fillStyle = "#4a5759";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.fillStyle = "#ffffff";
-            ctx.fillRect(plat.x, py, plat.w, 12);
+            ctx.fillRect(px, py, plat.w, 12);
         } else if (plat.type === "sand") {
             ctx.fillStyle = "#dda15e";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.fillStyle = "#faedcd";
-            ctx.fillRect(plat.x, py, plat.w, 10);
+            ctx.fillRect(px, py, plat.w, 10);
         } else if (plat.type === "ice") {
             ctx.fillStyle = "#caf0f8";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.strokeStyle = "#00b4d8";
-            ctx.strokeRect(plat.x, py, plat.w, plat.h);
+            ctx.strokeRect(px, py, plat.w, plat.h);
         } else if (plat.type === "coral") {
             ctx.fillStyle = "#48cae4";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.strokeStyle = "#023e8a";
-            ctx.strokeRect(plat.x, py, plat.w, plat.h);
-        } else if (plat.type === "pipe" || plat.type === "pillar") {
-            ctx.fillStyle = plat.type === "pipe" ? "#2d6a4f" : "#bc6c25";
-            ctx.fillRect(plat.x + 4, py + 12, plat.w - 8, plat.h - 12);
-            ctx.fillRect(plat.x, py, plat.w, 14);
-            ctx.strokeStyle = "#1b4332";
-            ctx.strokeRect(plat.x, py, plat.w, 14);
-        } else if (plat.type === "qblock") {
-            ctx.fillStyle = plat.used ? "#8d99ae" : "#ffb703";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.strokeRect(px, py, plat.w, plat.h);
+        } else if (plat.type === "crumble") {
+            ctx.fillStyle = plat.crumbleTimer > 0 ? "#e76f51" : "#bc6c25";
+            ctx.fillRect(px, py, plat.w, plat.h);
+            ctx.strokeStyle = "#3d251e";
+            ctx.strokeRect(px, py, plat.w, plat.h);
+        } else if (plat.type === "wall" || plat.type === "pillar") {
+            ctx.fillStyle = plat.type === "wall" ? "#5c677d" : "#bc6c25";
+            ctx.fillRect(px + 3, py + 10, plat.w - 6, plat.h - 10);
+            ctx.fillRect(px, py, plat.w, 12);
+            ctx.strokeStyle = "#1b263b";
+            ctx.strokeRect(px, py, plat.w, 12);
+        } else if (plat.type === "crate") {
+            // Original Wooden Continental Supply Crate with Brass Corner Braces & Star Emblem
+            ctx.fillStyle = plat.used ? "#6c757d" : "#8b5a2b";
+            ctx.fillRect(px, py, plat.w, plat.h);
+            ctx.strokeStyle = plat.used ? "#495057" : "#ffd166";
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(px + 1, py + 1, plat.w - 2, plat.h - 2);
+            // Diagonal crate crossbeam
+            ctx.beginPath();
+            ctx.moveTo(px + 4, py + 4); ctx.lineTo(px + plat.w - 4, py + plat.h - 4);
+            ctx.stroke();
+            if (!plat.used) {
+                ctx.fillStyle = "#ffd166";
+                ctx.font = "bold 20px Georgia";
+                ctx.fillText("★", px + 10, py + 27);
+            }
+        } else if (plat.type === "chest") {
+            // Original Golden Covenant Relic Chest with Arch Lid & Lamp/Scroll Emblem
+            ctx.fillStyle = plat.used ? "#7f8c8d" : "#d4a373";
+            ctx.fillRect(px, py + 6, plat.w, plat.h - 6);
+            ctx.fillStyle = plat.used ? "#6c757d" : "#ffb703";
+            ctx.fillRect(px - 1, py, plat.w + 2, 12);
             ctx.strokeStyle = "#5c3d00";
             ctx.lineWidth = 2;
-            ctx.strokeRect(plat.x, py, plat.w, plat.h);
+            ctx.strokeRect(px, py, plat.w, plat.h);
             if (!plat.used) {
-                ctx.fillStyle = "#172b3a";
-                ctx.font = "bold 22px Courier New";
-                ctx.fillText("?", plat.x + 13, py + 28);
+                ctx.fillStyle = "#fffaf1";
+                ctx.font = "bold 18px Georgia";
+                ctx.fillText("✦", px + 11, py + 29);
             }
-        } else if (plat.type === "brick") {
-            ctx.fillStyle = "#b5651d";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+        } else if (plat.type === "timber" || plat.type === "sandblock") {
+            ctx.fillStyle = plat.type === "timber" ? "#a47148" : "#c89666";
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.strokeStyle = "#4a2511";
-            ctx.strokeRect(plat.x, py, plat.w, plat.h);
-            ctx.beginPath();
-            ctx.moveTo(plat.x, py + 20); ctx.lineTo(plat.x + plat.w, py + 20);
-            ctx.moveTo(plat.x + 20, py); ctx.lineTo(plat.x + 20, py + 20);
-            ctx.stroke();
+            ctx.strokeRect(px, py, plat.w, plat.h);
         } else {
             ctx.fillStyle = "#6c757d";
-            ctx.fillRect(plat.x, py, plat.w, plat.h);
+            ctx.fillRect(px, py, plat.w, plat.h);
             ctx.strokeStyle = "#343a40";
-            ctx.strokeRect(plat.x, py, plat.w, plat.h);
+            ctx.strokeRect(px, py, plat.w, plat.h);
         }
     });
 
-    // 3. Goal Flagpole
+    // 3. Ground Hazards (Spikes / Fire)
+    engine.hazards.forEach(hz => {
+        if (hz.type === "spikes") {
+            ctx.fillStyle = "#adb5bd";
+            for (let sx = hz.x; sx < hz.x + hz.w; sx += 12) {
+                ctx.beginPath();
+                ctx.moveTo(sx, hz.y + hz.h);
+                ctx.lineTo(sx + 6, hz.y);
+                ctx.lineTo(sx + 12, hz.y + hz.h);
+                ctx.fill();
+            }
+        } else {
+            ctx.fillStyle = "#ff5400";
+            for (let fx = hz.x; fx < hz.x + hz.w; fx += 14) {
+                const flick = Math.sin(engine.timeElapsed * 18 + fx) * 4;
+                ctx.beginPath();
+                ctx.moveTo(fx, hz.y + hz.h);
+                ctx.lineTo(fx + 7, hz.y - 4 + flick);
+                ctx.lineTo(fx + 14, hz.y + hz.h);
+                ctx.fill();
+            }
+        }
+    });
+
+    // 4. Goal Flagpole (Locked until Boss is defeated!)
+    const bossAlive = engine.enemies.some(e => e.type === "boss" && e.alive);
     const fx = engine.level.flagX;
     ctx.fillStyle = "#fffaf1";
     ctx.fillRect(fx, 110, 6, 230);
-    ctx.fillStyle = "#ffb703";
+    ctx.fillStyle = bossAlive ? "#6c757d" : "#ffb703";
     ctx.beginPath(); ctx.arc(fx + 3, 106, 9, 0, Math.PI * 2); ctx.fill();
-    // Flag banner
-    ctx.fillStyle = platState.campaign === "revolution" ? "#c1121f" : "#2a9d8f";
+    ctx.fillStyle = bossAlive ? "#495057" : (platState.campaign === "revolution" ? "#c1121f" : "#2a9d8f");
     ctx.fillRect(fx + 6, engine.flagAnimY, 44, 28);
+    if (bossAlive) {
+        ctx.fillStyle = "#ffd166";
+        ctx.font = "bold 11px Courier New";
+        ctx.fillText("DEFEAT BOSS", fx - 24, 92);
+    }
 
-    // 4. Collectible Coins / Manna
+    // 5. Collectible Stars / Manna
     engine.coins.forEach(c => {
         if (!c.collected) {
             const bob = Math.sin(engine.timeElapsed * 5 + c.x) * 3;
@@ -2319,32 +2791,75 @@ function renderWorld(ctx, w, h) {
         }
     });
 
-    // 5. Power-Ups
+    // 6. Power-Ups (Powder Horn / Sacred Scroll Orb)
     engine.powerups.forEach(pu => {
-        ctx.fillStyle = "#e63946";
+        ctx.fillStyle = platState.campaign === "revolution" ? "#1d3557" : "#2a9d8f";
         ctx.beginPath(); ctx.arc(pu.x + 14, pu.y + 14, 14, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#ffd166";
         ctx.beginPath(); ctx.arc(pu.x + 14, pu.y + 14, 7, 0, Math.PI * 2); ctx.fill();
     });
 
-    // 6. Enemies & Bosses
+    // 7. Distinct Enemies & Multi-Phase Bosses
     engine.enemies.forEach(e => {
         if (!e.alive && e.squishTimer <= 0) return;
         const eh = e.alive ? e.h : 12;
         const ey = e.alive ? e.y : e.y + e.h - 12;
 
         if (e.type === "boss") {
-            ctx.fillStyle = "#780000";
+            // Boss Body & Enraged Aura
+            if (e.phase2Triggered) {
+                ctx.strokeStyle = "#ff4d6d";
+                ctx.lineWidth = 3;
+                ctx.strokeRect(e.x - 4, ey - 4, e.w + 8, eh + 8);
+            }
+            ctx.fillStyle = platState.campaign === "revolution" ? "#800f2f" : "#582f0e";
             ctx.fillRect(e.x, ey, e.w, eh);
+            // Commander Hat / Crown
             ctx.fillStyle = "#ffb703";
-            ctx.fillRect(e.x + 6, ey - 8, e.w - 12, 10);
-            // Boss Health Bar
+            ctx.fillRect(e.x + 4, ey - 10, e.w - 8, 12);
+            // Boss Name & Health Bar
+            ctx.fillStyle = "#fff";
+            ctx.font = "bold 11px Courier New";
+            ctx.fillText(e.name, e.x - 18, ey - 30);
             ctx.fillStyle = "#000";
-            ctx.fillRect(e.x - 10, ey - 24, 64, 8);
-            ctx.fillStyle = "#52b788";
-            ctx.fillRect(e.x - 10, ey - 24, 64 * (e.hp / e.maxHp), 8);
+            ctx.fillRect(e.x - 16, ey - 24, 80, 9);
+            ctx.fillStyle = e.phase2Triggered ? "#ff4d6d" : "#52b788";
+            ctx.fillRect(e.x - 16, ey - 24, 80 * Math.max(0, e.hp / e.maxHp), 9);
+        } else if (e.type === "chariot" || e.type === "dragoon") {
+            ctx.fillStyle = e.type === "dragoon" ? "#9b2226" : "#ca6702";
+            ctx.fillRect(e.x, ey + 8, e.w, eh - 8);
+            ctx.fillStyle = "#2b2d42";
+            ctx.beginPath();
+            ctx.arc(e.x + 10, ey + eh, 7, 0, Math.PI * 2);
+            ctx.arc(e.x + e.w - 10, ey + eh, 7, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (e.type === "scorpion") {
+            ctx.fillStyle = "#5f0f40";
+            ctx.fillRect(e.x, ey + 6, e.w, eh - 6);
+            ctx.fillStyle = "#fb8b24";
+            ctx.fillRect(e.x + 4, ey, 8, 8);
+        } else if (e.type === "cannoneer") {
+            ctx.fillStyle = "#2b2d42";
+            ctx.fillRect(e.x, ey + 14, e.w + 6, eh - 14);
+            ctx.fillStyle = "#c1121f";
+            ctx.fillRect(e.x + 4, ey, 16, 16);
+        } else if (e.type === "grenadier" || e.type === "sentinel") {
+            ctx.fillStyle = e.type === "grenadier" ? "#1d3557" : "#495057";
+            ctx.fillRect(e.x, ey, e.w, eh);
+            if (e.hp > 1 && e.alive) {
+                // Metallic Armor Shield Overlay
+                ctx.strokeStyle = "#90e0ef";
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(e.x - 1, ey - 1, e.w + 2, eh + 2);
+            }
+        } else if (e.type === "sharpshooter" || e.type === "archer") {
+            ctx.fillStyle = e.type === "sharpshooter" ? "#2d6a4f" : "#9c6644";
+            ctx.fillRect(e.x, ey, e.w, eh);
+            ctx.fillStyle = "#ffd166";
+            ctx.fillRect(e.x - 4, ey + 12, e.w + 8, 4);
         } else {
-            ctx.fillStyle = (e.type === "redcoat" || e.type === "hessian") ? "#c1121f" : "#bc6c25";
+            // Standard Redcoat / Taskmaster
+            ctx.fillStyle = e.type === "redcoat" ? "#c1121f" : "#bc6c25";
             ctx.fillRect(e.x, ey, e.w, eh);
             if (e.alive) {
                 ctx.fillStyle = "#1d3557";
@@ -2353,40 +2868,51 @@ function renderWorld(ctx, w, h) {
         }
     });
 
-    // 7. Projectiles & Particles
+    // 8. Projectiles & Particles
     engine.fireballs.forEach(fb => {
         ctx.fillStyle = "#ffbe0b";
         ctx.beginPath(); ctx.arc(fb.x, fb.y, 7, 0, Math.PI * 2); ctx.fill();
     });
 
-    engine.particles.forEach(pt => {
-        ctx.fillStyle = pt.isHazard ? "#2b2d42" : pt.color;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.isHazard ? 8 : 4, 0, Math.PI * 2); ctx.fill();
+    engine.enemyProjectiles.forEach(proj => {
+        if (proj.kind === "pillar") {
+            ctx.fillStyle = "rgba(255, 84, 0, 0.85)";
+            ctx.fillRect(proj.x - 10, proj.y - proj.h, 20, proj.h);
+        } else if (proj.kind === "arrow") {
+            ctx.fillStyle = "#ffd166";
+            ctx.fillRect(proj.x - 10, proj.y - 2, 20, 4);
+        } else if (proj.kind === "shockwave") {
+            ctx.fillStyle = "#ff9f1c";
+            ctx.beginPath(); ctx.arc(proj.x, proj.y, 11, Math.PI, 0); ctx.fill();
+        } else {
+            ctx.fillStyle = (proj.kind === "grenade" || proj.kind === "mortar") ? "#d00000" : "#2b2d42";
+            ctx.beginPath(); ctx.arc(proj.x, proj.y, 7, 0, Math.PI * 2); ctx.fill();
+        }
     });
 
-    // 8. Hero Character (Washington or Moses)
+    engine.particles.forEach(pt => {
+        ctx.fillStyle = pt.color;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 9. Hero Character (Washington or Moses)
     const p = engine.player;
     if (!(p.invuln > 0 && Math.floor(p.invuln * 16) % 2 === 0)) {
-        // Coat / Robe
         ctx.fillStyle = platState.campaign === "revolution" ? "#1d3557" : "#2a9d8f";
         ctx.fillRect(p.x + 3, p.y + 12, p.w - 6, p.h - 16);
-        // Buff lapel or sash
         ctx.fillStyle = platState.powered ? "#ffd166" : "#e9d8a6";
         ctx.fillRect(p.x + 8, p.y + 14, p.w - 16, p.h - 20);
-        // Head
         ctx.fillStyle = "#ffcdb2";
         ctx.fillRect(p.x + 6, p.y + 2, p.w - 12, 12);
-        // Hat / Headpiece
         ctx.fillStyle = platState.campaign === "revolution" ? "#14213d" : "#c49a55";
         ctx.fillRect(p.x + 2, p.y - 3, p.w - 4, 6);
-        // Legs animation
         const stride = Math.sin(p.walkFrame) * 4;
         ctx.fillStyle = "#2b2d42";
         ctx.fillRect(p.x + 5, p.y + p.h - 6, 7, 6 + stride * 0.4);
         ctx.fillRect(p.x + p.w - 12, p.y + p.h - 6, 7, 6 - stride * 0.4);
     }
 
-    // 9. Floating Score Popups
+    // 10. Floating Score Popups
     engine.popups.forEach(pop => {
         ctx.fillStyle = pop.color;
         ctx.font = "bold 14px Courier New";
