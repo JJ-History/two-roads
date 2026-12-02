@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Two Roads To Freedom</title>
+<title>Two Roads To Freedom — Interactive Historical Game</title>
 
 <style>
 /* ===== GENERAL STYLING ===== */
@@ -25,7 +24,8 @@ header {
     background: linear-gradient(135deg, #172b3a, #31566a);
     color: white;
     text-align: center;
-    padding: 75px 20px;
+    padding: 65px 20px 55px;
+    border-bottom: 4px solid #c49a55;
 }
 
 header h1 {
@@ -37,16 +37,36 @@ header h1 {
 header p {
     font-size: 1.2rem;
     max-width: 750px;
-    margin: 15px auto 0;
+    margin: 15px auto 25px;
+}
+
+.hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, #c49a55, #d9b06a);
+    color: #172b3a;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    background: #e2bc78;
 }
 
 nav {
     background: #172b3a;
-    padding: 14px 10px;
+    padding: 12px 10px;
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -56,14 +76,25 @@ nav {
 nav a {
     color: white;
     text-decoration: none;
-    padding: 8px 13px;
+    padding: 8px 12px;
     border-radius: 5px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 nav a:hover {
     background: #c49a55;
     color: #172b3a;
+}
+
+nav a.nav-game-btn {
+    background: #c49a55;
+    color: #172b3a;
+    font-weight: bold;
+}
+
+nav a.nav-game-btn:hover {
+    background: #e2bc78;
 }
 
 main {
@@ -175,15 +206,339 @@ button {
     border-radius: 6px;
     padding: 12px 20px;
     font-size: 1rem;
+    font-family: Georgia, "Times New Roman", serif;
     cursor: pointer;
-    margin: 8px 5px 8px 0;
+    margin: 8px 6px 8px 0;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-button:hover {
+button:hover:not(:disabled) {
     background: #c49a55;
+    color: #172b3a;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== INTERACTIVE GAME STYLING ===== */
+.game-container {
+    background: #fffaf1;
+    border: 2px solid #c49a55;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(23, 43, 58, 0.12);
+    margin-top: 25px;
+}
+
+.game-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #172b3a;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.badge-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.badge-pill {
+    background: #28465c;
+    border: 1px solid #537a96;
+    color: #cfdbe3;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-pill.unlocked {
+    background: linear-gradient(135deg, #c49a55, #e2bc78);
+    color: #172b3a;
+    border-color: #fff;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(196, 154, 85, 0.45);
+}
+
+.mode-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.mode-card {
+    background: #f5f0e6;
+    border: 2px solid #d8cbb6;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.mode-card:hover {
+    border-color: #c49a55;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.mode-card h4 {
+    color: #172b3a;
+    font-size: 1.3rem;
+    margin: 8px 0 10px;
+}
+
+.mode-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+/* Resource Meters */
+.hud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-box {
+    background: #f5f0e6;
+    border: 1px solid #d8cbb6;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #172b3a;
+    margin-bottom: 6px;
+}
+
+.meter-track {
+    width: 100%;
+    height: 12px;
+    background: #ded1bc;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.fill-morale { background: #2d6a4f; }
+.fill-supplies { background: #b5651d; }
+.fill-unity { background: #23465a; }
+
+.stage-banner {
+    background: #e9dfce;
+    border-left: 5px solid #23465a;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 18px;
+}
+
+.stage-tag {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #76552d;
+    font-weight: bold;
+}
+
+.choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.choice-btn {
+    background: #f5f0e6;
+    color: #28251f;
+    border: 2px solid #d8cbb6;
+    text-align: left;
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-size: 1.02rem;
+    margin: 0;
+    line-height: 1.5;
+    box-shadow: none;
+}
+
+.choice-btn:hover:not(:disabled) {
+    background: #e9dfce;
+    border-color: #c49a55;
     color: #172b3a;
 }
 
+.feedback-panel {
+    background: #e4ebeb;
+    border: 1px solid #b5c7c7;
+    border-left: 5px solid #23465a;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 20px;
+    animation: fadeIn 0.35s ease;
+}
+
+.delta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.delta-pill {
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.delta-pos { background: #d1e7dd; color: #0f5132; }
+.delta-neg { background: #f8d7da; color: #842029; }
+.delta-neu { background: #e2e3e5; color: #41464b; }
+
+/* Canvas Mini-Game */
+.canvas-wrapper {
+    background: #172b3a;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 16px;
+    text-align: center;
+    color: white;
+}
+
+.canvas-hud {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+#crossing-canvas {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border-radius: 8px;
+    background: #1d3b53;
+    touch-action: none;
+}
+
+.touch-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.touch-btn {
+    background: #c49a55;
+    color: #172b3a;
+    font-weight: bold;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    margin: 0;
+    user-select: none;
+}
+
+/* Sorting Mini-Game */
+.sort-arena {
+    background: #f5f0e6;
+    border: 2px solid #d8cbb6;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.sort-card {
+    background: #fffaf1;
+    border: 2px solid #c49a55;
+    border-radius: 10px;
+    padding: 22px;
+    max-width: 580px;
+    margin: 15px auto;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #172b3a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sort-buckets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.bucket-btn {
+    padding: 14px 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.bucket-exodus { background: #76552d; color: white; }
+.bucket-revolution { background: #23465a; color: white; }
+.bucket-both { background: #2d6a4f; color: white; }
+
+/* Summary Screen */
+.summary-box {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.rank-emblem {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+}
+
+.rank-title {
+    font-size: 1.8rem;
+    color: #23465a;
+    margin: 5px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== QUIZ STYLING ===== */
 .quiz-question {
     background: #fffaf1;
     padding: 20px;
@@ -226,11 +581,20 @@ footer a {
 
     nav a {
         font-size: 0.85rem;
+        padding: 6px 10px;
     }
 
     th, td {
         padding: 8px;
         font-size: 0.9rem;
+    }
+
+    .game-container {
+        padding: 16px;
+    }
+
+    #crossing-canvas {
+        height: 260px;
     }
 }
 </style>
@@ -245,10 +609,12 @@ footer a {
         Revolution through history, leadership, sacrifice, and the
         struggle for freedom.
     </p>
+    <a href="#game" class="hero-cta">⚔️ Play the Interactive Challenge</a>
 </header>
 
 <nav>
     <a href="#home">Home</a>
+    <a href="#game" class="nav-game-btn">🎮 Play Game</a>
     <a href="#background">Background</a>
     <a href="#leaders">Leaders</a>
     <a href="#crossings">Crossings</a>
@@ -300,12 +666,244 @@ footer a {
     </div>
 
     <p>
-        This website examines the two stories side by side. It also
-        considers an important difference: the Exodus is a biblical
+        This website examines the two stories side by side—and lets you
+        step into the shoes of historical leaders in the interactive challenge below.
+        It also considers an important difference: the Exodus is a biblical
         narrative, while the American Revolution is a historical event
         documented through letters, records, newspapers, and other
         historical evidence.
     </p>
+</section>
+
+<!-- ===== INTERACTIVE GAME SECTION ===== -->
+<section id="game">
+    <h2>Journey to Freedom: Interactive Challenge</h2>
+    <p>
+        Step into history! Manage your people's <strong>Morale/Faith</strong>,
+        <strong>Supplies/Provisions</strong>, and <strong>Unity/Resolve</strong> across
+        pivotal moments, navigate perilous water crossings, and test your mastery
+        of both roads to freedom.
+    </p>
+
+    <div class="game-container" id="game-app">
+        <!-- Top Status & Badges Bar -->
+        <div class="game-top-bar">
+            <div>
+                <strong>🏆 Historian Progress &amp; Badges</strong>
+                <div style="font-size: 0.85rem; color: #d8cbb6;">Complete both campaigns to unlock Master Historian!</div>
+            </div>
+            <div class="badge-shelf" id="badge-shelf">
+                <span class="badge-pill" id="badge-exodus">📜 Exodus Guide</span>
+                <span class="badge-pill" id="badge-revolution">🗽 Patriot Commander</span>
+                <span class="badge-pill" id="badge-crossing">🌊 Master Navigator</span>
+                <span class="badge-pill" id="badge-master">👑 Master Historian</span>
+            </div>
+        </div>
+
+        <!-- SCREEN 1: CAMPAIGN SELECTOR -->
+        <div id="screen-select">
+            <h3 style="margin-top: 0; text-align: center;">Choose Your Road to Freedom</h3>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 15px;">
+                Every decision affects your resources. Keep your meters above zero to survive
+                all stages, then complete the bonus <em>Fact or Comparison</em> speed round!
+            </p>
+
+            <div class="mode-selector-grid">
+                <div class="mode-card">
+                    <div>
+                        <div class="mode-icon">🏜️</div>
+                        <h4>The Exodus: Journey from Egypt</h4>
+                        <p style="font-size: 0.95rem;">
+                            Lead the Israelites alongside <strong>Moses</strong> from slavery in Egypt,
+                            across the parted Red Sea, and through the harsh wilderness.
+                        </p>
+                    </div>
+                    <button type="button" onclick="startCampaign('exodus')">Play Exodus Campaign</button>
+                </div>
+
+                <div class="mode-card">
+                    <div>
+                        <div class="mode-icon">⛵</div>
+                        <h4>The Revolution: Fight for Independence</h4>
+                        <p style="font-size: 0.95rem;">
+                            Command the Continental Army with <strong>George Washington</strong> from
+                            colonial unrest across the icy Delaware to victory at Yorktown.
+                        </p>
+                    </div>
+                    <button type="button" onclick="startCampaign('revolution')">Play Revolution Campaign</button>
+                </div>
+
+                <div class="mode-card">
+                    <div>
+                        <div class="mode-icon">⚖️</div>
+                        <h4>Two Roads: Combined Challenge</h4>
+                        <p style="font-size: 0.95rem;">
+                            Experience alternating turning points from <strong>both</strong> stories
+                            back-to-back in a 6-stage comparative leadership test!
+                        </p>
+                    </div>
+                    <button type="button" onclick="startCampaign('combined')">Play Combined Mode</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid #ded1bc;">
+                <span style="font-size: 0.95rem; color: #76552d;">Want a quick standalone challenge? </span>
+                <button type="button" onclick="startStandaloneSorting()">⚡ Play Fact or Comparison Speed Round</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE CAMPAIGN STAGE -->
+        <div id="screen-play" class="hidden">
+            <!-- Resource Meters -->
+            <div class="hud-grid">
+                <div class="stat-box">
+                    <div class="stat-header">
+                        <span id="label-morale">✨ Faith &amp; Morale</span>
+                        <span id="val-morale">70%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-morale" id="bar-morale" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-header">
+                        <span id="label-supplies">🍞 Supplies &amp; Provisions</span>
+                        <span id="val-supplies">70%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-supplies" id="bar-supplies" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-header">
+                        <span id="label-unity">🤝 Unity &amp; Resolve</span>
+                        <span id="val-unity">70%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-unity" id="bar-unity" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-header">
+                        <span>⭐ Score</span>
+                        <span id="val-score">0</span>
+                    </div>
+                    <div style="font-size: 0.85rem; color: #76552d;" id="stage-counter">Stage 1 of 5</div>
+                </div>
+            </div>
+
+            <!-- Stage Narrative -->
+            <div class="stage-banner">
+                <div class="stage-tag" id="stage-era">Biblical Exodus • Stage 1</div>
+                <h3 style="margin: 5px 0 8px; color: #172b3a;" id="stage-title">Stage Title</h3>
+                <p style="margin: 0;" id="stage-desc">Stage description goes here.</p>
+            </div>
+
+            <!-- Decision Choices -->
+            <div id="choices-container" class="choice-list"></div>
+
+            <!-- Canvas Mini-Game Container (Shown on Crossing Stages) -->
+            <div id="minigame-container" class="canvas-wrapper hidden">
+                <h4 style="margin: 0 0 6px; color: #e9c98f;" id="minigame-title">🌊 The Great Crossing Mini-Game</h4>
+                <p style="margin: 0 0 10px; font-size: 0.92rem;" id="minigame-instructions">
+                    Steer safely to the far shore! Use Left/Right Arrow keys, A/D, or the buttons below.
+                </p>
+                <div class="canvas-hud">
+                    <span id="mg-progress">Progress: 0%</span>
+                    <span id="mg-integrity">Safety / Hull: 100%</span>
+                    <span id="mg-timer">Time Left: 22s</span>
+                </div>
+                <canvas id="crossing-canvas"></canvas>
+                <div class="touch-controls">
+                    <button type="button" class="touch-btn" id="btn-left">◀ Steer Left</button>
+                    <button type="button" class="touch-btn" id="btn-right">Steer Right ▶</button>
+                </div>
+            </div>
+
+            <!-- Outcome & Historical Insight Feedback -->
+            <div id="feedback-container" class="feedback-panel hidden">
+                <strong id="feedback-headline" style="font-size: 1.1rem; color: #172b3a;">Outcome</strong>
+                <div class="delta-pills" id="feedback-deltas"></div>
+                <p id="feedback-text" style="margin: 8px 0;"></p>
+                <div style="background: #fffaf1; padding: 10px 14px; border-radius: 6px; border: 1px solid #ded1bc; font-size: 0.95rem;">
+                    <strong>📚 Historical &amp; Textual Insight:</strong> <span id="feedback-insight"></span>
+                </div>
+                <div style="margin-top: 14px;">
+                    <button type="button" id="btn-next-stage" onclick="advanceStage()">Continue Journey →</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <button type="button" style="background: #6c757d; font-size: 0.85rem; padding: 8px 14px;" onclick="returnToMenu()">
+                    ← Exit to Campaign Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: BONUS FACT OR COMPARISON SORTING ROUND -->
+        <div id="screen-sorting" class="hidden">
+            <div class="sort-arena">
+                <div class="stage-tag">Bonus Speed &amp; Accuracy Round</div>
+                <h3 style="margin: 6px 0; color: #172b3a;">Fact or Comparison: Sort the Historical Cards</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 10px;">
+                    Classify each historical fact, leader, source, or theme into the right category!
+                </p>
+                <div style="display: flex; justify-content: center; gap: 20px; font-weight: bold; color: #23465a;">
+                    <span id="sort-counter">Card 1 of 8</span>
+                    <span id="sort-score">Bonus Points: 0</span>
+                </div>
+
+                <div class="sort-card" id="sort-card-text">
+                    Loading card...
+                </div>
+
+                <div id="sort-feedback" style="min-height: 28px; font-weight: bold; margin: 10px 0;"></div>
+
+                <div class="sort-buckets" id="sort-buttons">
+                    <button type="button" class="bucket-btn bucket-exodus" onclick="submitSort('exodus')">
+                        🏜️ Biblical Exodus
+                    </button>
+                    <button type="button" class="bucket-btn bucket-revolution" onclick="submitSort('revolution')">
+                        🗽 American Revolution
+                    </button>
+                    <button type="button" class="bucket-btn bucket-both" onclick="submitSort('both')">
+                        ⚖️ Both Roads
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: FINAL SUMMARY & RANK -->
+        <div id="screen-summary" class="hidden">
+            <div class="summary-box">
+                <div class="rank-emblem" id="summary-emblem">🏅</div>
+                <div class="stage-tag" id="summary-campaign-name">Campaign Complete</div>
+                <h3 class="rank-title" id="summary-rank">Rank: Dedicated Leader</h3>
+                <p id="summary-message" style="max-width: 650px; margin: 12px auto;"></p>
+
+                <div class="card-grid" style="max-width: 750px; margin: 20px auto; text-align: left;">
+                    <div class="card">
+                        <strong>Final Score:</strong> <span id="sum-score">0</span> pts<br>
+                        <strong>Remaining Morale:</strong> <span id="sum-morale">0%</span>
+                    </div>
+                    <div class="card">
+                        <strong>Remaining Supplies:</strong> <span id="sum-supplies">0%</span><br>
+                        <strong>Remaining Unity:</strong> <span id="sum-unity">0%</span>
+                    </div>
+                </div>
+
+                <div id="summary-unlock-notice" class="highlight hidden" style="max-width: 650px; margin: 15px auto;"></div>
+
+                <div style="margin-top: 22px;">
+                    <button type="button" onclick="returnToMenu()">Play Another Road / Menu</button>
+                    <button type="button" id="btn-replay-same" onclick="replayCurrentCampaign()">Replay This Path</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- ===== BACKGROUND ===== -->
@@ -839,7 +1437,972 @@ footer a {
 </footer>
 
 <script>
-// ===== QUIZ FUNCTION =====
+// ===== GAME DATA: CAMPAIGN STAGES =====
+const CAMPAIGNS = {
+    exodus: {
+        name: "The Exodus: Journey from Egypt",
+        labels: {
+            morale: "✨ Faith & Morale",
+            supplies: "🍞 Provisions",
+            unity: "🤝 Tribal Unity"
+        },
+        stages: [
+            {
+                era: "Biblical Exodus • Stage 1 of 5",
+                title: "Confronting Pharaoh in Egypt",
+                desc: "The Israelites labor under harsh oppression in Egypt. Pharaoh refuses to release them and increases their daily burden. The people grow fearful and exhausted. As Moses, how do you lead?",
+                choices: [
+                    {
+                        text: "Stand firm before Pharaoh, delivering God's message courageously while reminding the elders of the promise of deliverance.",
+                        deltas: { morale: 15, supplies: -5, unity: 10 },
+                        points: 150,
+                        headline: "Steadfast Resolve!",
+                        outcome: "Your courage inspires the people to endure the hardship as the ten plagues unfold across Egypt.",
+                        insight: "In the Book of Exodus, Moses confronts Pharaoh repeatedly, demonstrating spiritual courage despite immense political power."
+                    },
+                    {
+                        text: "Organize quiet community storehouses among Israelite families to share grain and water before confronting Pharaoh again.",
+                        deltas: { morale: 5, supplies: 15, unity: 10 },
+                        points: 140,
+                        headline: "Prudent Preparation!",
+                        outcome: "Families pool their limited bread and supplies, strengthening community bonds before the sudden departure.",
+                        insight: "When the Israelites finally left Egypt after the tenth plague, they departed in haste with unleavened bread."
+                    },
+                    {
+                        text: "Delay confronting Pharaoh to avoid angering Egyptian taskmasters further.",
+                        deltas: { morale: -15, supplies: 5, unity: -15 },
+                        points: 60,
+                        headline: "Doubt Spreads Among the People",
+                        outcome: "Waiting eases tension briefly, but the people begin to lose hope that freedom will ever come.",
+                        insight: "Leadership during crisis requires decisive action even when opposition seems overwhelming."
+                    }
+                ]
+            },
+            {
+                era: "Biblical Exodus • Stage 2 of 5",
+                title: "Trapped at the Edge of the Red Sea",
+                desc: "After releasing the Israelites, Pharaoh changes his mind and pursues them with chariots. Ahead lies the deep Red Sea; behind advances Pharaoh's army. Panic erupts in the camp!",
+                choices: [
+                    {
+                        text: "Call for calm, urge the people to have faith, and step forward toward the water's edge as instructed.",
+                        deltas: { morale: 15, supplies: 0, unity: 15 },
+                        points: 160,
+                        headline: "Courage in the Face of Danger!",
+                        outcome: "Panic subsides as the people rally behind your leadership at the shoreline.",
+                        insight: "The Red Sea represents a classic turning point where hope seems lost right before deliverance."
+                    },
+                    {
+                        text: "Form a defensive rear-guard with the strongest travelers to protect families and pack animals while preparing to move.",
+                        deltas: { morale: 5, supplies: 5, unity: 10 },
+                        points: 130,
+                        headline: "Order Restored!",
+                        outcome: "Protecting the vulnerable keeps the crowd organized and prevents a chaotic stampede.",
+                        insight: "Keeping a large population unified under extreme pressure was one of Moses's greatest leadership tests."
+                    },
+                    {
+                        text: "Consider negotiating a surrender to Pharaoh so the people might be spared.",
+                        deltas: { morale: -25, supplies: -5, unity: -20 },
+                        points: 40,
+                        headline: "Fear Threatens the Journey",
+                        outcome: "Talk of returning to Egypt fractures unity and deepens despair.",
+                        insight: "Throughout Exodus, the temptation to return to familiar captivity rather than face an uncertain future is a recurring theme."
+                    }
+                ]
+            },
+            {
+                era: "Biblical Exodus • Stage 3 of 5",
+                title: "Crossing the Parted Waters",
+                desc: "A strong wind parts the Red Sea, creating a dry path between walls of water! Guide the travelers swiftly across to the opposite shore before Pharaoh's chariots close in and the waters return.",
+                isCrossing: true,
+                crossingType: "redsea",
+                insight: "According to the biblical narrative, God parts the waters through Moses so the Israelites cross on dry land before the waters return over Pharaoh's pursuing army."
+            },
+            {
+                era: "Biblical Exodus • Stage 4 of 5",
+                title: "Hunger and Thirst in the Wilderness",
+                desc: "Safe from Egypt, the Israelites enter a harsh desert wilderness. Food and water run dangerously low, and some travelers complain that life in Egypt was more predictable.",
+                choices: [
+                    {
+                        text: "Encourage trust in divine provision and establish fair daily rules for gathering manna and water so every family receives enough.",
+                        deltas: { morale: 15, supplies: 20, unity: 10 },
+                        points: 160,
+                        headline: "Sustained in the Wilderness!",
+                        outcome: "Fair distribution prevents hoarding and reassures the community that they will survive the desert.",
+                        insight: "The Book of Exodus describes God providing manna and water while teaching the Israelites cooperation and shared responsibility."
+                    },
+                    {
+                        text: "Ration remaining supplies strictly and send scouts ahead to locate desert oases.",
+                        deltas: { morale: -5, supplies: 15, unity: 5 },
+                        points: 130,
+                        headline: "Careful Stewardship",
+                        outcome: "Strict rationing stretches your provisions, though weary travelers grumble about the hardship.",
+                        insight: "Escaping oppression was only the beginning; surviving the wilderness required endurance and discipline."
+                    },
+                    {
+                        text: "Allow each family to fend for itself until new water sources appear.",
+                        deltas: { morale: -15, supplies: -15, unity: -20 },
+                        points: 50,
+                        headline: "Division in the Camp",
+                        outcome: "Without shared rules, disputes break out over scarce water and food.",
+                        insight: "A newly freed people must learn how to live together as a supportive community."
+                    }
+                ]
+            },
+            {
+                era: "Biblical Exodus • Stage 5 of 5",
+                title: "Building a Community of Law & Responsibility",
+                desc: "At Mount Sinai, the Israelites receive laws and moral instructions to govern how they treat one another. How do you guide the people as they transition from escaped captives to a self-governing community?",
+                choices: [
+                    {
+                        text: "Appoint trustworthy judges to share leadership and teach the laws openly so justice applies fairly to everyone.",
+                        deltas: { morale: 15, supplies: 5, unity: 20 },
+                        points: 180,
+                        headline: "A Foundation of Justice!",
+                        outcome: "Sharing responsibility strengthens community trust and prepares the people for their future.",
+                        insight: "True freedom in the Exodus story involves building a just society governed by shared laws and responsibility."
+                    },
+                    {
+                        text: "Handle every single dispute yourself from morning until night to ensure consistency.",
+                        deltas: { morale: 5, supplies: -5, unity: 5 },
+                        points: 120,
+                        headline: "Exhausting Effort",
+                        outcome: "People respect your dedication, though trying to do everything alone wears down your leadership.",
+                        insight: "In Exodus 18, Jethro advises Moses to delegate authority so neither leader nor people become exhausted."
+                    },
+                    {
+                        text: "Postpone establishing community laws until the journey is completely finished.",
+                        deltas: { morale: -10, supplies: 0, unity: -15 },
+                        points: 60,
+                        headline: "Uncertainty Lingers",
+                        outcome: "Without clear shared principles, old arguments resurface among the tribes.",
+                        insight: "Freedom requires structure and mutual respect long before reaching a final destination."
+                    }
+                ]
+            }
+        ]
+    },
+
+    revolution: {
+        name: "The Revolution: Fight for Independence",
+        labels: {
+            morale: "🔥 Troop Morale",
+            supplies: "📦 Army Supplies",
+            unity: "🇺🇸 Colonial Unity"
+        },
+        stages: [
+            {
+                era: "American Revolution • Stage 1 of 5",
+                title: "Taxation, Unrest & Choosing Independence",
+                desc: "Tensions have boiled over following the Stamp Act, Boston Tea Party, and battles at Lexington and Concord. As George Washington takes command of the Continental Army, morale is uneven and supplies are scarce.",
+                choices: [
+                    {
+                        text: "Unite militias from different colonies under clear discipline while supporting Congress's Declaration of Independence.",
+                        deltas: { morale: 15, supplies: 0, unity: 20 },
+                        points: 150,
+                        headline: "A Unified Cause!",
+                        outcome: "Reading the Declaration of Independence to the troops inspires a shared sense of national purpose.",
+                        insight: "Adopted in July 1776, the Declaration of Independence transformed colonial protests into a struggle for independent statehood."
+                    },
+                    {
+                        text: "Focus first on fortifying defensive positions and gathering gunpowder and cannons before engaging British regulars.",
+                        deltas: { morale: 5, supplies: 20, unity: 5 },
+                        points: 140,
+                        headline: "Strategic Readiness!",
+                        outcome: "Securing artillery and fortifications gives your outnumbered troops a fighting chance.",
+                        insight: "Washington faced a powerful, well-supplied British military and had to manage scarce ammunition carefully."
+                    },
+                    {
+                        text: "Launch an immediate full-scale frontal assault against entrenched British forces without waiting for reinforcements.",
+                        deltas: { morale: -15, supplies: -20, unity: -10 },
+                        points: 50,
+                        headline: "Costly Setback!",
+                        outcome: "Heavy losses drain precious gunpowder and shake confidence among colonial militias.",
+                        insight: "Early in the war, Washington learned that preserving the Continental Army was vital to keeping the Revolution alive."
+                    }
+                ]
+            },
+            {
+                era: "American Revolution • Stage 2 of 5",
+                title: "Dark Days of Late 1776",
+                desc: "After retreats through New York and New Jersey, enlistments are about to expire at the end of December. Freezing weather sets in, and many colonists fear the Revolution may collapse.",
+                choices: [
+                    {
+                        text: "Plan a daring surprise night crossing of the icy Delaware River to strike Hessian forces at Trenton.",
+                        deltas: { morale: 20, supplies: -5, unity: 15 },
+                        points: 160,
+                        headline: "Bold Leadership!",
+                        outcome: "Your audacious plan electrifies the officers and prepares the army for a decisive turning point.",
+                        insight: "On the night of December 25–26, 1776, Washington led troops across the ice-choked Delaware River."
+                    },
+                    {
+                        text: "Appeal personally to soldiers whose enlistments are expiring, urging them to stay for one more campaign.",
+                        deltas: { morale: 15, supplies: 0, unity: 15 },
+                        points: 145,
+                        headline: "Soldiers Rally to Washington!",
+                        outcome: "Moved by your appeal, veteran soldiers agree to remain with the army through the winter crisis.",
+                        insight: "Washington's personal integrity and perseverance helped hold the Continental Army together during its darkest hours."
+                    },
+                    {
+                        text: "Withdraw far inland and remain completely inactive until spring.",
+                        deltas: { morale: -20, supplies: 5, unity: -15 },
+                        points: 50,
+                        headline: "Momentum Fades",
+                        outcome: "Without a winter victory, enlistments drop sharply and public support wavers.",
+                        insight: "Historian David McCullough's '1776' highlights how desperately the Continental Army needed a victory at the end of 1776."
+                    }
+                ]
+            },
+            {
+                era: "American Revolution • Stage 3 of 5",
+                title: "Crossing the Icy Delaware River",
+                desc: "December 25–26, 1776: Sleet and swirling ice floes fill the Delaware River in the dead of night. Steer your Durham boats across the freezing current to reach the New Jersey shore!",
+                isCrossing: true,
+                crossingType: "delaware",
+                insight: "After successfully crossing the Delaware River, Washington's troops marched to Trenton and won a vital victory on December 26, 1776."
+            },
+            {
+                era: "American Revolution • Stage 4 of 5",
+                title: "Harsh Winters, Shortages & Alliances",
+                desc: "Victory at Trenton restored hope, but the war stretches on for years. Soldiers endure freezing winter camps with worn boots and low rations while Congress debates funding.",
+                choices: [
+                    {
+                        text: "Train the troops rigorously during winter camp and coordinate closely with French allies for ships, troops, and supplies.",
+                        deltas: { morale: 15, supplies: 20, unity: 15 },
+                        points: 165,
+                        headline: "A Disciplined & Allied Force!",
+                        outcome: "Improved training and the French alliance transform the Continental Army into a formidable force.",
+                        insight: "Support from France became an essential part of the American war effort, providing naval power, troops, and supplies."
+                    },
+                    {
+                        text: "Send urgent letters to Congress and state governors demanding food, clothing, and steady pay for the soldiers.",
+                        deltas: { morale: 10, supplies: 15, unity: 5 },
+                        points: 135,
+                        headline: "Persistent Advocacy",
+                        outcome: "Your tireless correspondence brings modest relief shipments to starving regiments.",
+                        insight: "Washington constantly worked with the Continental Congress to secure basic provisions for his troops."
+                    },
+                    {
+                        text: "Allow hungry regiments to seize supplies from local farms without compensation.",
+                        deltas: { morale: -5, supplies: 10, unity: -25 },
+                        points: 45,
+                        headline: "Local Support Erodes",
+                        outcome: "Foraging without payment angers local civilians and damages colonial unity.",
+                        insight: "Maintaining public trust was crucial because the Revolution relied on the support of ordinary citizens."
+                    }
+                ]
+            },
+            {
+                era: "American Revolution • Stage 5 of 5",
+                title: "Siege of Yorktown & Building a Nation",
+                desc: "In 1781, British General Cornwallis is positioned at Yorktown, Virginia. Combined American and French forces have a rare opportunity to trap the British army by land and sea.",
+                choices: [
+                    {
+                        text: "Coordinate a joint land siege with French troops while the French fleet blocks British escape by sea.",
+                        deltas: { morale: 20, supplies: 10, unity: 20 },
+                        points: 185,
+                        headline: "Victory at Yorktown!",
+                        outcome: "Surrounded on land and sea, General Cornwallis surrenders in October 1781, paving the way for the 1783 Treaty of Paris!",
+                        insight: "The British surrender at Yorktown in 1781 was the decisive military turning point leading to formal recognition of U.S. independence in 1783."
+                    },
+                    {
+                        text: "Attack Yorktown immediately with infantry alone before the French fleet arrives.",
+                        deltas: { morale: -10, supplies: -15, unity: -5 },
+                        points: 80,
+                        headline: "Premature Assault",
+                        outcome: "Without naval blockade support, the British can still receive supplies by sea.",
+                        insight: "Patience and allied coordination were essential to the success at Yorktown."
+                    },
+                    {
+                        text: "Split your army into small detachments across several states instead of concentrating at Yorktown.",
+                        deltas: { morale: -15, supplies: -10, unity: -15 },
+                        points: 55,
+                        headline: "Missed Opportunity",
+                        outcome: "Dividing your forces prevents a decisive blow against Cornwallis's army.",
+                        insight: "Concentrating American and French forces in Virginia proved to be Washington's masterstroke."
+                    }
+                ]
+            }
+        ]
+    }
+};
+
+// Sorting Mini-Game Deck
+const SORTING_CARDS = [
+    { text: "Led by Moses out of slavery in Egypt", answer: "exodus", note: "Moses is the central human leader in the biblical Exodus narrative." },
+    { text: "Commanded by George Washington across the icy Delaware River", answer: "revolution", note: "Washington crossed the Delaware on December 25–26, 1776." },
+    { text: "Features a pivotal water crossing during a moment of extreme danger", answer: "both", note: "Both the Red Sea and Delaware River crossings mark major turning points!" },
+    { text: "Documented through letters, newspapers, and the Declaration of Independence", answer: "revolution", note: "The American Revolution is documented through historical records." },
+    { text: "A biblical narrative centered on faith and divine deliverance", answer: "exodus", note: "The Exodus is a religious narrative found in the Book of Exodus." },
+    { text: "Leaders had to maintain hope and unity during long, harsh journeys", answer: "both", note: "Both Moses and Washington guided people through doubt and hardship." },
+    { text: "Victory at Trenton and surrender of British forces at Yorktown (1781)", answer: "revolution", note: "Key military milestones of the American Revolutionary War." },
+    { text: "Shows that freedom requires building a responsible community after the turning point", answer: "both", note: "Both stories teach that freedom involves ongoing responsibility." }
+];
+
+// ===== GAME STATE =====
+let gameState = {
+    mode: null,
+    stages: [],
+    currentIndex: 0,
+    morale: 70,
+    supplies: 70,
+    unity: 70,
+    score: 0,
+    badges: {
+        exodus: false,
+        revolution: false,
+        crossing: false,
+        master: false
+    },
+    sortDeck: [],
+    sortIndex: 0,
+    sortPoints: 0,
+    standaloneSort: false
+};
+
+// Canvas Mini-Game State
+let mgState = {
+    active: false,
+    animId: null,
+    type: "delaware",
+    playerX: 0.5,
+    playerWidth: 44,
+    playerHeight: 26,
+    obstacles: [],
+    progress: 0,
+    integrity: 100,
+    timeLeft: 20,
+    lastTimestamp: 0,
+    keys: { left: false, right: false }
+};
+
+// ===== INITIALIZE & BADGES =====
+function updateBadgeUI() {
+    if (gameState.badges.exodus && gameState.badges.revolution) {
+        gameState.badges.master = true;
+    }
+    document.getElementById("badge-exodus").classList.toggle("unlocked", gameState.badges.exodus);
+    document.getElementById("badge-revolution").classList.toggle("unlocked", gameState.badges.revolution);
+    document.getElementById("badge-crossing").classList.toggle("unlocked", gameState.badges.crossing);
+    document.getElementById("badge-master").classList.toggle("unlocked", gameState.badges.master);
+}
+
+function showScreen(screenId) {
+    ["screen-select", "screen-play", "screen-sorting", "screen-summary"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+    document.getElementById(screenId).classList.remove("hidden");
+}
+
+function returnToMenu() {
+    stopCrossingMiniGame();
+    showScreen("screen-select");
+}
+
+function replayCurrentCampaign() {
+    if (gameState.mode) {
+        startCampaign(gameState.mode);
+    } else {
+        returnToMenu();
+    }
+}
+
+// ===== START CAMPAIGN =====
+function startCampaign(mode) {
+    stopCrossingMiniGame();
+    gameState.mode = mode;
+    gameState.currentIndex = 0;
+    gameState.morale = 70;
+    gameState.supplies = 70;
+    gameState.unity = 70;
+    gameState.score = 0;
+    gameState.standaloneSort = false;
+
+    if (mode === "exodus") {
+        gameState.stages = JSON.parse(JSON.stringify(CAMPAIGNS.exodus.stages));
+        setHudLabels(CAMPAIGNS.exodus.labels);
+    } else if (mode === "revolution") {
+        gameState.stages = JSON.parse(JSON.stringify(CAMPAIGNS.revolution.stages));
+        setHudLabels(CAMPAIGNS.revolution.labels);
+    } else {
+        // Combined Mode: 6 alternating stages including both crossings
+        const ex = CAMPAIGNS.exodus.stages;
+        const rev = CAMPAIGNS.revolution.stages;
+        gameState.stages = [
+            { ...ex[0], era: "Two Roads Combined • Stage 1 of 6 (Exodus)" },
+            { ...rev[0], era: "Two Roads Combined • Stage 2 of 6 (Revolution)" },
+            { ...ex[2], era: "Two Roads Combined • Stage 3 of 6 (Red Sea Crossing)" },
+            { ...rev[2], era: "Two Roads Combined • Stage 4 of 6 (Delaware Crossing)" },
+            { ...ex[3], era: "Two Roads Combined • Stage 5 of 6 (Wilderness)" },
+            { ...rev[4], era: "Two Roads Combined • Stage 6 of 6 (Yorktown)" }
+        ];
+        setHudLabels({
+            morale: "✨ Morale & Faith",
+            supplies: "📦 Provisions",
+            unity: "🤝 Unity & Resolve"
+        });
+    }
+
+    updateHud();
+    showScreen("screen-play");
+    renderStage();
+}
+
+function setHudLabels(labels) {
+    document.getElementById("label-morale").textContent = labels.morale;
+    document.getElementById("label-supplies").textContent = labels.supplies;
+    document.getElementById("label-unity").textContent = labels.unity;
+}
+
+function updateHud() {
+    gameState.morale = Math.max(0, Math.min(100, gameState.morale));
+    gameState.supplies = Math.max(0, Math.min(100, gameState.supplies));
+    gameState.unity = Math.max(0, Math.min(100, gameState.unity));
+
+    document.getElementById("val-morale").textContent = gameState.morale + "%";
+    document.getElementById("bar-morale").style.width = gameState.morale + "%";
+
+    document.getElementById("val-supplies").textContent = gameState.supplies + "%";
+    document.getElementById("bar-supplies").style.width = gameState.supplies + "%";
+
+    document.getElementById("val-unity").textContent = gameState.unity + "%";
+    document.getElementById("bar-unity").style.width = gameState.unity + "%";
+
+    document.getElementById("val-score").textContent = gameState.score;
+    document.getElementById("stage-counter").textContent =
+        "Stage " + (gameState.currentIndex + 1) + " of " + gameState.stages.length;
+}
+
+// ===== RENDER STAGE =====
+function renderStage() {
+    const stage = gameState.stages[gameState.currentIndex];
+    document.getElementById("stage-era").textContent = stage.era;
+    document.getElementById("stage-title").textContent = stage.title;
+    document.getElementById("stage-desc").textContent = stage.desc;
+
+    const choicesEl = document.getElementById("choices-container");
+    const mgEl = document.getElementById("minigame-container");
+    const fbEl = document.getElementById("feedback-container");
+
+    choicesEl.innerHTML = "";
+    fbEl.classList.add("hidden");
+
+    if (stage.isCrossing) {
+        choicesEl.classList.add("hidden");
+        mgEl.classList.remove("hidden");
+        startCrossingMiniGame(stage.crossingType);
+    } else {
+        mgEl.classList.add("hidden");
+        choicesEl.classList.remove("hidden");
+        stage.choices.forEach((choice, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn";
+            btn.innerHTML = "<strong>Option " + (idx + 1) + ":</strong> " + choice.text;
+            btn.onclick = () => handleChoice(idx);
+            choicesEl.appendChild(btn);
+        });
+    }
+}
+
+function handleChoice(choiceIdx) {
+    const stage = gameState.stages[gameState.currentIndex];
+    const choice = stage.choices[choiceIdx];
+
+    // Disable choice buttons
+    document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+
+    gameState.morale += choice.deltas.morale;
+    gameState.supplies += choice.deltas.supplies;
+    gameState.unity += choice.deltas.unity;
+    gameState.score += choice.points;
+    updateHud();
+
+    showStageFeedback(choice.headline, choice.deltas, choice.outcome, stage.insight);
+}
+
+function showStageFeedback(headline, deltas, outcomeText, insightText) {
+    const fbEl = document.getElementById("feedback-container");
+    document.getElementById("feedback-headline").textContent = headline;
+    document.getElementById("feedback-text").textContent = outcomeText;
+    document.getElementById("feedback-insight").textContent = insightText;
+
+    const deltaContainer = document.getElementById("feedback-deltas");
+    deltaContainer.innerHTML = "";
+
+    const items = [
+        { label: "Morale", val: deltas.morale },
+        { label: "Supplies", val: deltas.supplies },
+        { label: "Unity", val: deltas.unity }
+    ];
+
+    items.forEach(item => {
+        const span = document.createElement("span");
+        const sign = item.val > 0 ? "+" : "";
+        span.className = "delta-pill " + (item.val > 0 ? "delta-pos" : item.val < 0 ? "delta-neg" : "delta-neu");
+        span.textContent = item.label + ": " + sign + item.val + "%";
+        deltaContainer.appendChild(span);
+    });
+
+    const nextBtn = document.getElementById("btn-next-stage");
+    if (gameState.morale <= 0 || gameState.supplies <= 0 || gameState.unity <= 0) {
+        nextBtn.textContent = "View Expedition Report →";
+    } else if (gameState.currentIndex + 1 >= gameState.stages.length) {
+        nextBtn.textContent = "Proceed to Bonus Sorting Round →";
+    } else {
+        nextBtn.textContent = "Continue Journey →";
+    }
+
+    fbEl.classList.remove("hidden");
+}
+
+function advanceStage() {
+    // Check if any resource hit 0
+    if (gameState.morale <= 0 || gameState.supplies <= 0 || gameState.unity <= 0) {
+        finishCampaign(false);
+        return;
+    }
+
+    gameState.currentIndex++;
+    if (gameState.currentIndex < gameState.stages.length) {
+        updateHud();
+        renderStage();
+    } else {
+        // Launch bonus sorting round before final summary
+        startSortingRound(false);
+    }
+}
+
+// ===== HTML5 CANVAS CROSSING MINI-GAME =====
+function startCrossingMiniGame(type) {
+    stopCrossingMiniGame();
+    const canvas = document.getElementById("crossing-canvas");
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width || 600;
+    canvas.height = rect.height || 320;
+
+    mgState = {
+        active: true,
+        animId: null,
+        type: type,
+        playerX: 0.5,
+        playerWidth: 42,
+        playerHeight: 24,
+        obstacles: [],
+        progress: 0,
+        integrity: 100,
+        timeLeft: 18,
+        lastTimestamp: performance.now(),
+        keys: { left: false, right: false }
+    };
+
+    const titleEl = document.getElementById("minigame-title");
+    const instEl = document.getElementById("minigame-instructions");
+
+    if (type === "delaware") {
+        titleEl.textContent = "⛵ Crossing the Icy Delaware River";
+        instEl.textContent = "Steer Washington's Durham boat through drifting ice floes to reach New Jersey! (Use ◀ / ▶ keys, drag on canvas, or tap buttons)";
+    } else {
+        titleEl.textContent = "🌊 Crossing the Parted Red Sea";
+        instEl.textContent = "Guide the travelers swiftly along the dry seabed path, avoiding boulders and tidal spray before the waters close!";
+    }
+
+    mgState.animId = requestAnimationFrame(crossingGameLoop);
+}
+
+function stopCrossingMiniGame() {
+    mgState.active = false;
+    if (mgState.animId) {
+        cancelAnimationFrame(mgState.animId);
+        mgState.animId = null;
+    }
+}
+
+function crossingGameLoop(timestamp) {
+    if (!mgState.active) return;
+
+    const dt = Math.min(0.05, (timestamp - mgState.lastTimestamp) / 1000);
+    mgState.lastTimestamp = timestamp;
+
+    const canvas = document.getElementById("crossing-canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+
+    // Update timer & progress
+    mgState.timeLeft = Math.max(0, mgState.timeLeft - dt);
+    mgState.progress = Math.min(100, mgState.progress + dt * 6.2);
+
+    // Move player
+    const speed = 0.75;
+    if (mgState.keys.left) mgState.playerX -= speed * dt;
+    if (mgState.keys.right) mgState.playerX += speed * dt;
+    mgState.playerX = Math.max(0.08, Math.min(0.92, mgState.playerX));
+
+    // Spawn obstacles
+    if (Math.random() < dt * 2.6) {
+        mgState.obstacles.push({
+            x: 0.08 + Math.random() * 0.84,
+            y: -25,
+            r: 14 + Math.random() * 14,
+            vy: 110 + Math.random() * 75
+        });
+    }
+
+    // Draw background
+    if (mgState.type === "delaware") {
+        ctx.fillStyle = "#173247";
+        ctx.fillRect(0, 0, w, h);
+        // Subtle water currents
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 2;
+        for (let i = 1; i <= 5; i++) {
+            const yLine = ((timestamp * 0.04 + i * 65) % h);
+            ctx.beginPath();
+            ctx.moveTo(0, yLine);
+            ctx.lineTo(w, yLine);
+            ctx.stroke();
+        }
+    } else {
+        // Red Sea dry seabed with towering water walls on left & right
+        ctx.fillStyle = "#d9c29c";
+        ctx.fillRect(0, 0, w, h);
+
+        const wallWidth = w * 0.08;
+        ctx.fillStyle = "#1b5e7a";
+        ctx.fillRect(0, 0, wallWidth, h);
+        ctx.fillRect(w - wallWidth, 0, wallWidth, h);
+
+        // Foam edge
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.fillRect(wallWidth - 4, 0, 4, h);
+        ctx.fillRect(w - wallWidth, 0, 4, h);
+    }
+
+    // Player coordinates
+    const px = mgState.playerX * w;
+    const py = h - 42;
+
+    // Update & draw obstacles
+    for (let i = mgState.obstacles.length - 1; i >= 0; i--) {
+        const obs = mgState.obstacles[i];
+        obs.y += obs.vy * dt;
+        const ox = obs.x * w;
+
+        if (mgState.type === "delaware") {
+            // Ice floe polygon
+            ctx.fillStyle = "#d8eef8";
+            ctx.strokeStyle = "#8ecae6";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(ox - obs.r, obs.y);
+            ctx.lineTo(ox - obs.r * 0.4, obs.y - obs.r * 0.8);
+            ctx.lineTo(ox + obs.r * 0.7, obs.y - obs.r * 0.6);
+            ctx.lineTo(ox + obs.r, obs.y + obs.r * 0.3);
+            ctx.lineTo(ox - obs.r * 0.2, obs.y + obs.r * 0.8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        } else {
+            // Seabed boulder / rushing eddy
+            ctx.fillStyle = "#76552d";
+            ctx.beginPath();
+            ctx.arc(ox, obs.y, obs.r * 0.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#4a3319";
+            ctx.stroke();
+        }
+
+        // Collision check
+        const dx = Math.abs(px - ox);
+        const dy = Math.abs(py - obs.y);
+        if (dx < (mgState.playerWidth * 0.45 + obs.r * 0.7) && dy < (mgState.playerHeight * 0.45 + obs.r * 0.7)) {
+            mgState.integrity = Math.max(0, mgState.integrity - 18);
+            mgState.obstacles.splice(i, 1);
+            continue;
+        }
+
+        if (obs.y > h + 40) {
+            mgState.obstacles.splice(i, 1);
+        }
+    }
+
+    // Draw Player (Boat or Caravan)
+    if (mgState.type === "delaware") {
+        // Wooden Durham boat
+        ctx.fillStyle = "#8d5524";
+        ctx.beginPath();
+        ctx.moveTo(px - 24, py);
+        ctx.lineTo(px + 24, py);
+        ctx.lineTo(px + 16, py + 14);
+        ctx.lineTo(px - 16, py + 14);
+        ctx.closePath();
+        ctx.fill();
+        // Flag / Beacon
+        ctx.fillStyle = "#c49a55";
+        ctx.fillRect(px - 2, py - 14, 3, 14);
+        ctx.fillStyle = "#e63946";
+        ctx.fillRect(px + 1, py - 14, 10, 7);
+    } else {
+        // Travelers banner & caravan
+        ctx.fillStyle = "#23465a";
+        ctx.beginPath();
+        ctx.arc(px, py + 4, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#c49a55";
+        ctx.fillRect(px - 2, py - 16, 3, 16);
+        ctx.beginPath();
+        ctx.arc(px, py - 16, 5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Update Mini-Game HUD
+    document.getElementById("mg-progress").textContent = "Progress: " + Math.round(mgState.progress) + "%";
+    document.getElementById("mg-integrity").textContent = "Safety / Hull: " + mgState.integrity + "%";
+    document.getElementById("mg-timer").textContent = "Time Left: " + Math.ceil(mgState.timeLeft) + "s";
+
+    // Check completion
+    if (mgState.progress >= 100 || mgState.integrity <= 0 || mgState.timeLeft <= 0) {
+        completeCrossingMiniGame();
+        return;
+    }
+
+    mgState.animId = requestAnimationFrame(crossingGameLoop);
+}
+
+function completeCrossingMiniGame() {
+    stopCrossingMiniGame();
+    const stage = gameState.stages[gameState.currentIndex];
+    const success = mgState.integrity >= 50;
+
+    let deltas, points, headline, outcome;
+    if (mgState.integrity >= 80) {
+        gameState.badges.crossing = true;
+        updateBadgeUI();
+        deltas = { morale: 20, supplies: 10, unity: 15 };
+        points = 220;
+        headline = "🌟 Masterful Crossing! (Master Navigator Badge Unlocked)";
+        outcome = "You navigated the crossing with " + mgState.integrity + "% safety intact! Everyone reaches the far shore ready for what lies ahead.";
+    } else if (success) {
+        deltas = { morale: 10, supplies: 0, unity: 10 };
+        points = 150;
+        headline = "⚓ Safe Arrival on the Far Shore!";
+        outcome = "Despite rough hazards (" + mgState.integrity + "% safety remaining), your leadership guides everyone safely across!";
+    } else {
+        deltas = { morale: -10, supplies: -15, unity: -5 };
+        points = 80;
+        headline = "⚠️ Perilous Crossing!";
+        outcome = "Heavy hazards battered the crossing (" + mgState.integrity + "% safety remaining), costing supplies and energy, though the group survives.";
+    }
+
+    gameState.morale += deltas.morale;
+    gameState.supplies += deltas.supplies;
+    gameState.unity += deltas.unity;
+    gameState.score += points;
+    updateHud();
+
+    showStageFeedback(headline, deltas, outcome, stage.insight);
+}
+
+// Keyboard & Touch listeners for Canvas
+window.addEventListener("keydown", (e) => {
+    if (!mgState.active) return;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        mgState.keys.left = true;
+    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        mgState.keys.right = true;
+    }
+});
+
+window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        mgState.keys.left = false;
+    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        mgState.keys.right = false;
+    }
+});
+
+// Touch / Pointer Steering on Canvas & Buttons
+(function setupCanvasControls() {
+    const btnLeft = document.getElementById("btn-left");
+    const btnRight = document.getElementById("btn-right");
+    const canvas = document.getElementById("crossing-canvas");
+
+    const bindHold = (el, dir) => {
+        el.addEventListener("mousedown", () => mgState.keys[dir] = true);
+        el.addEventListener("mouseup", () => mgState.keys[dir] = false);
+        el.addEventListener("mouseleave", () => mgState.keys[dir] = false);
+        el.addEventListener("touchstart", (e) => { e.preventDefault(); mgState.keys[dir] = true; }, { passive: false });
+        el.addEventListener("touchend", () => mgState.keys[dir] = false);
+    };
+
+    bindHold(btnLeft, "left");
+    bindHold(btnRight, "right");
+
+    const moveToPointer = (clientX) => {
+        if (!mgState.active) return;
+        const rect = canvas.getBoundingClientRect();
+        const relX = (clientX - rect.left) / rect.width;
+        mgState.playerX = Math.max(0.08, Math.min(0.92, relX));
+    };
+
+    canvas.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+            e.preventDefault();
+            moveToPointer(e.touches[0].clientX);
+        }
+    }, { passive: false });
+
+    canvas.addEventListener("mousemove", (e) => {
+        if (e.buttons === 1) moveToPointer(e.clientX);
+    });
+})();
+
+// ===== BONUS FACT OR COMPARISON SORTING MINI-GAME =====
+function startStandaloneSorting() {
+    gameState.mode = null;
+    gameState.score = 0;
+    startSortingRound(true);
+}
+
+function startSortingRound(isStandalone) {
+    gameState.standaloneSort = isStandalone;
+    gameState.sortDeck = [...SORTING_CARDS].sort(() => Math.random() - 0.5);
+    gameState.sortIndex = 0;
+    gameState.sortPoints = 0;
+
+    showScreen("screen-sorting");
+    renderSortCard();
+}
+
+function renderSortCard() {
+    const card = gameState.sortDeck[gameState.sortIndex];
+    document.getElementById("sort-counter").textContent =
+        "Card " + (gameState.sortIndex + 1) + " of " + gameState.sortDeck.length;
+    document.getElementById("sort-score").textContent =
+        "Bonus Points: " + gameState.sortPoints;
+    document.getElementById("sort-card-text").textContent = "“" + card.text + "”";
+    document.getElementById("sort-feedback").textContent = "";
+    document.querySelectorAll(".bucket-btn").forEach(b => b.disabled = false);
+}
+
+function submitSort(choice) {
+    const card = gameState.sortDeck[gameState.sortIndex];
+    const fb = document.getElementById("sort-feedback");
+    document.querySelectorAll(".bucket-btn").forEach(b => b.disabled = true);
+
+    if (choice === card.answer) {
+        gameState.sortPoints += 50;
+        gameState.score += 50;
+        fb.style.color = "#0f5132";
+        fb.textContent = "✔ Correct! (+50 pts) — " + card.note;
+    } else {
+        fb.style.color = "#842029";
+        const labelMap = { exodus: "Biblical Exodus", revolution: "American Revolution", both: "Both Roads" };
+        fb.textContent = "✖ Not quite! That belongs in: " + labelMap[card.answer] + ". " + card.note;
+    }
+
+    document.getElementById("sort-score").textContent = "Bonus Points: " + gameState.sortPoints;
+
+    setTimeout(() => {
+        gameState.sortIndex++;
+        if (gameState.sortIndex < gameState.sortDeck.length) {
+            renderSortCard();
+        } else if (gameState.standaloneSort) {
+            showSortingSummary();
+        } else {
+            finishCampaign(true);
+        }
+    }, 1700);
+}
+
+function showSortingSummary() {
+    showScreen("screen-summary");
+    document.getElementById("summary-emblem").textContent = "⚡";
+    document.getElementById("summary-campaign-name").textContent = "Fact or Comparison Speed Round";
+    document.getElementById("summary-rank").textContent =
+        gameState.sortPoints >= 350 ? "Rank: Comparative Scholar" : "Rank: Historical Explorer";
+    document.getElementById("summary-message").textContent =
+        "You earned " + gameState.sortPoints + " out of 400 possible points sorting key themes and facts from the Biblical Exodus and the American Revolution!";
+    document.getElementById("sum-score").textContent = gameState.sortPoints;
+    document.getElementById("sum-morale").textContent = "N/A";
+    document.getElementById("sum-supplies").textContent = "N/A";
+    document.getElementById("sum-unity").textContent = "N/A";
+    document.getElementById("summary-unlock-notice").classList.add("hidden");
+    document.getElementById("btn-replay-same").onclick = startStandaloneSorting;
+}
+
+// ===== FINAL CAMPAIGN SUMMARY & BADGES =====
+function finishCampaign(survived) {
+    showScreen("screen-summary");
+    document.getElementById("btn-replay-same").onclick = replayCurrentCampaign;
+
+    const unlockNotice = document.getElementById("summary-unlock-notice");
+    unlockNotice.classList.add("hidden");
+
+    const modeTitle = gameState.mode === "exodus"
+        ? CAMPAIGNS.exodus.name
+        : gameState.mode === "revolution"
+            ? CAMPAIGNS.revolution.name
+            : "Two Roads: Combined Challenge";
+
+    document.getElementById("summary-campaign-name").textContent = modeTitle;
+    document.getElementById("sum-score").textContent = gameState.score;
+    document.getElementById("sum-morale").textContent = gameState.morale + "%";
+    document.getElementById("sum-supplies").textContent = gameState.supplies + "%";
+    document.getElementById("sum-unity").textContent = gameState.unity + "%";
+
+    if (!survived) {
+        document.getElementById("summary-emblem").textContent = "🧭";
+        document.getElementById("summary-rank").textContent = "Journey Halted — Try Again!";
+        document.getElementById("summary-message").textContent =
+            "One of your vital resources dropped to 0%, showing just how fragile leadership and survival were during these journeys. Review the historical sections below and try a new strategy!";
+        return;
+    }
+
+    // Unlock campaign badges
+    let newlyUnlocked = [];
+    if (gameState.mode === "exodus" && !gameState.badges.exodus) {
+        gameState.badges.exodus = true;
+        newlyUnlocked.push("📜 Exodus Guide");
+    } else if (gameState.mode === "revolution" && !gameState.badges.revolution) {
+        gameState.badges.revolution = true;
+        newlyUnlocked.push("🗽 Patriot Commander");
+    } else if (gameState.mode === "combined") {
+        if (!gameState.badges.exodus) { gameState.badges.exodus = true; newlyUnlocked.push("📜 Exodus Guide"); }
+        if (!gameState.badges.revolution) { gameState.badges.revolution = true; newlyUnlocked.push("🗽 Patriot Commander"); }
+    }
+
+    const wasMaster = gameState.badges.master;
+    updateBadgeUI();
+    if (!wasMaster && gameState.badges.master) {
+        newlyUnlocked.push("👑 Master Historian");
+    }
+
+    if (newlyUnlocked.length > 0) {
+        unlockNotice.innerHTML = "<strong>🎉 New Badge(s) Unlocked:</strong> " + newlyUnlocked.join(" &amp; ");
+        unlockNotice.classList.remove("hidden");
+    }
+
+    const avgResource = Math.round((gameState.morale + gameState.supplies + gameState.unity) / 3);
+    if (gameState.score >= 1050 && avgResource >= 75) {
+        document.getElementById("summary-emblem").textContent = "👑";
+        document.getElementById("summary-rank").textContent = "Rank: Legendary Architect of Freedom";
+        document.getElementById("summary-message").textContent =
+            "Extraordinary leadership! You balanced morale, provisions, and unity through every crisis while mastering the historical comparison between both roads to freedom.";
+    } else if (gameState.score >= 850) {
+        document.getElementById("summary-emblem").textContent = "🏅";
+        document.getElementById("summary-rank").textContent = "Rank: Resolute Leader";
+        document.getElementById("summary-message").textContent =
+            "Well done! You guided your people safely across perilous waters and difficult terrain, proving that freedom requires courage, sacrifice, and cooperation.";
+    } else {
+        document.getElementById("summary-emblem").textContent = "📜";
+        document.getElementById("summary-rank").textContent = "Rank: Persevering Traveler";
+        document.getElementById("summary-message").textContent =
+            "You completed the journey despite heavy challenges! Replay to optimize your resource choices or try the other historical path.";
+    }
+}
+
+// ===== ORIGINAL QUIZ FUNCTION =====
 document.getElementById("quiz-form").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -887,8 +2450,17 @@ document.getElementById("quiz-form").addEventListener("submit", function(event) 
 
     result.textContent = message;
 });
+
+// Resize canvas smoothly if window changes during mini-game
+window.addEventListener("resize", () => {
+    if (mgState.active) {
+        const canvas = document.getElementById("crossing-canvas");
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0) canvas.width = rect.width;
+        if (rect.height > 0) canvas.height = rect.height;
+    }
+});
 </script>
 
 </body>
 </html>
-
