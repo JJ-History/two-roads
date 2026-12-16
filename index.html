@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Two Roads To Freedom — Historical Comparison &amp; Strategy Simulation</title>
+<title>Two Roads To Freedom — Interactive Historical Game</title>
 
 <style>
 /* ===== GENERAL STYLING ===== */
-* {
+- {
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
@@ -224,12 +224,12 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* ===== HISTORICAL STRATEGY SIMULATION STYLING ===== */
+/* ===== INTERACTIVE GAME STYLING ===== */
 .game-container {
     background: #fffaf1;
     border: 3px solid #c49a55;
     border-radius: 14px;
-    padding: 24px;
+    padding: 20px;
     box-shadow: 0 10px 28px rgba(23, 43, 58, 0.16);
     margin-top: 25px;
 }
@@ -244,7 +244,7 @@ button:disabled {
     color: white;
     padding: 14px 18px;
     border-radius: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .badge-shelf {
@@ -258,9 +258,9 @@ button:disabled {
     background: #28465c;
     border: 1px solid #537a96;
     color: #cfdbe3;
-    padding: 5px 12px;
+    padding: 5px 11px;
     border-radius: 20px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -276,16 +276,16 @@ button:disabled {
 
 .mode-selector-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 22px;
-    margin: 18px 0;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+    margin: 16px 0;
 }
 
 .mode-card {
     background: #f5f0e6;
     border: 2px solid #d8cbb6;
     border-radius: 12px;
-    padding: 24px;
+    padding: 22px;
     text-align: center;
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     display: flex;
@@ -301,160 +301,822 @@ button:disabled {
 
 .mode-card h4 {
     color: #172b3a;
-    font-size: 1.38rem;
-    margin: 10px 0;
+    font-size: 1.35rem;
+    margin: 8px 0 10px;
 }
 
 .mode-icon {
-    font-size: 3.1rem;
+    font-size: 3rem;
     line-height: 1;
 }
 
 .chapter-preview-list {
     text-align: left;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     background: #fffaf1;
-    padding: 14px 18px;
+    padding: 12px 16px;
     border-radius: 8px;
     border: 1px solid #ded1bc;
-    margin: 14px 0 18px;
+    margin: 12px 0 16px;
 }
 
 .chapter-preview-list li {
-    margin-bottom: 7px;
-}
-
-/* Resource Meters & Map Progress */
-.sim-dashboard {
-    background: #172b3a;
-    color: white;
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 20px;
-    border: 2px solid #31566a;
-}
-
-.meters-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 14px;
-    margin-bottom: 16px;
-}
-
-.meter-box {
-    background: #0f1e29;
-    border: 1px solid #3c637d;
-    border-radius: 8px;
-    padding: 10px 14px;
-}
-
-.meter-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.88rem;
-    font-weight: bold;
-    color: #e9c98f;
     margin-bottom: 6px;
 }
 
-.meter-track {
+/* Platformer Arena */
+.arcade-cabinet {
+    background: #172b3a;
+    border-radius: 12px;
+    padding: 14px;
+    border: 3px solid #31566a;
+    color: white;
+}
+
+.mario-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #0f1e29;
+    border: 2px solid #c49a55;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 0.98rem;
+    letter-spacing: 0.5px;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-label {
+    font-size: 0.72rem;
+    color: #e9c98f;
+    text-transform: uppercase;
+}
+
+#platformer-canvas {
+    display: block;
     width: 100%;
-    height: 10px;
-    background: #233c4e;
-    border-radius: 6px;
-    overflow: hidden;
+    height: 400px;
+    border-radius: 8px;
+    background: #5c94fc;
+    touch-action: none;
+    image-rendering: pixelated;
 }
 
-.meter-fill {
-    height: 100%;
-    transition: width 0.4s ease, background-color 0.4s ease;
+.controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: #e9dfce;
 }
 
-/* Journey Route Tracker */
-.route-tracker {
+.touch-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #0f1e29;
-    border-radius: 8px;
-    padding: 10px 14px;
-    gap: 6px;
     flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.route-node {
-    font-size: 0.82rem;
-    padding: 5px 10px;
-    border-radius: 6px;
-    background: #1f3647;
-    color: #9cb3c4;
-    border: 1px solid #31566a;
+.dpad-group, .action-group {
+    display: flex;
+    gap: 10px;
 }
 
-.route-node.active {
-    background: #c49a55;
+.touch-btn {
+    background: linear-gradient(180deg, #e2bc78, #c49a55);
     color: #172b3a;
     font-weight: bold;
-    border-color: #fff;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    border-radius: 10px;
+    margin: 0;
+    user-select: none;
+    min-width: 74px;
+    border: 2px solid #fffaf1;
+    box-shadow: 0 4px 0 #76552d;
 }
 
-.route-node.completed {
-    background: #2d6a4f;
-    color: #fff;
-    border-color: #52b788;
+.touch-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #76552d;
 }
 
-/* Scenario Card */
-.scenario-stage {
-    background: #f5f0e6;
-    border: 2px solid #d8cbb6;
-    border-radius: 12px;
-    padding: 24px;
-    animation: fadeIn 0.35s ease;
+.touch-btn.btn-jump {
+    background: linear-gradient(180deg, #52b788, #2d6a4f);
+    color: white;
+    box-shadow: 0 4px 0 #1b4332;
 }
 
-.stage-eyebrow {
-    display: inline-block;
-    background: #23465a;
-    color: #e9c98f;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    letter-spacing: 0.5px;
+.touch-btn.btn-fire {
+    background: linear-gradient(180deg, #ef476f, #c1121f);
+    color: white;
+    box-shadow: 0 4px 0 #780000;
+}
+
+/* Level Clear / Victory Banner */
+.level-banner {
+    background: #e4ebeb;
+    border: 2px solid #23465a;
+    border-left: 6px solid #c49a55;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 16px;
+    animation: fadeIn 0.3s ease;
+}
+
+.summary-box {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.rank-emblem {
+    font-size: 3.8rem;
     margin-bottom: 8px;
 }
 
-.primary-source-box {
-    background: #fffaf1;
-    border-left: 5px solid #76552d;
-    border-top: 1px solid #ded1bc;
-    border-right: 1px solid #ded1bc;
-    border-bottom: 1px solid #ded1bc;
-    padding: 14px 18px;
-    margin: 16px 0;
-    border-radius: 0 8px 8px 0;
-    font-style: italic;
-    font-size: 0.98rem;
+.rank-title {
+    font-size: 1.85rem;
+    color: #23465a;
+    margin: 5px 0;
 }
 
-.primary-source-cite {
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== QUIZ STYLING ===== */
+.quiz-question {
+    background: #fffaf1;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 8px;
+    border: 1px solid #ded1bc;
+}
+
+.quiz-question label {
     display: block;
-    font-style: normal;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+#quiz-result {
     font-weight: bold;
-    font-size: 0.86rem;
-    color: #76552d;
-    margin-top: 6px;
+    font-size: 1.2rem;
+    margin-top: 20px;
 }
 
-.decision-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 18px;
+a {
+    color: #235b78;
 }
 
-.decision-btn {
-    background: #fffaf1;
-    color: #172b3a;
-    border
+footer {
+    background: #172b3a;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer a {
+    color: #e9c98f;
+}
+
+@media (max-width: 600px) {
+    nav {
+        position: static;
+    }
+
+    nav a {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .game-container {
+        padding: 12px;
+    }
+
+    #platformer-canvas {
+        height: 310px;
+    }
+
+    .touch-btn {
+        padding: 12px 14px;
+        min-width: 62px;
+        font-size: 0.95rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Two Roads To Freedom</h1>
+    <p>
+        Comparing the Biblical Exodus from Egypt with the American
+        Revolution through history, leadership, sacrifice, and the
+        struggle for freedom.
+    </p>
+    <a href="#game" class="hero-cta">⚔️ Play the Interactive Challenge</a>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#background">Background</a>
+    <a href="#leaders">Leaders</a>
+    <a href="#crossings">Crossings</a>
+    <a href="#journeys">Journeys</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#game" class="nav-game-btn">🎮 Interactive Game</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#sources">Sources</a>
+</nav>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+    <h2>Welcome: Two Roads to Freedom</h2>
+
+    <p class="intro">
+        Throughout history, people have struggled for freedom.
+        Some have fought to escape oppression, while others have
+        fought to establish independence and create a new future.
+        Two famous examples are the Biblical Exodus from Egypt and
+        the American Revolution.
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>The Exodus</h3>
+            <p>
+                In the biblical story, Moses leads the Israelites out
+                of slavery in Egypt. Their journey becomes a story
+                about faith, courage, leadership, and freedom.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>The American Revolution</h3>
+            <p>
+                During the American Revolution, the thirteen colonies
+                fought against British rule. Their struggle eventually
+                led to the creation of the United States.
+            </p>
+        </div>
+    </div>
+
+    <div class="quote">
+        Both stories explore the desire to live freely, the challenges
+        of leadership, and the sacrifices people make when seeking
+        a different future.
+    </div>
+
+    <p>
+        This website examines the two stories side by side—and lets you
+        step into the shoes of historical leaders in the interactive challenge below.
+        It also considers an important difference: the Exodus is a biblical
+        narrative, while the American Revolution is a historical event
+        documented through letters, records, newspapers, and other
+        historical evidence.
+    </p>
+</section>
+
+<!-- ===== BACKGROUND ===== -->
+<section id="background">
+    <h2>1. Historical Background</h2>
+
+    <h3>The Biblical Exodus</h3>
+
+    <p>
+        The Book of Exodus tells the story of the Israelites living
+        in Egypt under Pharaoh's rule. According to the biblical
+        account, the Israelites were enslaved and forced to work.
+        Their growing population worried Pharaoh, who made their
+        lives increasingly difficult.
+    </p>
+
+    <p>
+        Moses, who had been raised in Pharaoh's household before
+        leaving Egypt, was called by God to return and demand that
+        Pharaoh release the Israelites. Moses became the central
+        leader of their escape.
+    </p>
+
+    <p>
+        The story describes a series of ten plagues that affected
+        Egypt. After the final plague, Pharaoh allowed the Israelites
+        to leave. However, he later changed his mind and pursued them.
+    </p>
+
+    <h3>The American Revolution</h3>
+
+    <p>
+        The American Revolution developed from growing disagreements
+        between Great Britain and its thirteen North American colonies.
+        Many colonists objected to British taxes and policies,
+        especially because they had limited representation in
+        Parliament.
+    </p>
+
+    <p>
+        Tensions increased after events such as the Stamp Act,
+        the Boston Massacre, and the Boston Tea Party. Fighting
+        began at Lexington and Concord in April 1775.
+    </p>
+
+    <p>
+        In July 1776, the Continental Congress adopted the Declaration
+        of Independence. The colonies announced that they considered
+        themselves independent states, although the war continued
+        for several more years.
+    </p>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <strong>1775:</strong>
+            Fighting begins at Lexington and Concord.
+        </div>
+        <div class="timeline-item">
+            <strong>1776:</strong>
+            The Declaration of Independence is adopted.
+        </div>
+        <div class="timeline-item">
+            <strong>1776:</strong>
+            Washington crosses the Delaware River and wins at Trenton.
+        </div>
+        <div class="timeline-item">
+            <strong>1781:</strong>
+            The British surrender at Yorktown.
+        </div>
+        <div class="timeline-item">
+            <strong>1783:</strong>
+            The Treaty of Paris formally recognizes American independence.
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Important distinction:</strong>
+        The Exodus story and the American Revolution belong to very
+        different historical and literary contexts. This project
+        compares their themes without claiming they are the same event.
+    </div>
+</section>
+
+<!-- ===== LEADERS ===== -->
+<section id="leaders">
+    <h2>2. Leaders of Freedom</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Moses</h3>
+            <p>
+                Moses is the central human leader in the biblical
+                Exodus narrative. He confronts Pharaoh, communicates
+                God's demands, and guides the Israelites out of Egypt.
+            </p>
+            <p>
+                His leadership requires patience and determination.
+                The Israelites sometimes doubt him, and the journey
+                becomes difficult even after they escape Egypt.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>George Washington</h3>
+            <p>
+                George Washington served as commander in chief of the
+                Continental Army during the American Revolution.
+                He faced shortages of supplies, difficult weather,
+                limited training, and a powerful British military.
+            </p>
+            <p>
+                His leadership helped keep the Continental Army
+                together through several difficult periods of war.
+            </p>
+        </div>
+    </div>
+
+    <h3>Different Types of Leadership</h3>
+
+    <p>
+        Moses is presented in the Bible as a leader chosen by God.
+        His role is connected to faith, religious responsibility,
+        and guiding a people toward freedom.
+    </p>
+
+    <p>
+        Washington's leadership was military and political. He had
+        to organize an army, work with Congress, cooperate with
+        other leaders, and make decisions during a long war.
+    </p>
+
+    <h3>What They Have in Common</h3>
+
+    <ul>
+        <li>Both led groups facing powerful opposition.</li>
+        <li>Both had to maintain hope during difficult moments.</li>
+        <li>Both faced uncertainty and pressure.</li>
+        <li>Both became important symbols of freedom and leadership.</li>
+    </ul>
+</section>
+
+<!-- ===== CROSSINGS ===== -->
+<section id="crossings">
+    <h2>3. Crossings: The Red Sea and the Delaware River</h2>
+
+    <h3>The Crossing of the Red Sea</h3>
+
+    <p>
+        In the Book of Exodus, the Israelites reach the Red Sea while
+        escaping Egypt. Pharaoh's army approaches, leaving the
+        Israelites frightened and apparently trapped.
+    </p>
+
+    <p>
+        According to the biblical narrative, God parts the waters
+        through Moses, allowing the Israelites to cross on dry land.
+        When the Egyptian army follows, the waters return.
+    </p>
+
+    <p>
+        This moment becomes one of the most famous scenes in the
+        Exodus story. It represents deliverance, faith, and the
+        possibility of freedom even when a situation seems hopeless.
+    </p>
+
+    <h3>Washington's Crossing of the Delaware</h3>
+
+    <p>
+        On the night of December 25–26, 1776, George Washington led
+        Continental Army troops across the icy Delaware River.
+        The army then marched toward Trenton, New Jersey.
+    </p>
+
+    <p>
+        The Americans attacked Hessian troops at Trenton on December
+        26 and won an important victory. The success helped restore
+        confidence in the Continental Army during a difficult period
+        of the Revolution.
+    </p>
+
+    <p>
+        David McCullough's book <em>1776</em> describes the challenges
+        facing Washington and the Continental Army during this
+        important year.
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Red Sea</h3>
+            <p>
+                A miraculous crossing in the biblical account that
+                allows the Israelites to escape Pharaoh's army.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Delaware River</h3>
+            <p>
+                A military crossing during the American Revolution
+                that leads to the American victory at Trenton.
+            </p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Connection:</strong>
+        Both crossings represent a turning point. Each story shows
+        people facing a dangerous and uncertain situation while
+        trying to reach freedom.
+    </div>
+</section>
+
+<!-- ===== JOURNEYS ===== -->
+<section id="journeys">
+    <h2>4. The Journeys After Freedom Begins</h2>
+
+    <h3>The Israelites in the Wilderness</h3>
+
+    <p>
+        Leaving Egypt did not mean that the Israelites immediately
+        reached a peaceful and easy life. The Book of Exodus describes
+        a long journey through the wilderness.
+    </p>
+
+    <p>
+        The Israelites experience hunger, thirst, uncertainty, and
+        disagreements. They sometimes question Moses and express
+        doubts about their future.
+    </p>
+
+    <p>
+        The biblical narrative describes God providing food and water
+        and giving the Israelites laws and instructions. Their journey
+        becomes about more than leaving Egypt: it is also about
+        developing a community and learning how to live together.
+    </p>
+
+    <h3>The American Army's Journey</h3>
+
+    <p>
+        The American victory at Trenton did not end the Revolutionary
+        War. Washington's army still faced difficult conditions,
+        including limited supplies, harsh winters, and disagreements
+        about how to conduct the war.
+    </p>
+
+    <p>
+        The army needed to remain organized and continue fighting.
+        The Americans also depended on support from the French,
+        whose alliance became an important part of the war effort.
+    </p>
+
+    <p>
+        The war eventually reached a major turning point at Yorktown
+        in 1781, where British forces under General Cornwallis
+        surrendered to American and French forces.
+    </p>
+
+    <h3>Why the Journey Matters</h3>
+
+    <p>
+        Both stories demonstrate that reaching a turning point does
+        not mean every challenge is over. Freedom can begin with one
+        major event, but building a stable future takes time,
+        responsibility, and cooperation.
+    </p>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section id="comparison">
+    <h2>5. Comparing the Two Roads to Freedom</h2>
+
+    <p>
+        The Exodus and the American Revolution share important themes,
+        but they also have major differences. The following chart
+        highlights their similarities and distinctions.
+    </p>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>The Exodus</th>
+            <th>The American Revolution</th>
+        </tr>
+        <tr>
+            <td>Opposition</td>
+            <td>Pharaoh and Egyptian rule</td>
+            <td>British government and military rule</td>
+        </tr>
+        <tr>
+            <td>Main leader</td>
+            <td>Moses</td>
+            <td>George Washington</td>
+        </tr>
+        <tr>
+            <td>Goal</td>
+            <td>Escape slavery and leave Egypt</td>
+            <td>Gain political independence from Britain</td>
+        </tr>
+        <tr>
+            <td>Important crossing</td>
+            <td>The Red Sea</td>
+            <td>The Delaware River</td>
+        </tr>
+        <tr>
+            <td>Major challenge</td>
+            <td>Surviving the wilderness journey</td>
+            <td>Maintaining an army during a long war</td>
+        </tr>
+        <tr>
+            <td>Outcome</td>
+            <td>The Israelites leave Egypt and continue toward the promised land</td>
+            <td>The United States gains independence</td>
+        </tr>
+        <tr>
+            <td>Type of source</td>
+            <td>Biblical narrative</td>
+            <td>Historical documents and accounts</td>
+        </tr>
+    </table>
+
+    <h3>Major Similarities</h3>
+
+    <ul>
+        <li>Both involve people seeking freedom from a powerful authority.</li>
+        <li>Both feature leaders who must guide others through uncertainty.</li>
+        <li>Both include difficult journeys and major turning points.</li>
+        <li>Both became important stories about freedom and identity.</li>
+        <li>Both show that freedom can involve sacrifice and responsibility.</li>
+    </ul>
+
+    <h3>Major Differences</h3>
+
+    <ul>
+        <li>
+            The Exodus is a religious narrative centered on God's
+            deliverance of the Israelites.
+        </li>
+        <li>
+            The American Revolution was a political and military
+            conflict between Britain and its thirteen colonies.
+        </li>
+        <li>
+            The Exodus describes a people escaping slavery, while
+            the American Revolution sought independence from British
+            political control.
+        </li>
+        <li>
+            American independence did not end slavery in the United
+            States. Slavery continued for generations after the
+            Revolution and was abolished nationally only after
+            the Civil War.
+        </li>
+    </ul>
+
+    <div class="highlight">
+        <strong>One important lesson:</strong>
+        The word "freedom" can mean different things in different
+        situations. Political independence, freedom from slavery,
+        religious freedom, and equal rights are connected ideas,
+        but they are not identical.
+    </div>
+</section>
+
+<!-- ===== CONCLUSION ===== -->
+<section id="conclusion">
+    <h2>6. Conclusion: What Freedom Means</h2>
+
+    <p>
+        The Biblical Exodus and the American Revolution tell two
+        different stories about the struggle for freedom. One is
+        a religious narrative about the Israelites escaping slavery
+        in Egypt. The other is a historical revolution in which
+        thirteen colonies fought for independence from Great Britain.
+    </p>
+
+    <p>
+        Moses and George Washington were very different leaders,
+        but both stories show how leadership can influence people
+        during uncertain times. The Red Sea and Delaware crossings
+        also represent moments when the future of a group seemed
+        uncertain.
+    </p>
+
+    <p>
+        The most important lesson is that freedom is not simply
+        reaching a destination or winning a battle. It also involves
+        building a community, making difficult choices, and deciding
+        how people should treat one another.
+    </p>
+
+    <div class="quote">
+        Two different roads. Two different histories. One important
+        question: What does it truly mean to be free?
+    </div>
+</section>
+<!-- ===== INTERACTIVE SIDE-SCROLLING ACTION PLATFORMER SECTION ===== -->
+<section id="game">
+    <h2>Two Roads To Freedom: Historical Action Platformer</h2>
+    <p>
+        Run, leap across treacherous terrain, battle diverse historical enemies, bump open
+        <strong>Supply Crates</strong> &amp; <strong>Relic Chests</strong> for armaments, and defeat
+        commanding <strong>End-of-Stage Bosses</strong> before raising the banner of freedom!
+    </p>
+
+    <div class="game-container" id="game-app">
+        <!-- Top Commendations & Sound Bar -->
+        <div class="game-top-bar">
+            <div>
+                <strong>⚔️ Two Roads Action Adventure</strong>
+                <div style="font-size: 0.85rem; color: #d8cbb6;">Defeat all 6 Bosses across both campaigns to earn Master Historian!</div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <div class="badge-shelf" id="badge-shelf">
+                    <span class="badge-pill" id="badge-rev-hero">🎖️ Liberty Champion</span>
+                    <span class="badge-pill" id="badge-exodus-hero">📜 Exodus Champion</span>
+                    <span class="badge-pill" id="badge-master">👑 Master Historian</span>
+                </div>
+                <button type="button" id="btn-sound-toggle" style="margin: 0; padding: 6px 12px; font-size: 0.85rem; background: #31566a;" onclick="toggleSound()">
+                    🔊 SFX: ON
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 1: CAMPAIGN SELECTOR -->
+        <div id="screen-select">
+            <h3 style="margin-top: 0; text-align: center;">Choose Your Hero &amp; Campaign</h3>
+            <p style="text-align: center; max-width: 750px; margin: 0 auto 16px;">
+                Stomp foes from above, bump <strong>Continental Supply Crates (★)</strong> or
+                <strong>Covenant Relic Chests (✦)</strong> from underneath to unlock ranged attacks,
+                watch out for crumbling ledges &amp; hazards, and defeat each level's Boss!
+            </p>
+
+            <div class="mode-selector-grid">
+                <div class="mode-card">
+                    <div>
+                        <div class="mode-icon">🇺🇸</div>
+                        <h4>George Washington: Road to Independence</h4>
+                        <p style="font-size: 0.95rem;">
+                            Battle Redcoats, Grenadiers, Dragoons, Cannoneers &amp; Sharpshooters across 3 extended stages:
+                        </p>
+                        <ul class="chapter-preview-list">
+                            <li><strong>Stage 1-1: Lexington &amp; Concord</strong> — Boss: <em>Major Pitcairn</em> (Musket Volleys &amp; Bayonet Charge)</li>
+                            <li><strong>Stage 1-2: Crossing the Frozen Delaware</strong> — Boss: <em>Colonel Rall</em> (Armored Hessian Grenadier)</li>
+                            <li><strong>Stage 1-3: Siege of Yorktown</strong> — Final Boss: <em>Gen. Lord Cornwallis</em> (Multi-Phase Mortar &amp; Saber)</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="startCampaign('revolution')">▶ Play Washington's Campaign</button>
+                </div>
+
+                <div class="mode-card">
+                    <div>
+                        <div class="mode-icon">🏜️</div>
+                        <h4>Moses: The Exodus Journey</h4>
+                        <p style="font-size: 0.95rem;">
+                            Outmaneuver Taskmasters, Royal Archers, War Chariots, Scorpions &amp; Sentinels across 3 extended stages:
+                        </p>
+                        <ul class="chapter-preview-list">
+                            <li><strong>Stage 2-1: Escape from Egypt</strong> — Boss: <em>Chief Taskmaster</em> (Whip Shockwaves &amp; Chariot Call)</li>
+                            <li><strong>Stage 2-2: Parting of the Red Sea</strong> — Boss: <em>Captain of Pharaoh's Chariots</em> (Seabed Charges)</li>
+                            <li><strong>Stage 2-3: Ascent of Mount Sinai</strong> — Final Boss: <em>Desert Colossus</em> (Multi-Phase Slams &amp; Fire Pillars)</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="startCampaign('exodus')">▶ Play Moses's Campaign</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE PLATFORMER ARENA -->
+        <div id="screen-play" class="hidden">
+            <div class="arcade-cabinet">
+                <!-- Top HUD -->
+                <div class="mario-hud">
+                    <div class="hud-item">
+                        <span class="hud-label" id="hud-hero-name">WASHINGTON</span>
+                        <span id="hud-score">000000</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label" id="hud-collect-label">STARS</span>
+                        <span id="hud-coins">⭐ x00</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">STAGE</span>
+                        <span id="hud-world">1-1</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">ARMAMENT</span>
+                        <span id="hud-power">STANDARD</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">RESOLVE</span>
+                        <span id="hud-lives">❤️ x4</span>
+                    </div>
+                </div>
+
+                <!-- Game Canvas -->
+                <canvas id="platformer-canvas"></canvas>
+
+                <!-- Desktop Controls Hint & Quick Menu -->
+                <div class="controls-strip">
+                    <span><strong>Controls:</strong> ◀/▶ or A/D = Run | SPACE / W / ▲ = Jump | F / Z / Shift = Fire | R = Restart Stage</span>
+                    <button type="button" style="margin: 0; padding: 6px 12px; font-size: 0.82rem; background: #6c757d;" onclick="returnToMenu()">
+                        ← Change Hero
+                    </button>
+                </div>
+
+                <!-- Mobile / Touch On-Screen Controller -->
+                <div class="touch-controls">
+                    <div class="dpad-group">
+                        <button type="button" class="touch-btn" id="btn-left">◀ Left</button>
+                        <button type="button" class="touch-btn" id="btn-right">Right ▶</button>
+                    </div>
+                  
