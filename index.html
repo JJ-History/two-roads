@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Two Roads To Freedom — Interactive Historical Game</title>
+<title>Two Roads To Freedom — Historical Comparison & Interactive Strategy Simulation</title>
 
 <style>
 /* ===== GENERAL STYLING ===== */
@@ -36,7 +36,7 @@ header h1 {
 
 header p {
     font-size: 1.2rem;
-    max-width: 750px;
+    max-width: 780px;
     margin: 15px auto 25px;
 }
 
@@ -224,12 +224,12 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* ===== INTERACTIVE GAME STYLING ===== */
+/* ===== ZERO-LAG HISTORICAL STRATEGY GAME STYLING ===== */
 .game-container {
     background: #fffaf1;
     border: 3px solid #c49a55;
     border-radius: 14px;
-    padding: 20px;
+    padding: 22px;
     box-shadow: 0 10px 28px rgba(23, 43, 58, 0.16);
     margin-top: 25px;
 }
@@ -324,121 +324,204 @@ button:disabled {
     margin-bottom: 6px;
 }
 
-/* Platformer Arena */
-.arcade-cabinet {
+/* Strategy War Room / Command Dashboard */
+.command-board {
     background: #172b3a;
     border-radius: 12px;
-    padding: 14px;
+    padding: 20px;
     border: 3px solid #31566a;
-    color: white;
+    color: #fffaf1;
 }
 
-.mario-hud {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-box {
     background: #0f1e29;
     border: 2px solid #c49a55;
     border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    font-family: "Courier New", Courier, monospace;
-    font-weight: bold;
-    font-size: 0.98rem;
-    letter-spacing: 0.5px;
+    padding: 10px 12px;
+    text-align: center;
 }
 
-.hud-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.hud-label {
-    font-size: 0.72rem;
+.stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
     color: #e9c98f;
+    letter-spacing: 0.8px;
+    display: block;
+}
+
+.stat-val {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 4px 0;
+    display: block;
+}
+
+.meter-bar {
+    height: 8px;
+    background: #28465c;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.meter-fill {
+    height: 100%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.route-tracker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #223d52;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.route-node {
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: #172b3a;
+    color: #a9bfd0;
+    border: 1px solid #3d627d;
+}
+
+.route-node.active {
+    background: #c49a55;
+    color: #172b3a;
+    font-weight: bold;
+    border-color: #fff;
+}
+
+.route-node.done {
+    background: #2d6a4f;
+    color: #fff;
+    border-color: #52b788;
+}
+
+.scenario-card {
+    background: #fffaf1;
+    color: #28251f;
+    border-radius: 10px;
+    padding: 22px;
+    border-left: 6px solid #c49a55;
+}
+
+.scenario-meta {
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #76552d;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+}
+
+.primary-source-box {
+    background: #e9dfce;
+    border: 1px dashed #9c7a44;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.96rem;
+}
+
+.primary-source-box strong {
+    color: #172b3a;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
     text-transform: uppercase;
 }
 
-#platformer-canvas {
-    display: block;
-    width: 100%;
-    height: 400px;
+.choices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.choice-btn {
+    background: #f5f0e6;
+    color: #172b3a;
+    border: 2px solid #23465a;
     border-radius: 8px;
-    background: #5c94fc;
-    touch-action: none;
-    image-rendering: pixelated;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 1rem;
+    margin: 0;
+    box-shadow: none;
+    transition: all 0.15s ease;
 }
 
-.controls-strip {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    font-size: 0.88rem;
-    color: #e9dfce;
+.choice-btn:hover:not(:disabled) {
+    background: #23465a;
+    color: #fffaf1;
+    border-color: #c49a55;
+    transform: translateX(4px);
 }
 
-.touch-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.dpad-group, .action-group {
-    display: flex;
-    gap: 10px;
-}
-
-.touch-btn {
-    background: linear-gradient(180deg, #e2bc78, #c49a55);
+.choice-btn .choice-tag {
+    display: inline-block;
+    background: #c49a55;
     color: #172b3a;
     font-weight: bold;
-    padding: 14px 20px;
-    font-size: 1.05rem;
-    border-radius: 10px;
-    margin: 0;
-    user-select: none;
-    min-width: 74px;
-    border: 2px solid #fffaf1;
-    box-shadow: 0 4px 0 #76552d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    margin-right: 8px;
 }
 
-.touch-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #76552d;
-}
-
-.touch-btn.btn-jump {
-    background: linear-gradient(180deg, #52b788, #2d6a4f);
-    color: white;
-    box-shadow: 0 4px 0 #1b4332;
-}
-
-.touch-btn.btn-fire {
-    background: linear-gradient(180deg, #ef476f, #c1121f);
-    color: white;
-    box-shadow: 0 4px 0 #780000;
-}
-
-/* Level Clear / Victory Banner */
-.level-banner {
+.outcome-panel {
     background: #e4ebeb;
     border: 2px solid #23465a;
-    border-left: 6px solid #c49a55;
+    border-left: 6px solid #2d6a4f;
+    color: #172b3a;
     border-radius: 10px;
     padding: 18px;
     margin-top: 16px;
-    animation: fadeIn 0.3s ease;
+    animation: fadeIn 0.25s ease;
+}
+
+.outcome-panel.warning {
+    border-left-color: #c1121f;
+    background: #fdf0f0;
+}
+
+.delta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.delta-pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    background: #172b3a;
+    color: #fff;
+}
+
+.history-reveal {
+    background: #fffaf1;
+    border: 1px solid #c49a55;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 0.96rem;
 }
 
 .summary-box {
@@ -548,16 +631,6 @@ footer a {
     .game-container {
         padding: 12px;
     }
-
-    #platformer-canvas {
-        height: 310px;
-    }
-
-    .touch-btn {
-        padding: 12px 14px;
-        min-width: 62px;
-        font-size: 0.95rem;
-    }
 }
 </style>
 </head>
@@ -571,7 +644,7 @@ footer a {
         Revolution and the decisive events of <em>1776</em> through history,
         leadership, sacrifice, and the struggle for freedom.
     </p>
-    <a href="#game" class="hero-cta">⚔️ Play the Interactive Challenge</a>
+    <a href="#game" class="hero-cta">⚔️ Play the Command &amp; Strategy Simulation</a>
 </header>
 
 <nav>
@@ -582,7 +655,7 @@ footer a {
     <a href="#journeys">Journeys</a>
     <a href="#comparison">Comparison</a>
     <a href="#conclusion">Conclusion</a>
-    <a href="#game" class="nav-game-btn">🎮 Interactive Game</a>
+    <a href="#game" class="nav-game-btn">🧭 Command Game</a>
     <a href="#quiz">Quiz</a>
     <a href="#sources">Sources</a>
 </nav>
@@ -618,7 +691,7 @@ footer a {
     </div>
 
     <p>
-        This website examines the two stories side by side—and lets you step into the shoes of historical leaders in the interactive challenge below. It also respects an important distinction: the Exodus is a sacred biblical narrative passed down through scripture and tradition, while the American Revolution and the campaign of 1776 are modern historical events documented through eyewitness letters, military dispatches, diaries, and official records.
+        This website examines the two stories side by side—and lets you step into the command tent of historical leaders in the zero-lag strategy simulation below. It also respects an important distinction: the Exodus is a sacred biblical narrative passed down through scripture and tradition, while the American Revolution and the campaign of 1776 are modern historical events documented through eyewitness letters, military dispatches, diaries, and official records.
     </p>
 </section>
 
@@ -885,145 +958,147 @@ footer a {
     </div>
 </section>
 
-<!-- ===== INTERACTIVE SIDE-SCROLLING ACTION PLATFORMER SECTION ===== -->
+<!-- ===== ZERO-LAG HISTORICAL STRATEGY & PRIMARY SOURCE COMMAND GAME ===== -->
 <section id="game">
-    <h2>Two Roads To Freedom: Historical Action Platformer</h2>
+    <h2>Two Roads Command Simulation: Decisions That Shaped Freedom</h2>
     <p>
-        Run, leap across treacherous terrain, battle diverse historical enemies, bump open
-        <strong>Supply Crates</strong> &amp; <strong>Relic Chests</strong> for armaments, and defeat
-        commanding <strong>End-of-Stage Bosses</strong> before raising the banner of freedom!
+        Step into the command tent as <strong>General George Washington</strong> during the desperate campaign of <em>1776</em> or as <strong>Moses</strong> leading the Israelites out of Egypt. Analyze real primary-source dispatches, manage your people's <strong>Morale</strong>, <strong>Supplies</strong>, and <strong>Resolve</strong>, and see how your choices compare to history!
     </p>
 
     <div class="game-container" id="game-app">
-        <!-- Top Commendations & Sound Bar -->
+        <!-- Top Commendations Bar -->
         <div class="game-top-bar">
             <div>
-                <strong>⚔️ Two Roads Action Adventure</strong>
-                <div style="font-size: 0.85rem; color: #d8cbb6;">Defeat all 6 Bosses across both campaigns to earn Master Historian!</div>
+                <strong>🧭 Historical Command &amp; Strategy Simulation (Zero-Lag Edition)</strong>
+                <div style="font-size: 0.85rem; color: #d8cbb6;">Complete both campaigns to unlock the Master Historian Commendation!</div>
             </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                <div class="badge-shelf" id="badge-shelf">
-                    <span class="badge-pill" id="badge-rev-hero">🎖️ Liberty Champion</span>
-                    <span class="badge-pill" id="badge-exodus-hero">📜 Exodus Champion</span>
-                    <span class="badge-pill" id="badge-master">👑 Master Historian</span>
-                </div>
-                <button type="button" id="btn-sound-toggle" style="margin: 0; padding: 6px 12px; font-size: 0.85rem; background: #31566a;" onclick="toggleSound()">
-                    🔊 SFX: ON
-                </button>
+            <div class="badge-shelf" id="badge-shelf">
+                <span class="badge-pill" id="badge-rev-hero">🎖️ 1776 Strategist</span>
+                <span class="badge-pill" id="badge-exodus-hero">📜 Exodus Lawgiver</span>
+                <span class="badge-pill" id="badge-master">👑 Master Historian</span>
             </div>
         </div>
 
         <!-- SCREEN 1: CAMPAIGN SELECTOR -->
         <div id="screen-select">
-            <h3 style="margin-top: 0; text-align: center;">Choose Your Hero &amp; Campaign</h3>
-            <p style="text-align: center; max-width: 750px; margin: 0 auto 16px;">
-                Stomp foes from above, bump <strong>Continental Supply Crates (★)</strong> or
-                <strong>Covenant Relic Chests (✦)</strong> from underneath to unlock ranged attacks,
-                watch out for crumbling ledges &amp; hazards, and defeat each level's Boss!
+            <h3 style="margin-top: 0; text-align: center;">Choose Your Historical Command</h3>
+            <p style="text-align: center; max-width: 760px; margin: 0 auto 18px;">
+                Every crisis includes an authentic historical quote or scripture excerpt. Keep <strong>Morale</strong>, <strong>Supplies</strong>, and <strong>Resolve</strong> above zero across 6 pivotal turning points—and earn bonus <strong>Historical Accuracy Points</strong> when you discover the exact decision made in history!
             </p>
 
             <div class="mode-selector-grid">
                 <div class="mode-card">
                     <div>
                         <div class="mode-icon">🇺🇸</div>
-                        <h4>George Washington: Road to Independence</h4>
+                        <h4>George Washington: The Campaign of <em>1776</em></h4>
                         <p style="font-size: 0.95rem;">
-                            Battle Redcoats, Grenadiers, Dragoons &amp; Sharpshooters across 3 extended stages inspired by <em>1776</em>:
+                            Command the Continental Army through 6 historic crises chronicled in David McCullough's <em>1776</em>:
                         </p>
                         <ul class="chapter-preview-list">
-                            <li><strong>Stage 1-1: Lexington &amp; Concord</strong> — Boss: <em>Major Pitcairn</em> (Musket Volleys &amp; Bayonet Charge)</li>
-                            <li><strong>Stage 1-2: Crossing the Frozen Delaware</strong> — Boss: <em>Colonel Johann Rall</em> (Armored Hessian Commander)</li>
-                            <li><strong>Stage 1-3: Siege of Yorktown</strong> — Final Boss: <em>Gen. Lord Cornwallis</em> (Multi-Phase Mortar &amp; Saber)</li>
+                            <li><strong>1. Dorchester Heights (March 1776):</strong> Henry Knox's Ticonderoga cannons</li>
+                            <li><strong>2. Battle of Brooklyn (August 1776):</strong> Trapped against the East River</li>
+                            <li><strong>3. Retreat Across New Jersey (Nov 1776):</strong> Outnumbered &amp; losing forts</li>
+                            <li><strong>4. Pennsylvania Winter Camp (Dec 1776):</strong> Expiring enlistments &amp; Paine's <em>Crisis</em></li>
+                            <li><strong>5. Christmas Night Crossing (Dec 25, 1776):</strong> Glover's mariners in sleet &amp; ice</li>
+                            <li><strong>6. Dawn Strike at Trenton (Dec 26, 1776):</strong> Facing Colonel Rall's Hessians</li>
                         </ul>
                     </div>
-                    <button type="button" onclick="startCampaign('revolution')">▶ Play Washington's Campaign</button>
+                    <button type="button" onclick="startSim('revolution')">▶ Command Washington's Army</button>
                 </div>
 
                 <div class="mode-card">
                     <div>
                         <div class="mode-icon">🏜️</div>
-                        <h4>Moses: The Exodus Journey</h4>
+                        <h4>Moses: Deliverance &amp; The Wilderness</h4>
                         <p style="font-size: 0.95rem;">
-                            Outmaneuver Taskmasters, Royal Archers, War Chariots &amp; Sentinels across 3 extended stages:
+                            Guide the Israelites from bondage in Egypt to Mount Sinai across 6 defining trials:
                         </p>
                         <ul class="chapter-preview-list">
-                            <li><strong>Stage 2-1: Escape from Egypt</strong> — Boss: <em>Chief Taskmaster</em> (Whip Shockwaves &amp; Chariot Call)</li>
-                            <li><strong>Stage 2-2: Parting of the Red Sea</strong> — Boss: <em>Captain of Pharaoh's Chariots</em> (Seabed Charges)</li>
-                            <li><strong>Stage 2-3: Ascent of Mount Sinai</strong> — Final Boss: <em>Desert Colossus</em> (Multi-Phase Slams &amp; Fire Pillars)</li>
+                            <li><strong>1. The Burning Bush &amp; Pharaoh's Court:</strong> Demanding freedom without an army</li>
+                            <li><strong>2. The Tenth Plague &amp; Passover:</strong> Preparing a nation for sudden departure</li>
+                            <li><strong>3. Trapped at the Red Sea:</strong> Pharaoh's 600 elite chariots close in</li>
+                            <li><strong>4. Bitter Waters of Marah:</strong> Calming panic in the Sinai desert</li>
+                            <li><strong>5. Hunger in the Wilderness of Sin:</strong> Manna &amp; learning daily trust</li>
+                            <li><strong>6. Covenant at Mount Sinai:</strong> Establishing law, justice &amp; order</li>
                         </ul>
                     </div>
-                    <button type="button" onclick="startCampaign('exodus')">▶ Play Moses's Campaign</button>
+                    <button type="button" onclick="startSim('exodus')">▶ Lead the Exodus Journey</button>
                 </div>
             </div>
         </div>
 
-        <!-- SCREEN 2: ACTIVE PLATFORMER ARENA -->
+        <!-- SCREEN 2: ACTIVE STRATEGY COMMAND BOARD -->
         <div id="screen-play" class="hidden">
-            <div class="arcade-cabinet">
-                <!-- Top HUD -->
-                <div class="mario-hud">
-                    <div class="hud-item">
-                        <span class="hud-label" id="hud-hero-name">WASHINGTON</span>
-                        <span id="hud-score">000000</span>
+            <div class="command-board">
+                <!-- Resource & Score HUD -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label" id="stat-morale-label">MORALE</span>
+                        <span class="stat-val" id="stat-morale-val">75%</span>
+                        <div class="meter-bar"><div class="meter-fill" id="bar-morale" style="width:75%; background:#52b788;"></div></div>
                     </div>
-                    <div class="hud-item">
-                        <span class="hud-label" id="hud-collect-label">STARS</span>
-                        <span id="hud-coins">⭐ x00</span>
+                    <div class="stat-box">
+                        <span class="stat-label" id="stat-supply-label">SUPPLIES</span>
+                        <span class="stat-val" id="stat-supply-val">70%</span>
+                        <div class="meter-bar"><div class="meter-fill" id="bar-supply" style="width:70%; background:#e9c46a;"></div></div>
                     </div>
-                    <div class="hud-item">
-                        <span class="hud-label">STAGE</span>
-                        <span id="hud-world">1-1</span>
+                    <div class="stat-box">
+                        <span class="stat-label" id="stat-resolve-label">RESOLVE / DISCIPLINE</span>
+                        <span class="stat-val" id="stat-resolve-val">80%</span>
+                        <div class="meter-bar"><div class="meter-fill" id="bar-resolve" style="width:80%; background:#4ea8de;"></div></div>
                     </div>
-                    <div class="hud-item">
-                        <span class="hud-label">ARMAMENT</span>
-                        <span id="hud-power">STANDARD</span>
-                    </div>
-                    <div class="hud-item">
-                        <span class="hud-label">RESOLVE</span>
-                        <span id="hud-lives">❤️ x4</span>
-                    </div>
-                </div>
-
-                <!-- Game Canvas -->
-                <canvas id="platformer-canvas"></canvas>
-
-                <!-- Desktop Controls Hint & Quick Menu -->
-                <div class="controls-strip">
-                    <span><strong>Controls:</strong> ◀/▶ or A/D = Run | SPACE / W / ▲ = Jump | F / Z / Shift = Fire | R = Restart Stage</span>
-                    <button type="button" style="margin: 0; padding: 6px 12px; font-size: 0.82rem; background: #6c757d;" onclick="returnToMenu()">
-                        ← Change Hero
-                    </button>
-                </div>
-
-                <!-- Mobile / Touch On-Screen Controller -->
-                <div class="touch-controls">
-                    <div class="dpad-group">
-                        <button type="button" class="touch-btn" id="btn-left">◀ Left</button>
-                        <button type="button" class="touch-btn" id="btn-right">Right ▶</button>
-                    </div>
-                    <div class="action-group">
-                        <button type="button" class="touch-btn btn-fire" id="btn-fire">🔥 Fire</button>
-                        <button type="button" class="touch-btn btn-jump" id="btn-jump">▲ Jump</button>
+                    <div class="stat-box">
+                        <span class="stat-label">HISTORIAN SCORE</span>
+                        <span class="stat-val" id="stat-score-val">0 pts</span>
+                        <span style="font-size:0.75rem; color:#cfdbe3;" id="stat-match-count">0/6 Historical Matches</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Stage Clear / Game Over Banner -->
-            <div id="stage-banner" class="level-banner hidden">
-                <h3 id="banner-title" style="margin-top: 0;">Stage Complete!</h3>
-                <p id="banner-text"></p>
-                <button type="button" id="banner-btn" onclick="handleBannerAction()">Continue to Next Stage →</button>
+                <!-- Route Progress Bar -->
+                <div class="route-tracker" id="route-tracker"></div>
+
+                <!-- Scenario Card -->
+                <div class="scenario-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span class="scenario-meta" id="scene-chapter">CHAPTER 1 OF 6</span>
+                        <button type="button" style="margin:0; padding:6px 12px; font-size:0.82rem; background:#6c757d;" onclick="returnToMenu()">
+                            ← Switch Campaign
+                        </button>
+                    </div>
+                    <h3 id="scene-title" style="margin-top:6px; color:#172b3a; font-size:1.5rem;">Scenario Title</h3>
+                    <p id="scene-desc"></p>
+
+                    <div class="primary-source-box">
+                        <strong id="scene-source-label">📜 Primary Source Dispatch</strong>
+                        <em id="scene-source-quote"></em>
+                    </div>
+
+                    <div class="choices-list" id="choices-list"></div>
+
+                    <!-- Outcome Feedback -->
+                    <div id="outcome-panel" class="outcome-panel hidden">
+                        <h4 id="outcome-heading" style="margin:0 0 6px 0; font-size:1.2rem;">Decision Result</h4>
+                        <p id="outcome-narrative" style="margin:0 0 8px 0;"></p>
+                        <div class="delta-pills" id="outcome-deltas"></div>
+                        <div class="history-reveal" id="outcome-history"></div>
+                        <div style="margin-top:14px;">
+                            <button type="button" id="btn-next-scene" onclick="nextTurn()">Continue Campaign →</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- SCREEN 3: CAMPAIGN VICTORY SUMMARY -->
+        <!-- SCREEN 3: FINAL EVALUATION & TEACHER REPORT -->
         <div id="screen-victory" class="hidden">
             <div class="summary-box">
                 <div class="rank-emblem" id="victory-emblem">🏆</div>
-                <h3 class="rank-title" id="victory-title">Campaign Complete!</h3>
-                <p id="victory-desc" style="max-width: 680px; margin: 12px auto;"></p>
-                <div style="margin-top: 20px;">
-                    <button type="button" onclick="returnToMenu()">Play Other Hero's Campaign</button>
+                <h3 class="rank-title" id="victory-title">Campaign Evaluation</h3>
+                <p id="victory-desc" style="max-width:720px; margin:12px auto;"></p>
+                <div class="highlight" id="victory-breakdown" style="max-width:720px; margin:18px auto; text-align:left;"></div>
+                <div style="margin-top:20px;">
+                    <button type="button" onclick="returnToMenu()">Play Other Campaign</button>
+                    <button type="button" style="background:#76552d;" onclick="replayCurrentSim()">Replay This Campaign ↻</button>
                 </div>
             </div>
         </div>
@@ -1197,31 +1272,382 @@ function resetQuiz() {
     }
 }
 
-/* ===== SIDE-SCROLLING ACTION PLATFORMER ENGINE ===== */
-let soundEnabled = true;
-let audioCtx = null;
+/* ===== ZERO-LAG HISTORICAL STRATEGY & PRIMARY SOURCE SIMULATION ===== */
+const SIM_DATA = {
+    revolution: {
+        title: "George Washington: The Campaign of 1776",
+        labels: { morale: "ARMY MORALE", supply: "POWDER & RATIONS", resolve: "DISCIPLINE" },
+        nodes: ["Dorchester", "Brooklyn", "New Jersey", "Winter Camp", "Delaware", "Trenton"],
+        chapters: [
+            {
+                title: "1. Siege of Boston & Dorchester Heights (March 1776)",
+                desc: "For eight months, your Continental Army has bottled up British General William Howe inside Boston, yet you lack heavy artillery to drive him out. Former bookseller Henry Knox has just arrived after hauling 59 cannons 300 miles over frozen rivers from Fort Ticonderoga.",
+                sourceLabel: "📜 Primary Source — Col. Henry Knox to Washington (Winter 1776)",
+                quote: "“It was not easy to conceive the difficulties we have had in getting them over the lake, owing to the advanced season of the year and contrary winds... yet I hope in 16 or 17 days to be able to present to your Excellency a noble train of artillery.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Launch a frontal amphibious assault across the Charles River into Boston immediately.",
+                        morale: -20, supply: -25, resolve: -15, historical: false,
+                        result: "Charging fortified British regulars across open water costs heavy casualties and burns through your scarce gunpowder.",
+                        historyFact: "In reality, Washington wanted to attack across the ice, but his council of war persuaded him to seize the high ground instead."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Secretly fortify Dorchester Heights overnight using prefabricated timber frames and Knox's cannons.",
+                        morale: +15, supply: -5, resolve: +15, historical: true,
+                        result: "Under cover of darkness on March 4, 2,000 men haul cannons up Dorchester Heights. By dawn, General Howe realizes his fleet is trapped and evacuates Boston without a major battle!",
+                        historyFact: "Historical Match! As David McCullough writes in 1776, Howe exclaimed that the rebels had done more work in one night than his whole army would have done in six months."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Wait passively until summer while hoping Parliament agrees to peace talks.",
+                        morale: -15, supply: -15, resolve: -10, historical: false,
+                        result: "Inaction drains food supplies and causes militia volunteers to drift back to their farms.",
+                        historyFact: "Washington knew he had to strike before British reinforcements arrived from England in the spring."
+                    }
+                ]
+            },
+            {
+                title: "2. Trapped at the Battle of Brooklyn (August 29, 1776)",
+                desc: "Britain has landed over 30,000 troops in New York. Outflanked at Jamaica Pass, 9,000 of your soldiers are pinned against the East River on Brooklyn Heights with Howe's army digging siege trenches in front and the Royal Navy waiting for favorable winds behind.",
+                sourceLabel: "📜 Primary Source — Private Joseph Plumb Martin, Connecticut Regiment",
+                quote: "“We were surrounded on all sides... The rain fell in torrents, our powder was wet, and we stood in mud and water up to our ankles, expecting every moment to be attacked.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Requisition every flat-bottomed boat available and evacuate the entire army across the East River to Manhattan under night fog.",
+                        morale: +10, supply: -5, resolve: +20, historical: true,
+                        result: "With Colonel John Glover's Marblehead mariners rowing silently through the night and a dense morning fog shielding the final boats, all 9,000 troops escape without losing a single man!",
+                        historyFact: "Historical Match! Historians consider the August 29–30 evacuation across the East River one of Washington's greatest tactical saves."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Order a desperate bayonet counterattack uphill against Howe's entrenched British regulars.",
+                        morale: -25, supply: -20, resolve: -25, historical: false,
+                        result: "Outnumbered three-to-one with wet gunpowder, your columns suffer devastating losses.",
+                        historyFact: "Had Washington attacked or stayed on Brooklyn Heights, the entire Continental Army—and the Revolution—could have been captured in August 1776."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Open surrender negotiations with Admiral Richard Howe to save the city.",
+                        morale: -30, supply: 0, resolve: -30, historical: false,
+                        result: "Surrendering in August ends the newly declared United States barely seven weeks after the Declaration of Independence.",
+                        historyFact: "Washington refused to yield the cause despite losing New York."
+                    }
+                ]
+            },
+            {
+                title: "3. Retreat Across New Jersey (November 1776)",
+                desc: "Fort Washington on Manhattan has fallen with nearly 3,000 soldiers captured. Now British General Lord Cornwallis is marching rapidly across New Jersey in pursuit of your shrinking, exhausted army.",
+                sourceLabel: "📜 Primary Source — Gen. Nathanael Greene to Washington (Nov 1776)",
+                quote: "“The people are much discouraged by the loss of Fort Washington... Our troops are worn out with fatigue, without tents, blankets, or proper clothing for the season.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Stand and fight a pitched open-field battle against Cornwallis near New Brunswick.",
+                        morale: -20, supply: -20, resolve: -20, historical: false,
+                        result: "Cornwallis's veteran redcoats outmaneuver your exhausted regiments, inflicting heavy casualties.",
+                        historyFact: "Washington recognized his army could not survive a conventional open-field battle against Britain's main force."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Conduct an orderly fighting retreat across the Delaware River into Pennsylvania and seize every boat for 70 miles.",
+                        morale: +5, supply: -5, resolve: +15, historical: true,
+                        result: "By stripping the New Jersey shore of every skiff, barge, and Durham boat, you put the wide Delaware River between your army and Cornwallis, halting the British advance!",
+                        historyFact: "Historical Match! Seizing all riverboats prevented Cornwallis from crossing into Pennsylvania and preserved the boats Washington needed three weeks later."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Disband the main army into small local militias and scatter into the hills.",
+                        morale: -25, supply: -10, resolve: -25, historical: false,
+                        result: "Without a unified Continental Army, Congress flees Philadelphia and public confidence collapses.",
+                        historyFact: "Washington insisted that keeping a unified army in the field was essential to proving American nationhood."
+                    }
+                ]
+            },
+            {
+                title: "4. The Darkest Hour on the Delaware (December 23, 1776)",
+                desc: "Your troops are freezing in Pennsylvania without shoes or coats. Most soldiers' enlistments expire on December 31—just eight days away. Writer Thomas Paine has just published a stirring new pamphlet.",
+                sourceLabel: "📜 Primary Source — Thomas Paine, The American Crisis (Dec 1776)",
+                quote: "“These are the times that try men's souls. The summer soldier and the sunshine patriot will, in this crisis, shrink from the service of their country; but he that stands it now, deserves the love and thanks of man and woman.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Order Paine's pamphlet read aloud to every regiment and prepare a bold offensive strike before enlistments expire.",
+                        morale: +20, supply: 0, resolve: +15, historical: true,
+                        result: "Standing in the freezing wind, ragged soldiers listen intently to Paine's words. Instead of giving up, they rally around the password: 'Victory or Death.'",
+                        historyFact: "Historical Match! Washington ordered The American Crisis read to every platoon on December 23, 1776, directly before the Christmas crossing."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Put the army into winter quarters until April and hope new recruits volunteer in spring.",
+                        morale: -20, supply: -10, resolve: -20, historical: false,
+                        result: "On January 1, thousands of soldiers walk home as their contracts expire, leaving almost no army left.",
+                        historyFact: "As Washington wrote to his brother, 'I think the game will be pretty well up' if a bold stroke was not attempted before year's end."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Threaten to arrest any soldier who leaves when his enlistment ends on December 31.",
+                        morale: -25, supply: 0, resolve: -15, historical: false,
+                        result: "Threats spark mutiny among men who have already served beyond their limits.",
+                        historyFact: "Washington appealed to patriotism, honor, and a small cash bounty rather than coercion."
+                    }
+                ]
+            },
+            {
+                title: "5. Christmas Night Crossing of the Delaware (December 25, 1776)",
+                desc: "At McConkey's Ferry, a fierce nor'easter erupts—bringing driving sleet, snow, howling winds, and huge slabs of floating river ice. Two of your three crossing divisions are blocked by ice and cannot make it across.",
+                sourceLabel: "📜 Primary Source — Col. John Fitzgerald, Aide to Washington (Dec 25, 1776)",
+                quote: "“It is fearfully cold and raw and a snow-storm setting in. The wind is northeast and beats in the faces of the men. It will be a terrible night for the soldiers who have no shoes.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Call off the attack and ferry the men back to Pennsylvania camp before dawn.",
+                        morale: -25, supply: -10, resolve: -20, historical: false,
+                        result: "Retreating without striking wastes your final window before enlistments expire.",
+                        historyFact: "Though two other divisions failed to cross, Washington refused to turn back."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Press forward with Glover's mariners rowing all 2,400 men and 18 cannons across, then march nine miles in the storm anyway.",
+                        morale: +15, supply: -10, resolve: +20, historical: true,
+                        result: "By 3:00 AM, the last cannon reaches the New Jersey shore. Even though the march is hours behind schedule, the storm keeps Hessian patrols indoors!",
+                        historyFact: "Historical Match! Washington stood wrapped in his cloak on the riverbank directing the crossing personally all night."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Leave the 18 cannons behind on the Pennsylvania bank to save two hours.",
+                        morale: -5, supply: -15, resolve: -10, historical: false,
+                        result: "Without artillery to sweep Trenton's streets, your infantry faces much stiffer Hessian resistance.",
+                        historyFact: "Henry Knox's 18 cannons proved decisive in dominating King and Queen Streets at Trenton."
+                    }
+                ]
+            },
+            {
+                title: "6. Dawn Attack on Trenton (December 26, 1776)",
+                desc: "At 8:00 AM, your columns reach the outskirts of Trenton. Inside the town, Hessian commander Colonel Johann Rall has ignored warnings of an American attack, convinced the rebels are too weak to march in a blizzard.",
+                sourceLabel: "📜 Primary Source — Capt. Thomas Rodney, Delaware Militia (Dec 26, 1776)",
+                quote: "“Our artillery began to play upon the town... The Hessians were completely surprised, running out of their houses half-dressed in the driving sleet.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Seal off both ends of King and Queen Streets with Knox's artillery and close in from two converging columns.",
+                        morale: +25, supply: +20, resolve: +20, historical: true,
+                        result: "Within 45 minutes, Colonel Rall is mortally wounded and nearly 900 Hessians surrender! You capture cannons, muskets, and supplies without a single American combat death.",
+                        historyFact: "Historical Match! The twin victories at Trenton and Princeton revived the American Revolution and proved the Continental Army could defeat Europe's finest troops."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Halt outside town and besiege Trenton for several days to starve them out.",
+                        morale: -15, supply: -15, resolve: -15, historical: false,
+                        result: "Waiting gives British reinforcements from Princeton time to march down and trap your exhausted army against the river.",
+                        historyFact: "Speed and surprise were essential before British relief columns could arrive."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Allow troops to break ranks and plunder town warehouses immediately.",
+                        morale: -10, supply: -10, resolve: -25, historical: false,
+                        result: "Disorder nearly allows the Hessians to regroup and counterattack.",
+                        historyFact: "Washington maintained strict discipline and immediately ordered captured rum destroyed so soldiers stayed sober and alert."
+                    }
+                ]
+            }
+        ]
+    },
+    exodus: {
+        title: "Moses: Deliverance & The Wilderness",
+        labels: { morale: "FAITH & MORALE", supply: "PROVISIONS", resolve: "UNITY & ORDER" },
+        nodes: ["Pharaoh's Court", "Passover", "Red Sea", "Marah", "Wilderness", "Mount Sinai"],
+        chapters: [
+            {
+                title: "1. Confronting Pharaoh in Egypt (Exodus 5)",
+                desc: "Returning to Egypt after forty years in Midian, you stand before Pharaoh with your brother Aaron to demand the release of the enslaved Israelites. Instead of yielding, Pharaoh accuses the people of laziness and orders them to gather their own straw while meeting the exact same daily brick quota.",
+                sourceLabel: "📜 Primary Source — Book of Exodus 5:21",
+                quote: "“And they said to them, ‘The Lord look on you and judge, because you have made us stink in the sight of Pharaoh and his servants, and have put a sword in their hand to kill us.’”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Organize an immediate armed uprising using brick-making tools against Pharaoh's garrison.",
+                        morale: -25, supply: -20, resolve: -20, historical: false,
+                        result: "Unarmed brickmakers are no match for Egypt's standing chariot army, bringing severe retaliation.",
+                        historyFact: "In the Exodus narrative, liberation comes not through a slave rebellion, but through divine signs and plagues."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Persevere in faith, console the discouraged elders, and return to Pharaoh as God's messenger through the ten plagues.",
+                        morale: +15, supply: 0, resolve: +15, historical: true,
+                        result: "Through each escalating plague—from the Nile turning to blood to darkness over Egypt—Pharaoh's grip weakens while the Israelites are spared in Goshen.",
+                        historyFact: "Historical/Biblical Match! Moses refuses to quit despite rejection from both Pharaoh and his own exhausted people."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Retreat back to Midian until Pharaoh dies and a kinder ruler takes the throne.",
+                        morale: -20, supply: -5, resolve: -20, historical: false,
+                        result: "Leaving Egypt abandons the Israelites to generations more of forced labor.",
+                        historyFact: "Exodus emphasizes that Moses had to confront tyranny directly rather than wait it out."
+                    }
+                ]
+            },
+            {
+                title: "2. The Night of Passover & Sudden Departure (Exodus 12)",
+                desc: "Nine plagues have devastated Egypt's crops and livestock, yet Pharaoh still refuses to let the people go. A tenth and final plague is announced for midnight. Hundreds of thousands of families—along with children, elders, and livestock—must be ready to leave at a moment's notice.",
+                sourceLabel: "📜 Primary Source — Book of Exodus 12:11",
+                quote: "“In this manner you shall eat it: with your belt fastened, your sandals on your feet, and your staff in your hand. And you shall eat it in haste. It is the Lord's Passover.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Instruct every household to observe the Passover meal ready to march, carrying unleavened dough and borrowed silver and gold.",
+                        morale: +20, supply: +20, resolve: +15, historical: true,
+                        result: "At midnight, Pharaoh summons you and urges the Israelites to leave immediately! Prepared and organized, the people march out of Egypt in orderly ranks.",
+                        historyFact: "Historical/Biblical Match! Unleavened bread became a lasting symbol of leaving slavery in haste."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Tell families to spend three days baking bread and packing heavy furniture before departing.",
+                        morale: -15, supply: -10, resolve: -20, historical: false,
+                        result: "Delay gives Pharaoh time to regret his decision before the people even reach the border.",
+                        historyFact: "Speed and readiness were vital on the night of the departure."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Leave behind the elderly, children, and livestock so the strongest adults can escape faster.",
+                        morale: -30, supply: -15, resolve: -30, historical: false,
+                        result: "Dividing families shatters the community's unity and violates Moses's explicit vow to Pharaoh.",
+                        historyFact: "Earlier in Exodus 10, Moses insisted that young and old, sons and daughters, flocks and herds would all go together."
+                    }
+                ]
+            },
+            {
+                title: "3. Cornered at the Red Sea (Exodus 14)",
+                desc: "Encamped beside the sea, dust clouds rise on the western horizon—Pharaoh has changed his mind and is charging down with 600 chosen chariots and his entire cavalry. Panic sweeps the camp.",
+                sourceLabel: "📜 Primary Source — Book of Exodus 14:11, 13",
+                quote: "“They said to Moses, ‘Is it because there are no graves in Egypt that you have taken us away to die in the wilderness?’ ... And Moses said to the people, ‘Fear not, stand firm, and see the salvation of the Lord.’”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Raise the white flag of surrender and ask Pharaoh to take the people back to Goshen.",
+                        morale: -35, supply: 0, resolve: -35, historical: false,
+                        result: "Returning to Egypt after the ten plagues invites harsh punishment and permanent bondage.",
+                        historyFact: "Many in the camp wanted to turn back, making Moses's steadiness crucial."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Steady the panicked crowd, stretch your staff over the sea, and lead the people forward onto the dry seabed between walls of water.",
+                        morale: +25, supply: 0, resolve: +25, historical: true,
+                        result: "A strong east wind parts the waters all night! All Israel crosses safely to the eastern shore before the waters return over Pharaoh's pursuing chariots.",
+                        historyFact: "Historical/Biblical Match! Crossing the Red Sea permanently severed Egypt's military reach and became the central turning point of the Exodus."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Scatter in small groups along the shoreline hoping to hide in the reeds.",
+                        morale: -25, supply: -15, resolve: -25, historical: false,
+                        result: "Egyptian cavalry easily sweeps the shoreline and rounds up scattered groups.",
+                        historyFact: "Unity under leadership kept the entire nation intact."
+                    }
+                ]
+            },
+            {
+                title: "4. Bitter Waters at Marah in the Desert (Exodus 15)",
+                desc: "Three days after celebrating freedom on the shores of the Red Sea, the people march into the arid Wilderness of Shur without water. When they finally reach springs at Marah, the water is too bitter to drink, and loud complaints erupt.",
+                sourceLabel: "📜 Primary Source — Book of Exodus 15:24",
+                quote: "“And the people grumbled against Moses, saying, ‘What shall we drink?’”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Punish the complainers harshly and ration the remaining drops only to tribal leaders.",
+                        morale: -25, supply: -10, resolve: -25, historical: false,
+                        result: "Favoritism breeds deep resentment and threatens to split the tribes.",
+                        historyFact: "Moses consistently shared the people's hardships rather than taking special privileges."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Seek God's guidance, cast the shown piece of wood into the spring to sweeten the water, and lead them onward to the oasis of Elim.",
+                        morale: +15, supply: +20, resolve: +15, historical: true,
+                        result: "The bitter water becomes sweet and drinkable, and soon afterward the camp reaches Elim with twelve springs of water and seventy palm trees!",
+                        historyFact: "Historical/Biblical Match! This crisis revealed how quickly celebration turns to fear when basic survival needs are tested."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Turn north toward the heavily fortified Mediterranean coastal road to find towns.",
+                        morale: -15, supply: -15, resolve: -15, historical: false,
+                        result: "The coastal route leads directly into Egyptian border fortresses and Philistine armies.",
+                        historyFact: "Exodus 13 notes that the people were led by the wilderness route so they would not face immediate war before they were ready."
+                    }
+                ]
+            },
+            {
+                title: "5. Hunger in the Wilderness of Sin (Exodus 16)",
+                desc: "One month into the journey, grain carried from Egypt runs out. Exhausted and hungry, crowds look back romantically at Egypt's 'pots of meat and bread' while forgetting the whips of the taskmasters.",
+                sourceLabel: "📜 Primary Source — Book of Exodus 16:3",
+                quote: "“Would that we had died by the hand of the Lord in the land of Egypt, when we sat by the meat pots and ate bread to the full, for you have brought us out into this wilderness to kill this whole assembly with hunger.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Organize daily gathering of the morning manna—each family taking only what it needs for that day, with a double portion before the Sabbath.",
+                        morale: +15, supply: +25, resolve: +15, historical: true,
+                        result: "Daily bread sustains the entire community equally—those who gather much have nothing left over, and those who gather little have no lack!",
+                        historyFact: "Historical/Biblical Match! The manna lessons taught the newly freed people daily trust, fairness, and weekly rest."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Allow the strongest families to hoard as much food as they can carry for future months.",
+                        morale: -15, supply: -20, resolve: -20, historical: false,
+                        result: "Hoarded food spoils overnight while poorer families go hungry, sparking fierce disputes.",
+                        historyFact: "In Exodus 16, hoarded manna bred worms and stank, reinforcing shared community responsibility."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Send raiding parties back toward Egyptian frontier farms to steal grain.",
+                        morale: -20, supply: -10, resolve: -20, historical: false,
+                        result: "Raiding draws Egyptian military patrols back onto your trail.",
+                        historyFact: "The Israelites were called to build a distinct society rather than live by plunder."
+                    }
+                ]
+            },
+            {
+                title: "6. Law, Justice & Covenant at Mount Sinai (Exodus 18–20)",
+                desc: "Arriving at Mount Sinai, hundreds of thousands of freed people need more than escape—they need laws, courts, and moral principles so the strong do not oppress the weak. From morning until evening, you sit alone judging every dispute.",
+                sourceLabel: "📜 Primary Source — Jethro's Counsel to Moses, Exodus 18:17–18",
+                quote: "“What you are doing is not good. You and the people with you will certainly wear yourselves out, for the thing is too heavy for you. You are not able to do it alone.”",
+                choices: [
+                    {
+                        tag: "Option A",
+                        text: "Keep absolute judicial power in your own hands so no one else ever makes a decision.",
+                        morale: -15, supply: 0, resolve: -20, historical: false,
+                        result: "People stand in line for days waiting for justice, while you collapse from exhaustion.",
+                        historyFact: "Centralizing all power in one leader—even a good one—creates a fragile society."
+                    },
+                    {
+                        tag: "Option B",
+                        text: "Appoint trustworthy judges over thousands, hundreds, fifties, and tens, and establish the Ten Commandments as shared covenant law.",
+                        morale: +25, supply: +10, resolve: +25, historical: true,
+                        result: "Shared leadership and clear laws governing honesty, family, justice, and care for the vulnerable transform a crowd of former slaves into a self-governing nation!",
+                        historyFact: "Historical/Biblical Match! Jethro's system of representative judges and the Ten Commandments laid the foundation for rule of law."
+                    },
+                    {
+                        tag: "Option C",
+                        text: "Declare that because everyone is now free, no laws or judges are needed at all.",
+                        morale: -20, supply: -10, resolve: -30, historical: false,
+                        result: "Without shared laws or courts, disputes escalate and the vulnerable are left unprotected.",
+                        historyFact: "Both the Exodus and the American Revolution demonstrate that lasting freedom requires constitutional order and the rule of law."
+                    }
+                ]
+            }
+        ]
+    }
+};
 
-function playTone(freq, type, duration, vol = 0.08) {
-    if (!soundEnabled) return;
-    try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {}
-}
-
-function toggleSound() {
-    soundEnabled = !soundEnabled;
-    document.getElementById("btn-sound-toggle").textContent = soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-}
+let simState = {
+    key: "revolution",
+    turn: 0,
+    morale: 75,
+    supply: 70,
+    resolve: 80,
+    score: 0,
+    matches: 0,
+    answered: false
+};
 
 const badgesUnlocked = { revolution: false, exodus: false };
 
@@ -1233,710 +1659,208 @@ function updateBadges() {
     }
 }
 
-const CAMPAIGNS = {
-    revolution: {
-        heroName: "WASHINGTON",
-        collectLabel: "STARS",
-        collectIcon: "⭐",
-        powerName: "FLINTLOCK",
-        heroColor: "#1d3557",
-        hatColor: "#0f1e29",
-        trimColor: "#e63946",
-        stages: [
-            {
-                world: "1-1",
-                title: "Lexington & Concord (April 1775)",
-                sky: "#6ba4ff",
-                groundColor: "#386641",
-                dirtColor: "#6f4e37",
-                bossName: "Major John Pitcairn",
-                bossColor: "#c1121f",
-                bossHp: 6,
-                fact: "At dawn on April 19, 1775, colonial minutemen faced Major Pitcairn's British regulars at Lexington Green, igniting the Revolutionary War."
-            },
-            {
-                world: "1-2",
-                title: "Crossing the Frozen Delaware (Dec 25, 1776)",
-                sky: "#2b4162",
-                groundColor: "#caf0f8",
-                dirtColor: "#4a6fa5",
-                bossName: "Colonel Johann Rall",
-                bossColor: "#1b4332",
-                bossHp: 8,
-                fact: "As chronicled in 1776, Washington ferried 2,400 soldiers through sleet and floating river ice on Christmas night to defeat Colonel Rall's Hessians at Trenton."
-            },
-            {
-                world: "1-3",
-                title: "Siege of Yorktown (October 1781)",
-                sky: "#e07a5f",
-                groundColor: "#588157",
-                dirtColor: "#5c4033",
-                bossName: "Gen. Lord Cornwallis",
-                bossColor: "#9b2226",
-                bossHp: 10,
-                fact: "Trapped by Washington's Continental Army and the French fleet at Yorktown, General Cornwallis surrendered on October 19, 1781, securing American independence."
-            }
-        ]
-    },
-    exodus: {
-        heroName: "MOSES",
-        collectLabel: "MANNA",
-        collectIcon: "✦",
-        powerName: "STAFF BLAST",
-        heroColor: "#7f4f24",
-        hatColor: "#e9c46a",
-        trimColor: "#f4a261",
-        stages: [
-            {
-                world: "2-1",
-                title: "Escape from Egypt",
-                sky: "#f4a261",
-                groundColor: "#e9c46a",
-                dirtColor: "#bc6c25",
-                bossName: "Chief Taskmaster",
-                bossColor: "#6a040f",
-                bossHp: 6,
-                fact: "After the tenth plague and the Passover night, Pharaoh finally ordered Moses and the Israelites to depart Egypt after generations of forced labor."
-            },
-            {
-                world: "2-2",
-                title: "Parting of the Red Sea",
-                sky: "#0077b6",
-                groundColor: "#e09f3e",
-                dirtColor: "#9e2a2b",
-                bossName: "Captain of Pharaoh's Chariots",
-                bossColor: "#d00000",
-                bossHp: 8,
-                fact: "Cornered at the Red Sea, Moses stretched his staff over the waters, opening a dry path between walls of water while Pharaoh's pursuing chariots were swept away."
-            },
-            {
-                world: "2-3",
-                title: "Ascent of Mount Sinai",
-                sky: "#3d405b",
-                groundColor: "#8d99ae",
-                dirtColor: "#4a4e69",
-                bossName: "Desert Colossus",
-                bossColor: "#e85d04",
-                bossHp: 10,
-                fact: "At Mount Sinai, Moses received the Ten Commandments and the laws that transformed a newly freed people into a covenant community."
-            }
-        ]
-    }
-};
-
-const canvas = document.getElementById("platformer-canvas");
-const ctx = canvas.getContext("2d");
-
-let gameState = {
-    active: false,
-    campaignKey: "revolution",
-    stageIndex: 0,
-    score: 0,
-    coins: 0,
-    lives: 4,
-    powered: false,
-    cameraX: 0,
-    levelLength: 3200,
-    player: null,
-    platforms: [],
-    crates: [],
-    collectibles: [],
-    enemies: [],
-    projectiles: [],
-    boss: null,
-    stageCleared: false,
-    gameOver: false
-};
-
-const keys = { left: false, right: false, jump: false };
-
-function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width || 800;
-    canvas.height = rect.height || 400;
-}
-window.addEventListener("resize", resizeCanvas);
-
-function startCampaign(key) {
-    gameState.campaignKey = key;
-    gameState.stageIndex = 0;
-    gameState.score = 0;
-    gameState.coins = 0;
-    gameState.lives = 4;
-    gameState.powered = false;
-
+function startSim(key) {
+    simState = {
+        key: key,
+        turn: 0,
+        morale: 75,
+        supply: 70,
+        resolve: 80,
+        score: 0,
+        matches: 0,
+        answered: false
+    };
     document.getElementById("screen-select").classList.add("hidden");
     document.getElementById("screen-victory").classList.add("hidden");
     document.getElementById("screen-play").classList.remove("hidden");
+    renderTurn();
+}
 
-    resizeCanvas();
-    loadStage(0);
+function replayCurrentSim() {
+    startSim(simState.key);
 }
 
 function returnToMenu() {
-    gameState.active = false;
     document.getElementById("screen-play").classList.add("hidden");
     document.getElementById("screen-victory").classList.add("hidden");
     document.getElementById("screen-select").classList.remove("hidden");
 }
 
-function loadStage(idx) {
-    gameState.stageIndex = idx;
-    gameState.stageCleared = false;
-    gameState.gameOver = false;
-    gameState.cameraX = 0;
-    gameState.projectiles = [];
-    document.getElementById("stage-banner").classList.add("hidden");
+function clampStat(val) {
+    return Math.max(0, Math.min(100, val));
+}
 
-    const camp = CAMPAIGNS[gameState.campaignKey];
-    const stage = camp.stages[idx];
-    const groundY = canvas.height - 54;
+function updateStatsUI() {
+    const camp = SIM_DATA[simState.key];
+    document.getElementById("stat-morale-label").textContent = camp.labels.morale;
+    document.getElementById("stat-supply-label").textContent = camp.labels.supply;
+    document.getElementById("stat-resolve-label").textContent = camp.labels.resolve;
 
-    gameState.player = {
-        x: 70,
-        y: groundY - 46,
-        w: 30,
-        h: 46,
-        vx: 0,
-        vy: 0,
-        onGround: false,
-        facing: 1,
-        invuln: 0
-    };
+    document.getElementById("stat-morale-val").textContent = simState.morale + "%";
+    document.getElementById("stat-supply-val").textContent = simState.supply + "%";
+    document.getElementById("stat-resolve-val").textContent = simState.resolve + "%";
 
-    // Build ground segments with pits
-    gameState.platforms = [
-        { x: 0, y: groundY, w: 680, h: 54, type: "ground" },
-        { x: 770, y: groundY, w: 650, h: 54, type: "ground" },
-        { x: 1510, y: groundY, w: 680, h: 54, type: "ground" },
-        { x: 2270, y: groundY, w: 980, h: 54, type: "ground" },
-        // Elevated platforms
-        { x: 240, y: groundY - 95, w: 130, h: 20, type: "ledge" },
-        { x: 460, y: groundY - 155, w: 140, h: 20, type: "ledge" },
-        { x: 880, y: groundY - 105, w: 150, h: 20, type: "ledge" },
-        { x: 1120, y: groundY - 165, w: 140, h: 20, type: "ledge" },
-        { x: 1620, y: groundY - 100, w: 160, h: 20, type: "ledge" },
-        { x: 1890, y: groundY - 155, w: 150, h: 20, type: "ledge" },
-        { x: 2400, y: groundY - 110, w: 140, h: 20, type: "ledge" }
-    ];
+    document.getElementById("bar-morale").style.width = simState.morale + "%";
+    document.getElementById("bar-supply").style.width = simState.supply + "%";
+    document.getElementById("bar-resolve").style.width = simState.resolve + "%";
 
-    // Bumpable power-up crates
-    gameState.crates = [
-        { x: 300, y: groundY - 185, w: 32, h: 32, opened: false },
-        { x: 1170, y: groundY - 255, w: 32, h: 32, opened: false },
-        { x: 1950, y: groundY - 245, w: 32, h: 32, opened: false }
-    ];
+    document.getElementById("bar-morale").style.backgroundColor = simState.morale < 30 ? "#ef476f" : "#52b788";
+    document.getElementById("bar-supply").style.backgroundColor = simState.supply < 30 ? "#ef476f" : "#e9c46a";
+    document.getElementById("bar-resolve").style.backgroundColor = simState.resolve < 30 ? "#ef476f" : "#4ea8de";
 
-    // Collectibles
-    gameState.collectibles = [];
-    const starPositions = [260, 300, 340, 490, 530, 910, 950, 1150, 1650, 1690, 1920, 2430, 2470];
-    starPositions.forEach((sx, i) => {
-        gameState.collectibles.push({
-            x: sx,
-            y: groundY - (i % 2 === 0 ? 135 : 195),
-            r: 10,
-            collected: false
-        });
+    document.getElementById("stat-score-val").textContent = simState.score + " pts";
+    document.getElementById("stat-match-count").textContent = `${simState.matches}/6 Historical Matches`;
+}
+
+function renderTurn() {
+    const camp = SIM_DATA[simState.key];
+    const chap = camp.chapters[simState.turn];
+    simState.answered = false;
+
+    updateStatsUI();
+
+    // Render route nodes
+    const tracker = document.getElementById("route-tracker");
+    tracker.innerHTML = camp.nodes.map((node, i) => {
+        let cls = "route-node";
+        if (i < simState.turn) cls += " done";
+        else if (i === simState.turn) cls += " active";
+        return `<span class="${cls}">${i < simState.turn ? "✓ " : ""}${node}</span>`;
+    }).join(" → ");
+
+    document.getElementById("scene-chapter").textContent = `${camp.title.toUpperCase()} • CRISIS ${simState.turn + 1} OF ${camp.chapters.length}`;
+    document.getElementById("scene-title").textContent = chap.title;
+    document.getElementById("scene-desc").textContent = chap.desc;
+    document.getElementById("scene-source-label").textContent = chap.sourceLabel;
+    document.getElementById("scene-source-quote").textContent = chap.quote;
+
+    const choicesDiv = document.getElementById("choices-list");
+    choicesDiv.innerHTML = "";
+    chap.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-tag">${choice.tag}</span> ${choice.text}`;
+        btn.onclick = () => selectChoice(idx);
+        choicesDiv.appendChild(btn);
     });
 
-    // Patrolling Enemies
-    const speedBoost = 1 + idx * 0.25;
-    gameState.enemies = [
-        { x: 420, y: groundY - 38, w: 32, h: 38, minX: 340, maxX: 630, vx: 1.4 * speedBoost, alive: true },
-        { x: 960, y: groundY - 38, w: 32, h: 38, minX: 810, maxX: 1360, vx: -1.6 * speedBoost, alive: true },
-        { x: 1240, y: groundY - 38, w: 32, h: 38, minX: 900, maxX: 1380, vx: 1.8 * speedBoost, alive: true },
-        { x: 1740, y: groundY - 38, w: 32, h: 38, minX: 1540, maxX: 2120, vx: -1.7 * speedBoost, alive: true },
-        { x: 2020, y: groundY - 38, w: 32, h: 38, minX: 1600, maxX: 2140, vx: 1.9 * speedBoost, alive: true }
-    ];
-
-    // End-of-stage Boss
-    gameState.boss = {
-        name: stage.bossName,
-        x: 2880,
-        y: groundY - 68,
-        w: 48,
-        h: 68,
-        minX: 2560,
-        maxX: 3060,
-        vx: -2.1 * speedBoost,
-        hp: stage.bossHp,
-        maxHp: stage.bossHp,
-        color: stage.bossColor,
-        shootTimer: 90,
-        alive: true
-    };
-
-    updateHud();
-    if (!gameState.active) {
-        gameState.active = true;
-        requestAnimationFrame(gameLoop);
-    }
+    document.getElementById("outcome-panel").classList.add("hidden");
 }
 
-function updateHud() {
-    const camp = CAMPAIGNS[gameState.campaignKey];
-    const stage = camp.stages[gameState.stageIndex];
-    document.getElementById("hud-hero-name").textContent = camp.heroName;
-    document.getElementById("hud-score").textContent = String(gameState.score).padStart(6, "0");
-    document.getElementById("hud-collect-label").textContent = camp.collectLabel;
-    document.getElementById("hud-coins").textContent = `${camp.collectIcon} x${String(gameState.coins).padStart(2, "0")}`;
-    document.getElementById("hud-world").textContent = stage.world;
-    document.getElementById("hud-power").textContent = gameState.powered ? camp.powerName : "STANDARD";
-    document.getElementById("hud-lives").textContent = `❤️ x${gameState.lives}`;
+function formatDelta(label, val) {
+    if (val === 0) return `${label}: 0%`;
+    return `${label}: ${val > 0 ? "+" : ""}${val}%`;
 }
 
-function fireWeapon() {
-    if (!gameState.active || gameState.stageCleared || gameState.gameOver || !gameState.powered) return;
-    const p = gameState.player;
-    gameState.projectiles.push({
-        x: p.facing === 1 ? p.x + p.w : p.x - 10,
-        y: p.y + 18,
-        w: 12,
-        h: 6,
-        vx: 8 * p.facing,
-        fromPlayer: true
+function selectChoice(idx) {
+    if (simState.answered) return;
+    simState.answered = true;
+
+    const camp = SIM_DATA[simState.key];
+    const chap = camp.chapters[simState.turn];
+    const choice = chap.choices[idx];
+
+    // Disable choice buttons
+    document.querySelectorAll(".choice-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === idx) {
+            b.style.background = "#172b3a";
+            b.style.color = "#fffaf1";
+        }
     });
-    playTone(620, "square", 0.08);
-}
 
-function hurtPlayer() {
-    const p = gameState.player;
-    if (p.invuln > 0) return;
+    simState.morale = clampStat(simState.morale + choice.morale);
+    simState.supply = clampStat(simState.supply + choice.supply);
+    simState.resolve = clampStat(simState.resolve + choice.resolve);
 
-    if (gameState.powered) {
-        gameState.powered = false;
-        p.invuln = 75;
-        playTone(220, "sawtooth", 0.25);
-        updateHud();
-        return;
+    let earned = 100;
+    if (choice.historical) {
+        earned += 150;
+        simState.matches++;
     }
+    simState.score += earned;
+    updateStatsUI();
 
-    gameState.lives--;
-    p.invuln = 90;
-    playTone(150, "sawtooth", 0.35);
-    updateHud();
+    const panel = document.getElementById("outcome-panel");
+    panel.classList.remove("hidden", "warning");
+    if (!choice.historical) panel.classList.add("warning");
 
-    if (gameState.lives <= 0) {
-        gameState.gameOver = true;
-        showBanner(
-            "Out of Resolve!",
-            "Your campaign stalled, but history rewards perseverance. Click below to retry this stage.",
-            "Retry Stage ↻"
-        );
-    }
-}
+    document.getElementById("outcome-heading").textContent = choice.historical
+        ? `✅ Historical Command Match! (+${earned} pts)`
+        : `⚠️ Alternative Strategy Chosen (+${earned} pts)`;
+    document.getElementById("outcome-narrative").textContent = choice.result;
 
-function showBanner(title, text, btnLabel) {
-    const banner = document.getElementById("stage-banner");
-    document.getElementById("banner-title").textContent = title;
-    document.getElementById("banner-text").textContent = text;
-    document.getElementById("banner-btn").textContent = btnLabel;
-    banner.classList.remove("hidden");
-}
+    const deltasDiv = document.getElementById("outcome-deltas");
+    deltasDiv.innerHTML = `
+        <span class="delta-pill">${formatDelta(camp.labels.morale, choice.morale)}</span>
+        <span class="delta-pill">${formatDelta(camp.labels.supply, choice.supply)}</span>
+        <span class="delta-pill">${formatDelta(camp.labels.resolve, choice.resolve)}</span>
+    `;
 
-function handleBannerAction() {
-    if (gameState.gameOver) {
-        gameState.lives = 4;
-        gameState.powered = false;
-        loadStage(gameState.stageIndex);
-        return;
-    }
+    document.getElementById("outcome-history").innerHTML = `<strong>📖 Historical Context:</strong> ${choice.historyFact}`;
 
-    const camp = CAMPAIGNS[gameState.campaignKey];
-    if (gameState.stageIndex + 1 < camp.stages.length) {
-        loadStage(gameState.stageIndex + 1);
+    const collapsed = simState.morale === 0 || simState.supply === 0 || simState.resolve === 0;
+    const isLast = simState.turn + 1 >= camp.chapters.length;
+    const nextBtn = document.getElementById("btn-next-scene");
+
+    if (collapsed) {
+        nextBtn.textContent = "View Command Collapse Report →";
+    } else if (isLast) {
+        nextBtn.textContent = "Complete Campaign & View Final Rank 🏆";
     } else {
-        badgesUnlocked[gameState.campaignKey] = true;
+        nextBtn.textContent = "Advance to Next Crisis →";
+    }
+}
+
+function nextTurn() {
+    const camp = SIM_DATA[simState.key];
+    const collapsed = simState.morale === 0 || simState.supply === 0 || simState.resolve === 0;
+
+    if (collapsed || simState.turn + 1 >= camp.chapters.length) {
+        finishSim(collapsed);
+    } else {
+        simState.turn++;
+        renderTurn();
+    }
+}
+
+function finishSim(collapsed) {
+    const camp = SIM_DATA[simState.key];
+    document.getElementById("screen-play").classList.add("hidden");
+    document.getElementById("screen-victory").classList.remove("hidden");
+
+    if (!collapsed) {
+        badgesUnlocked[simState.key] = true;
         updateBadges();
-        gameState.active = false;
-        document.getElementById("screen-play").classList.add("hidden");
-        document.getElementById("screen-victory").classList.remove("hidden");
-
-        const isRev = gameState.campaignKey === "revolution";
-        document.getElementById("victory-emblem").textContent = isRev ? "🎖️" : "📜";
-        document.getElementById("victory-title").textContent = isRev
-            ? "Liberty Champion — American Independence Won!"
-            : "Exodus Champion — Freedom Beyond the Wilderness!";
-        document.getElementById("victory-desc").textContent =
-            `Final Score: ${gameState.score} | Collectibles: ${gameState.coins}. ` +
-            (isRev
-                ? "From Lexington Green to the icy Delaware River of 1776 and the victory at Yorktown, you led the Continental Army to independence!"
-                : "From bondage in Egypt through the parted waters of the Red Sea to Mount Sinai, you guided the Israelites on the road to freedom!");
     }
+
+    const isRev = simState.key === "revolution";
+    document.getElementById("victory-emblem").textContent = collapsed ? "⚠️" : (isRev ? "🎖️" : "📜");
+    document.getElementById("victory-title").textContent = collapsed
+        ? "Command Collapsed Before Reaching Freedom"
+        : (isRev ? "1776 Campaign Complete — Independence Secured!" : "Exodus Campaign Complete — Covenant at Sinai!");
+
+    document.getElementById("victory-desc").textContent = collapsed
+        ? "One of your critical resources fell to 0%, showing just how thin the margin between survival and disaster was during these historic struggles."
+        : `You guided your people through all 6 turning points with ${simState.matches} out of 6 Historical Command Matches and a final Historian Score of ${simState.score} points!`;
+
+    document.getElementById("victory-breakdown").innerHTML = `
+        <strong>Final Command Report (${camp.title}):</strong><br>
+        • <strong>${camp.labels.morale}:</strong> ${simState.morale}%<br>
+        • <strong>${camp.labels.supply}:</strong> ${simState.supply}%<br>
+        • <strong>${camp.labels.resolve}:</strong> ${simState.resolve}%<br>
+        • <strong>Historical Decisions Matched:</strong> ${simState.matches} / 6<br>
+        • <strong>Total Historian Score:</strong> ${simState.score} pts
+    `;
 }
-
-function rectsOverlap(a, b) {
-    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-}
-
-function updateGame() {
-    if (!gameState.active || gameState.stageCleared || gameState.gameOver) return;
-
-    const p = gameState.player;
-    if (p.invuln > 0) p.invuln--;
-
-    // Horizontal movement
-    if (keys.left) {
-        p.vx = -4.3;
-        p.facing = -1;
-    } else if (keys.right) {
-        p.vx = 4.3;
-        p.facing = 1;
-    } else {
-        p.vx *= 0.78;
-        if (Math.abs(p.vx) < 0.2) p.vx = 0;
-    }
-
-    // Jump
-    if (keys.jump && p.onGround) {
-        p.vy = -12.2;
-        p.onGround = false;
-        playTone(440, "sine", 0.12);
-    }
-
-    // Gravity
-    p.vy += 0.56;
-    if (p.vy > 13) p.vy = 13;
-
-    // Move X & collide
-    p.x += p.vx;
-    if (p.x < 0) p.x = 0;
-    if (p.x > gameState.levelLength - p.w) p.x = gameState.levelLength - p.w;
-
-    for (const plat of gameState.platforms) {
-        if (rectsOverlap(p, plat)) {
-            if (p.vx > 0) p.x = plat.x - p.w;
-            else if (p.vx < 0) p.x = plat.x + plat.w;
-        }
-    }
-
-    // Move Y & collide
-    p.y += p.vy;
-    p.onGround = false;
-
-    for (const plat of gameState.platforms) {
-        if (rectsOverlap(p, plat)) {
-            if (p.vy > 0) {
-                p.y = plat.y - p.h;
-                p.vy = 0;
-                p.onGround = true;
-            } else if (p.vy < 0) {
-                p.y = plat.y + plat.h;
-                p.vy = 0;
-            }
-        }
-    }
-
-    // Bumpable crates
-    for (const crate of gameState.crates) {
-        if (rectsOverlap(p, crate)) {
-            if (p.vy < 0 && p.y > crate.y) {
-                p.y = crate.y + crate.h;
-                p.vy = 1;
-                if (!crate.opened) {
-                    crate.opened = true;
-                    gameState.powered = true;
-                    gameState.score += 250;
-                    playTone(780, "triangle", 0.25);
-                    updateHud();
-                }
-            } else if (p.vy > 0 && p.y + p.h - p.vy <= crate.y + 4) {
-                p.y = crate.y - p.h;
-                p.vy = 0;
-                p.onGround = true;
-            }
-        }
-    }
-
-    // Pit fall check
-    if (p.y > canvas.height + 30) {
-        gameState.powered = false;
-        hurtPlayer();
-        if (!gameState.gameOver) {
-            p.x = Math.max(60, p.x - 160);
-            p.y = 80;
-            p.vy = 0;
-        }
-    }
-
-    // Collectibles
-    for (const c of gameState.collectibles) {
-        if (!c.collected && rectsOverlap(p, { x: c.x - c.r, y: c.y - c.r, w: c.r * 2, h: c.r * 2 })) {
-            c.collected = true;
-            gameState.coins++;
-            gameState.score += 100;
-            playTone(880, "sine", 0.09);
-            updateHud();
-        }
-    }
-
-    // Enemies
-    for (const e of gameState.enemies) {
-        if (!e.alive) continue;
-        e.x += e.vx;
-        if (e.x <= e.minX || e.x + e.w >= e.maxX) e.vx *= -1;
-
-        if (rectsOverlap(p, e)) {
-            if (p.vy > 0 && p.y + p.h - p.vy <= e.y + 14) {
-                e.alive = false;
-                p.vy = -9;
-                gameState.score += 200;
-                playTone(520, "square", 0.12);
-                updateHud();
-            } else {
-                hurtPlayer();
-            }
-        }
-    }
-
-    // Boss logic
-    const boss = gameState.boss;
-    if (boss && boss.alive) {
-        boss.x += boss.vx;
-        if (boss.x <= boss.minX || boss.x + boss.w >= boss.maxX) boss.vx *= -1;
-
-        // Boss ranged attack when player is near
-        if (Math.abs(p.x - boss.x) < 520) {
-            boss.shootTimer--;
-            if (boss.shootTimer <= 0) {
-                boss.shootTimer = 95;
-                const dir = p.x < boss.x ? -1 : 1;
-                gameState.projectiles.push({
-                    x: boss.x + boss.w / 2,
-                    y: boss.y + 28,
-                    w: 14,
-                    h: 8,
-                    vx: 4.8 * dir,
-                    fromPlayer: false
-                });
-            }
-        }
-
-        if (rectsOverlap(p, boss)) {
-            if (p.vy > 0 && p.y + p.h - p.vy <= boss.y + 18) {
-                boss.hp--;
-                p.vy = -10.5;
-                gameState.score += 300;
-                playTone(340, "square", 0.15);
-                checkBossDefeated();
-                updateHud();
-            } else {
-                hurtPlayer();
-            }
-        }
-    }
-
-    // Projectiles
-    for (let i = gameState.projectiles.length - 1; i >= 0; i--) {
-        const proj = gameState.projectiles[i];
-        proj.x += proj.vx;
-
-        if (proj.x < gameState.cameraX - 50 || proj.x > gameState.cameraX + canvas.width + 50) {
-            gameState.projectiles.splice(i, 1);
-            continue;
-        }
-
-        if (proj.fromPlayer) {
-            let hit = false;
-            for (const e of gameState.enemies) {
-                if (e.alive && rectsOverlap(proj, e)) {
-                    e.alive = false;
-                    hit = true;
-                    gameState.score += 200;
-                    playTone(500, "square", 0.1);
-                    updateHud();
-                    break;
-                }
-            }
-            if (!hit && boss && boss.alive && rectsOverlap(proj, boss)) {
-                boss.hp--;
-                hit = true;
-                gameState.score += 250;
-                playTone(360, "square", 0.12);
-                checkBossDefeated();
-                updateHud();
-            }
-            if (hit) gameState.projectiles.splice(i, 1);
-        } else {
-            if (rectsOverlap(proj, p)) {
-                gameState.projectiles.splice(i, 1);
-                hurtPlayer();
-            }
-        }
-    }
-
-    // Camera follow
-    gameState.cameraX = Math.max(0, Math.min(gameState.levelLength - canvas.width, p.x - canvas.width * 0.35));
-}
-
-function checkBossDefeated() {
-    const boss = gameState.boss;
-    if (boss.hp <= 0) {
-        boss.alive = false;
-        gameState.stageCleared = true;
-        gameState.score += 1000;
-        playTone(660, "triangle", 0.4);
-        const camp = CAMPAIGNS[gameState.campaignKey];
-        const stage = camp.stages[gameState.stageIndex];
-        const isLast = gameState.stageIndex + 1 >= camp.stages.length;
-        showBanner(
-            `Stage ${stage.world} Cleared: ${stage.title}!`,
-            `${boss.name} defeated! Historical Note: ${stage.fact}`,
-            isLast ? "Claim Campaign Victory 🏆" : "Advance to Next Stage →"
-        );
-    }
-}
-
-function drawGame() {
-    const camp = CAMPAIGNS[gameState.campaignKey];
-    const stage = camp.stages[gameState.stageIndex];
-    const cam = gameState.cameraX;
-
-    // Sky
-    ctx.fillStyle = stage.sky;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Distant hills/pyramids
-    ctx.fillStyle = "rgba(255,255,255,0.14)";
-    for (let i = 0; i < 8; i++) {
-        const hx = i * 480 - (cam * 0.3) % 480;
-        ctx.beginPath();
-        ctx.moveTo(hx, canvas.height - 54);
-        ctx.lineTo(hx + 160, canvas.height - 190);
-        ctx.lineTo(hx + 320, canvas.height - 54);
-        ctx.fill();
-    }
-
-    ctx.save();
-    ctx.translate(-cam, 0);
-
-    // Platforms
-    for (const plat of gameState.platforms) {
-        ctx.fillStyle = stage.dirtColor;
-        ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
-        ctx.fillStyle = stage.groundColor;
-        ctx.fillRect(plat.x, plat.y, plat.w, 10);
-    }
-
-    // Crates
-    for (const crate of gameState.crates) {
-        ctx.fillStyle = crate.opened ? "#8d99ae" : "#e9c46a";
-        ctx.fillRect(crate.x, crate.y, crate.w, crate.h);
-        ctx.strokeStyle = "#172b3a";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(crate.x, crate.y, crate.w, crate.h);
-        ctx.fillStyle = "#172b3a";
-        ctx.font = "bold 18px Georgia";
-        ctx.fillText(crate.opened ? "✓" : "★", crate.x + 8, crate.y + 23);
-    }
-
-    // Collectibles
-    for (const c of gameState.collectibles) {
-        if (c.collected) continue;
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#9b2226";
-        ctx.stroke();
-    }
-
-    // Enemies
-    for (const e of gameState.enemies) {
-        if (!e.alive) continue;
-        ctx.fillStyle = gameState.campaignKey === "revolution" ? "#c1121f" : "#6a040f";
-        ctx.fillRect(e.x, e.y, e.w, e.h);
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(e.x + 6, e.y + 8, 6, 6);
-        ctx.fillRect(e.x + 18, e.y + 8, 6, 6);
-    }
-
-    // Boss
-    const boss = gameState.boss;
-    if (boss && boss.alive) {
-        ctx.fillStyle = boss.color;
-        ctx.fillRect(boss.x, boss.y, boss.w, boss.h);
-        ctx.fillStyle = "#ffd166";
-        ctx.fillRect(boss.x + 8, boss.y - 8, boss.w - 16, 10);
-
-        // Boss HP Bar
-        const barW = 70;
-        ctx.fillStyle = "#000";
-        ctx.fillRect(boss.x - 11, boss.y - 24, barW, 8);
-        ctx.fillStyle = "#ef476f";
-        ctx.fillRect(boss.x - 11, boss.y - 24, barW * (boss.hp / boss.maxHp), 8);
-
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 12px Courier New";
-        ctx.fillText(boss.name, boss.x - 25, boss.y - 30);
-    }
-
-    // Projectiles
-    for (const proj of gameState.projectiles) {
-        ctx.fillStyle = proj.fromPlayer ? "#ffd166" : "#ff4d6d";
-        ctx.fillRect(proj.x, proj.y, proj.w, proj.h);
-    }
-
-    // Player
-    const p = gameState.player;
-    if (p.invuln % 6 < 4) {
-        ctx.fillStyle = camp.heroColor;
-        ctx.fillRect(p.x, p.y + 12, p.w, p.h - 12);
-        // Head & Hat/Headdress
-        ctx.fillStyle = "#f4cbb2";
-        ctx.fillRect(p.x + 5, p.y + 4, p.w - 10, 12);
-        ctx.fillStyle = camp.hatColor;
-        ctx.fillRect(p.x + 2, p.y, p.w - 4, 6);
-        if (gameState.powered) {
-            ctx.strokeStyle = "#ffd166";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(p.x - 2, p.y - 2, p.w + 4, p.h + 4);
-        }
-    }
-
-    ctx.restore();
-}
-
-function gameLoop() {
-    updateGame();
-    drawGame();
-    if (gameState.active) requestAnimationFrame(gameLoop);
-}
-
-// Keyboard Controls
-window.addEventListener("keydown", (e) => {
-    if (["ArrowLeft", "KeyA"].includes(e.code)) keys.left = true;
-    if (["ArrowRight", "KeyD"].includes(e.code)) keys.right = true;
-    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) {
-        if (gameState.active) e.preventDefault();
-        keys.jump = true;
-    }
-    if (["KeyF", "KeyZ", "ShiftLeft", "ShiftRight"].includes(e.code)) fireWeapon();
-    if (e.code === "KeyR" && gameState.active) loadStage(gameState.stageIndex);
-});
-
-window.addEventListener("keyup", (e) => {
-    if (["ArrowLeft", "KeyA"].includes(e.code)) keys.left = false;
-    if (["ArrowRight", "KeyD"].includes(e.code)) keys.right = false;
-    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) keys.jump = false;
-});
-
-// Touch / Button Controls
-function bindTouchBtn(id, onDown, onUp) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener("mousedown", onDown);
-    el.addEventListener("mouseup", onUp);
-    el.addEventListener("mouseleave", onUp);
-    el.addEventListener("touchstart", (e) => { e.preventDefault(); onDown(); });
-    el.addEventListener("touchend", (e) => { e.preventDefault(); onUp(); });
-}
-
-bindTouchBtn("btn-left", () => { keys.left = true; }, () => { keys.left = false; });
-bindTouchBtn("btn-right", () => { keys.right = true; }, () => { keys.right = false; });
-bindTouchBtn("btn-jump", () => { keys.jump = true; }, () => { keys.jump = false; });
-bindTouchBtn("btn-fire", () => { fireWeapon(); }, () => {});
 </script>
 
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index.html successfully, size:", len(html_content), "bytes")
