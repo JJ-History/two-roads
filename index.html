@@ -7,7 +7,7 @@
 
 <style>
 /* ===== GENERAL STYLING ===== */
-- {
+* {
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
@@ -479,12 +479,40 @@ button:disabled {
     display: block;
     margin: 8px 0;
     cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.quiz-question label:hover {
+    background: #f5f0e6;
+}
+
+.quiz-feedback {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.quiz-feedback.correct {
+    background: #d8f3dc;
+    color: #1b4332;
+    border-left: 4px solid #2d6a4f;
+}
+
+.quiz-feedback.incorrect {
+    background: #ffe5ec;
+    color: #780000;
+    border-left: 4px solid #c1121f;
 }
 
 #quiz-result {
     font-weight: bold;
     font-size: 1.2rem;
     margin-top: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #e4ebeb;
 }
 
 a {
@@ -540,8 +568,8 @@ footer a {
     <h1>Two Roads To Freedom</h1>
     <p>
         Comparing the Biblical Exodus from Egypt with the American
-        Revolution through history, leadership, sacrifice, and the
-        struggle for freedom.
+        Revolution and the decisive events of <em>1776</em> through history,
+        leadership, sacrifice, and the struggle for freedom.
     </p>
     <a href="#game" class="hero-cta">⚔️ Play the Interactive Challenge</a>
 </header>
@@ -566,256 +594,177 @@ footer a {
     <h2>Welcome: Two Roads to Freedom</h2>
 
     <p class="intro">
-        Throughout history, people have struggled for freedom.
-        Some have fought to escape oppression, while others have
-        fought to establish independence and create a new future.
-        Two famous examples are the Biblical Exodus from Egypt and
-        the American Revolution.
+        Throughout human history, few forces have moved ordinary people to take extraordinary risks like the desire for freedom. Some have fought to escape generational bondage under an ancient empire, while others risked treason and ruin to build an independent republic. Two of the most enduring examples are the Biblical Exodus from Egypt and the American Revolution—particularly the perilous year of 1776.
     </p>
 
     <div class="card-grid">
         <div class="card">
-            <h3>The Exodus</h3>
+            <h3>The Biblical Exodus</h3>
             <p>
-                In the biblical story, Moses leads the Israelites out
-                of slavery in Egypt. Their journey becomes a story
-                about faith, courage, leadership, and freedom.
+                In the Book of Exodus, Moses confronts Pharaoh and leads the enslaved Israelites out of Egypt across the parted waters of the Red Sea. Their journey becomes a foundational story of faith, resilience, moral law, and deliverance against impossible odds.
             </p>
         </div>
 
         <div class="card">
-            <h3>The American Revolution</h3>
+            <h3>The American Revolution &amp; 1776</h3>
             <p>
-                During the American Revolution, the thirteen colonies
-                fought against British rule. Their struggle eventually
-                led to the creation of the United States.
+                As chronicled in David McCullough's <em>1776</em>, George Washington and a ragged, under-supplied Continental Army stood against the might of the British Empire—enduring crushing defeats in New York before gambling everything on an icy Christmas night crossing of the Delaware River.
             </p>
         </div>
     </div>
 
     <div class="quote">
-        Both stories explore the desire to live freely, the challenges
-        of leadership, and the sacrifices people make when seeking
-        a different future.
+        Both stories explore what happens when a people decide that subjugation is no longer bearable—and discover that winning freedom requires far more courage after the journey begins than before it starts.
     </div>
 
     <p>
-        This website examines the two stories side by side—and lets you
-        step into the shoes of historical leaders in the interactive challenge below.
-        It also considers an important difference: the Exodus is a biblical
-        narrative, while the American Revolution is a historical event
-        documented through letters, records, newspapers, and other
-        historical evidence.
+        This website examines the two stories side by side—and lets you step into the shoes of historical leaders in the interactive challenge below. It also respects an important distinction: the Exodus is a sacred biblical narrative passed down through scripture and tradition, while the American Revolution and the campaign of 1776 are modern historical events documented through eyewitness letters, military dispatches, diaries, and official records.
     </p>
 </section>
 
 <!-- ===== BACKGROUND ===== -->
 <section id="background">
-    <h2>1. Historical Background</h2>
+    <h2>1. Historical Background &amp; Origins of Struggle</h2>
 
-    <h3>The Biblical Exodus</h3>
-
+    <h3>The Biblical Exodus: Bondage and Deliverance in Egypt</h3>
     <p>
-        The Book of Exodus tells the story of the Israelites living
-        in Egypt under Pharaoh's rule. According to the biblical
-        account, the Israelites were enslaved and forced to work.
-        Their growing population worried Pharaoh, who made their
-        lives increasingly difficult.
+        The Book of Exodus begins generations after Joseph and his family first settled in Egypt during a severe famine. Over the centuries, the descendants of Jacob—the Israelites—grew into a large, thriving population in the region of Goshen. Fearing their numbers and worrying that they might ally with Egypt's foreign enemies during wartime, a new Pharaoh rose to power who did not know Joseph and reduced the Israelites to state-sponsored slavery.
+    </p>
+    <p>
+        Under harsh taskmasters, the Israelites were forced to make bricks without straw and construct massive supply cities such as Pithom and Ramses. When forced labor failed to curb their growth, Pharaoh issued a brutal decree ordering the death of newborn Hebrew boys. Out of this crisis emerged Moses—a Hebrew child saved from the Nile and raised inside the royal palace, who later fled to Midian after defending a fellow Israelite.
+    </p>
+    <p>
+        At Mount Horeb, Moses encountered God at the burning bush and was commissioned to return to Egypt and demand the Israelites' release. What followed was a dramatic confrontation between divine authority and imperial power: ten devastating plagues struck Egypt's agriculture, livestock, economy, and religious symbols, culminating in the Passover. Only after the tenth plague struck every Egyptian household did Pharaoh finally relent—though his change of heart soon triggered a military pursuit toward the Red Sea.
     </p>
 
+    <h3>The American Revolution &amp; the Crisis of 1776</h3>
     <p>
-        Moses, who had been raised in Pharaoh's household before
-        leaving Egypt, was called by God to return and demand that
-        Pharaoh release the Israelites. Moses became the central
-        leader of their escape.
+        Unlike the Israelites, who were enslaved from birth in a foreign land, the residents of Britain's thirteen North American colonies initially viewed themselves as proud subjects of the British Crown with traditional English rights. However, following the costly French and Indian War (1754–1763), Great Britain found itself deeply in debt and decided that the American colonies should help pay for their own defense.
     </p>
-
     <p>
-        The story describes a series of ten plagues that affected
-        Egypt. After the final plague, Pharaoh allowed the Israelites
-        to leave. However, he later changed his mind and pursued them.
+        Parliament passed a wave of taxes and trade restrictions—including the Sugar Act, the Stamp Act (1765), and the Townshend Acts—without granting the colonies elected representation in London. To colonists, "taxation without representation" meant that if a government could take their property without their consent, they were no longer truly free citizens. After fighting erupted at Lexington and Concord in April 1775 and at Bunker Hill in June, the Continental Congress adopted the Declaration of Independence on July 4, 1776.
     </p>
-
-    <h3>The American Revolution</h3>
-
     <p>
-        The American Revolution developed from growing disagreements
-        between Great Britain and its thirteen North American colonies.
-        Many colonists objected to British taxes and policies,
-        especially because they had limited representation in
-        Parliament.
-    </p>
-
-    <p>
-        Tensions increased after events such as the Stamp Act,
-        the Boston Massacre, and the Boston Tea Party. Fighting
-        began at Lexington and Concord in April 1775.
-    </p>
-
-    <p>
-        In July 1776, the Continental Congress adopted the Declaration
-        of Independence. The colonies announced that they considered
-        themselves independent states, although the war continued
-        for several more years.
+        Yet as historian David McCullough emphasizes in <em>1776</em>, declaring independence was far easier than defending it. That very summer, Britain assembled the largest expeditionary force ever sent across the Atlantic—over 30,000 professional redcoats and German Hessian mercenaries backed by hundreds of warships under General William Howe and Admiral Richard Howe. Outnumbered and outgunned, Washington's inexperienced army suffered devastating losses at Brooklyn Heights, Kip's Bay, and Fort Washington, forcing a desperate retreat across New Jersey as winter closed in.
     </p>
 
     <div class="timeline">
         <div class="timeline-item">
-            <strong>1775:</strong>
-            Fighting begins at Lexington and Concord.
+            <strong>April 1775 (Lexington &amp; Concord):</strong>
+            The "shot heard 'round the world" marks the start of armed conflict between colonial militias and British regulars.
         </div>
         <div class="timeline-item">
-            <strong>1776:</strong>
-            The Declaration of Independence is adopted.
+            <strong>March 1776 (Siege of Boston):</strong>
+            Using cannons dragged from Fort Ticonderoga by Henry Knox, Washington fortifies Dorchester Heights and forces the British to evacuate Boston.
         </div>
         <div class="timeline-item">
-            <strong>1776:</strong>
-            Washington crosses the Delaware River and wins at Trenton.
+            <strong>July 4, 1776 (Declaration of Independence):</strong>
+            Thomas Jefferson and the Continental Congress formally declare the thirteen colonies independent states, just as British warships gather off New York.
         </div>
         <div class="timeline-item">
-            <strong>1781:</strong>
-            The British surrender at Yorktown.
+            <strong>August–November 1776 (Defeat in New York):</strong>
+            Washington's army is routed at the Battle of Long Island, loses New York City and Fort Washington, and retreats across New Jersey with dwindling supplies.
         </div>
         <div class="timeline-item">
-            <strong>1783:</strong>
-            The Treaty of Paris formally recognizes American independence.
+            <strong>December 25–26, 1776 (Trenton):</strong>
+            With enlistments set to expire on December 31, Washington crosses the ice-choked Delaware River and captures the Hessian garrison at Trenton.
+        </div>
+        <div class="timeline-item">
+            <strong>1781–1783 (Yorktown &amp; Treaty of Paris):</strong>
+            With French naval and military support, American forces trap Cornwallis at Yorktown in 1781, leading to formal British recognition of U.S. independence in 1783.
         </div>
     </div>
 
     <div class="highlight">
-        <strong>Important distinction:</strong>
-        The Exodus story and the American Revolution belong to very
-        different historical and literary contexts. This project
-        compares their themes without claiming they are the same event.
+        <strong>Important Historical Distinction:</strong>
+        The Exodus is preserved primarily as a foundational sacred text and theological narrative, whereas the American Revolution and the events of <em>1776</em> are documented through contemporary letters, military dispatches, soldier diaries, and treaties. Comparing them reveals how two very different eras understood tyranny, leadership, and liberation.
     </div>
 </section>
 
 <!-- ===== LEADERS ===== -->
 <section id="leaders">
-    <h2>2. Leaders of Freedom</h2>
+    <h2>2. Leaders of Freedom: Reluctant Servants of a Cause</h2>
 
     <div class="card-grid">
         <div class="card">
-            <h3>Moses</h3>
+            <h3>Moses: Prophet, Lawgiver, and Shepherd</h3>
             <p>
-                Moses is the central human leader in the biblical
-                Exodus narrative. He confronts Pharaoh, communicates
-                God's demands, and guides the Israelites out of Egypt.
+                Moses was not a military general or a political orator—in fact, he initially protested his calling, telling God that he was "slow of speech and tongue." Having lived both as an Egyptian prince and as a humble shepherd in Midian, Moses understood both the splendor of Pharaoh's court and the harsh realities of survival in the desert.
             </p>
             <p>
-                His leadership requires patience and determination.
-                The Israelites sometimes doubt him, and the journey
-                becomes difficult even after they escape Egypt.
+                His greatest test was not only confronting Pharaoh, but leading hundreds of thousands of newly freed people who frequently panicked, complained about food and water, and even wanted to return to Egypt when danger struck. Moses served as mediator, judge, and spiritual anchor for forty years.
             </p>
         </div>
 
         <div class="card">
-            <h3>George Washington</h3>
+            <h3>George Washington: Commander and Statesman</h3>
             <p>
-                George Washington served as commander in chief of the
-                Continental Army during the American Revolution.
-                He faced shortages of supplies, difficult weather,
-                limited training, and a powerful British military.
+                Appointed Commander in Chief of the Continental Army in June 1775, George Washington was a Virginia planter with limited experience commanding large armies. As David McCullough shows in <em>1776</em>, Washington made costly tactical mistakes in New York—dividing his forces on Long Island and waiting too long to abandon Manhattan—yet learned rapidly from every setback.
             </p>
             <p>
-                His leadership helped keep the Continental Army
-                together through several difficult periods of war.
+                Washington's true greatness lay in his resilience and character. Even when Thomas Paine wrote in <em>The American Crisis</em> that "these are the times that try men's souls," Washington refused to quit, keeping a freezing, barefoot army together through sheer force of personal example.
             </p>
         </div>
     </div>
 
-    <h3>Different Types of Leadership</h3>
-
+    <h3>Contrasting Styles of Authority</h3>
     <p>
-        Moses is presented in the Bible as a leader chosen by God.
-        His role is connected to faith, religious responsibility,
-        and guiding a people toward freedom.
+        In the Exodus account, Moses's authority is prophetic and spiritual. He does not command an armed rebellion against Egypt; rather, he acts as God's messenger, delivering warnings and carrying out acts of divine judgment while the people themselves remain unarmed civilians.
+    </p>
+    <p>
+        George Washington, by contrast, operated within a republican political framework. As a civilian-minded general, he answered to the Continental Congress, relied on trusted lieutenants like Nathanael Greene and Henry Knox, managed intelligence networks, and carefully balanced battlefield risks with political survival.
     </p>
 
-    <p>
-        Washington's leadership was military and political. He had
-        to organize an army, work with Congress, cooperate with
-        other leaders, and make decisions during a long war.
-    </p>
-
-    <h3>What They Have in Common</h3>
-
+    <h3>Shared Traits of Transformative Leadership</h3>
     <ul>
-        <li>Both led groups facing powerful opposition.</li>
-        <li>Both had to maintain hope during difficult moments.</li>
-        <li>Both faced uncertainty and pressure.</li>
-        <li>Both became important symbols of freedom and leadership.</li>
+        <li><strong>Reluctance and Duty:</strong> Neither man sought absolute power; both accepted heavy responsibility out of duty to their people.</li>
+        <li><strong>Endurance Under Criticism:</strong> Moses faced murmuring and rebellion in the wilderness, while Washington endured second-guessing from Congress and even from his own second-in-command, General Charles Lee.</li>
+        <li><strong>Symbol of Unity:</strong> Both figures became living symbols of their movements, holding fractured groups together when morale nearly collapsed.</li>
+        <li><strong>Stepping Aside for the Future:</strong> Moses prepared Joshua to lead the next generation into Canaan, and Washington famously resigned his military commission at the war's end—and later stepped down after two presidential terms—to ensure the survival of a republic.</li>
     </ul>
 </section>
 
 <!-- ===== CROSSINGS ===== -->
 <section id="crossings">
-    <h2>3. Crossings: The Red Sea and the Delaware River</h2>
+    <h2>3. Turning-Point Crossings: The Red Sea and the Delaware River</h2>
 
-    <h3>The Crossing of the Red Sea</h3>
-
+    <h3>The Crossing of the Red Sea: Deliverance Against Impossible Odds</h3>
     <p>
-        In the Book of Exodus, the Israelites reach the Red Sea while
-        escaping Egypt. Pharaoh's army approaches, leaving the
-        Israelites frightened and apparently trapped.
+        Shortly after the Israelites marched out of Egypt, Pharaoh regretted losing his entire enslaved labor force and dispatched his elite chariot corps in pursuit. Trapped between the advancing Egyptian army behind them and the deep waters of the Red Sea ahead, the Israelites felt certain they were doomed.
+    </p>
+    <p>
+        According to Exodus 14, Moses stretched his staff over the sea, and a strong east wind blew all night, dividing the waters so the Israelites could walk across on dry ground with walls of water on their right and left. When the Egyptian chariots charged in after them, their wheels clogged in the mud, and the waters returned to their place—permanently ending Egypt's pursuit and marking the true birth of Israel as a free nation.
     </p>
 
+    <h3>Washington's Crossing of the Delaware: Desperation Turned to Victory</h3>
     <p>
-        According to the biblical narrative, God parts the waters
-        through Moses, allowing the Israelites to cross on dry land.
-        When the Egyptian army follows, the waters return.
+        By December 1776, the American Revolution was on the brink of extinction. British forces had driven Washington's army out of New York and across New Jersey into Pennsylvania. Fewer than 3,000 fit soldiers remained in the main camp, many without shoes or winter coats, and almost all of their enlistments were set to expire on December 31.
     </p>
-
     <p>
-        This moment becomes one of the most famous scenes in the
-        Exodus story. It represents deliverance, faith, and the
-        possibility of freedom even when a situation seems hopeless.
-    </p>
-
-    <h3>Washington's Crossing of the Delaware</h3>
-
-    <p>
-        On the night of December 25–26, 1776, George Washington led
-        Continental Army troops across the icy Delaware River.
-        The army then marched toward Trenton, New Jersey.
-    </p>
-
-    <p>
-        The Americans attacked Hessian troops at Trenton on December
-        26 and won an important victory. The success helped restore
-        confidence in the Continental Army during a difficult period
-        of the Revolution.
-    </p>
-
-    <p>
-        David McCullough's book <em>1776</em> describes the challenges
-        facing Washington and the Continental Army during this
-        important year.
+        Using the password <em>"Victory or Death,"</em> Washington launched a daring surprise attack on Christmas night, December 25, 1776. Battling howling sleet, freezing winds, and massive chunks of floating ice, Marblehead mariners led by Colonel John Glover ferried 2,400 men, horses, and 18 cannons across the Delaware River. Marching nine miles through a winter storm, they struck Colonel Johann Rall's Hessian garrison at Trenton at dawn on December 26, capturing nearly 900 troops without losing a single American soldier in combat.
     </p>
 
     <div class="card-grid">
         <div class="card">
-            <h3>Red Sea</h3>
+            <h3>The Red Sea Crossing</h3>
             <p>
-                A miraculous crossing in the biblical account that
-                allows the Israelites to escape Pharaoh's army.
+                <strong>Nature of the Event:</strong> A miraculous act of divine intervention.<br>
+                <strong>Immediate Impact:</strong> Physically separated the Israelites from Pharaoh's empire forever and forged a shared national memory celebrated at Passover.
             </p>
         </div>
 
         <div class="card">
-            <h3>Delaware River</h3>
+            <h3>The Delaware River Crossing</h3>
             <p>
-                A military crossing during the American Revolution
-                that leads to the American victory at Trenton.
+                <strong>Nature of the Event:</strong> A high-risk military gamble in freezing weather, vividly detailed in <em>1776</em>.<br>
+                <strong>Immediate Impact:</strong> Reversed months of humiliating defeats, convinced soldiers to reenlist, and proved the Continental Army could strike back.
             </p>
         </div>
     </div>
 
     <div class="highlight">
-        <strong>Connection:</strong>
-        Both crossings represent a turning point. Each story shows
-        people facing a dangerous and uncertain situation while
-        trying to reach freedom.
+        <strong>Why Water Crossings Matter Symbolically:</strong>
+        In both stories, crossing dangerous water represents an irreversible point of no return. Once across, there was no going back to life under Pharaoh or life as British subjects—the only path forward was through hardship toward a new identity.
     </div>
 </section>
 
@@ -823,55 +772,25 @@ footer a {
 <section id="journeys">
     <h2>4. The Journeys After Freedom Begins</h2>
 
-    <h3>The Israelites in the Wilderness</h3>
-
+    <h3>Forty Years in the Wilderness: Learning How to Live Free</h3>
     <p>
-        Leaving Egypt did not mean that the Israelites immediately
-        reached a peaceful and easy life. The Book of Exodus describes
-        a long journey through the wilderness.
+        Escaping Egypt took days, but unlearning the mindset of slavery took a generation. In the harsh Sinai desert, the Israelites faced immediate physical crises: bitter water at Marah, food shortages, and attacks from hostile desert tribes like the Amalekites. Whenever hardship struck, some longed for the predictable meals they had eaten in Egypt, forgetting the cruelty of their bondage.
+    </p>
+    <p>
+        In the biblical narrative, God sustained the people with daily manna and water from the rock while bringing them to Mount Sinai. There, Moses received the Ten Commandments and a comprehensive system of laws governing justice, worship, care for the poor, and community life. Freedom in the Exodus was never meant to be lawlessness; it was freedom <em>for</em> building a moral and covenantal society.
     </p>
 
+    <h3>The Long Revolutionary War: Forging a Nation Through Endurance</h3>
     <p>
-        The Israelites experience hunger, thirst, uncertainty, and
-        disagreements. They sometimes question Moses and express
-        doubts about their future.
+        Similarly, the victories at Trenton and Princeton in the winter of 1776–1777 did not end the Revolutionary War—five more years of grueling conflict lay ahead. Washington's army suffered further setbacks, including the British capture of Philadelphia and the brutal winter encampment at Valley Forge (1777–1778), where roughly 2,000 soldiers died from cold, malnutrition, and disease.
+    </p>
+    <p>
+        Yet hardship became a crucible for growth. Under the training of Baron von Steuben, the ragged soldiers transformed into a disciplined army. American diplomats like Benjamin Franklin secured a vital military and financial alliance with France in 1778, eventually enabling combined American and French forces to surround General Cornwallis at Yorktown in 1781. Even after peace arrived in 1783, Americans still faced the difficult task of drafting the U.S. Constitution to turn thirteen loose states into a stable republic.
     </p>
 
+    <h3>The Deeper Lesson of the Journey</h3>
     <p>
-        The biblical narrative describes God providing food and water
-        and giving the Israelites laws and instructions. Their journey
-        becomes about more than leaving Egypt: it is also about
-        developing a community and learning how to live together.
-    </p>
-
-    <h3>The American Army's Journey</h3>
-
-    <p>
-        The American victory at Trenton did not end the Revolutionary
-        War. Washington's army still faced difficult conditions,
-        including limited supplies, harsh winters, and disagreements
-        about how to conduct the war.
-    </p>
-
-    <p>
-        The army needed to remain organized and continue fighting.
-        The Americans also depended on support from the French,
-        whose alliance became an important part of the war effort.
-    </p>
-
-    <p>
-        The war eventually reached a major turning point at Yorktown
-        in 1781, where British forces under General Cornwallis
-        surrendered to American and French forces.
-    </p>
-
-    <h3>Why the Journey Matters</h3>
-
-    <p>
-        Both stories demonstrate that reaching a turning point does
-        not mean every challenge is over. Freedom can begin with one
-        major event, but building a stable future takes time,
-        responsibility, and cooperation.
+        Both journeys teach the same enduring truth: breaking free from a ruler is only the first step. True freedom requires institutions, shared laws, self-discipline, and the willingness of ordinary people to endure hardship for a future they may not immediately see.
     </p>
 </section>
 
@@ -880,129 +799,92 @@ footer a {
     <h2>5. Comparing the Two Roads to Freedom</h2>
 
     <p>
-        The Exodus and the American Revolution share important themes,
-        but they also have major differences. The following chart
-        highlights their similarities and distinctions.
+        American founders themselves frequently noticed the parallels between their struggle and the Exodus. In 1776, Benjamin Franklin and Thomas Jefferson even proposed designs for the Great Seal of the United States depicting Moses parting the Red Sea with the motto, <em>"Rebellion to Tyrants is Obedience to God."</em> Still, historians emphasize both the inspiring connections and the crucial differences between the two stories.
     </p>
 
     <table>
         <tr>
             <th>Category</th>
-            <th>The Exodus</th>
-            <th>The American Revolution</th>
+            <th>The Biblical Exodus</th>
+            <th>The American Revolution (<em>1776</em>)</th>
         </tr>
         <tr>
-            <td>Opposition</td>
-            <td>Pharaoh and Egyptian rule</td>
-            <td>British government and military rule</td>
+            <td><strong>Nature of Oppression</strong></td>
+            <td>Chattel slavery, forced labor, and state violence against an ethnic/religious minority</td>
+            <td>Political taxation without representation, trade restrictions, and military occupation</td>
         </tr>
         <tr>
-            <td>Main leader</td>
-            <td>Moses</td>
-            <td>George Washington</td>
+            <td><strong>Primary Leader</strong></td>
+            <td>Moses (prophet, mediator, and lawgiver)</td>
+            <td>George Washington (Commander in Chief of the Continental Army)</td>
         </tr>
         <tr>
-            <td>Goal</td>
-            <td>Escape slavery and leave Egypt</td>
-            <td>Gain political independence from Britain</td>
+            <td><strong>Method of Liberation</strong></td>
+            <td>Divine plagues, Passover, and miraculous deliverance without an armed slave revolt</td>
+            <td>Organized warfare, endurance through defeat, and foreign alliances (France)</td>
         </tr>
         <tr>
-            <td>Important crossing</td>
-            <td>The Red Sea</td>
-            <td>The Delaware River</td>
+            <td><strong>Defining Turning Point</strong></td>
+            <td>Parting and crossing of the Red Sea</td>
+            <td>Christmas night crossing of the Delaware River and victory at Trenton (1776)</td>
         </tr>
         <tr>
-            <td>Major challenge</td>
-            <td>Surviving the wilderness journey</td>
-            <td>Maintaining an army during a long war</td>
+            <td><strong>Foundational Document / Law</strong></td>
+            <td>The Ten Commandments and Torah given at Mount Sinai</td>
+            <td>The Declaration of Independence (1776) and U.S. Constitution (1787)</td>
         </tr>
         <tr>
-            <td>Outcome</td>
-            <td>The Israelites leave Egypt and continue toward the promised land</td>
-            <td>The United States gains independence</td>
+            <td><strong>Post-Liberation Struggle</strong></td>
+            <td>40 years of wilderness wandering before entering Canaan</td>
+            <td>7 years of war, winter encampments, and constitutional debates</td>
         </tr>
         <tr>
-            <td>Type of source</td>
-            <td>Biblical narrative</td>
-            <td>Historical documents and accounts</td>
+            <td><strong>Historical Source Type</strong></td>
+            <td>Sacred scripture and ancient religious tradition</td>
+            <td>Primary historical records, letters, soldier diaries, and military dispatches</td>
         </tr>
     </table>
 
     <h3>Major Similarities</h3>
-
     <ul>
-        <li>Both involve people seeking freedom from a powerful authority.</li>
-        <li>Both feature leaders who must guide others through uncertainty.</li>
-        <li>Both include difficult journeys and major turning points.</li>
-        <li>Both became important stories about freedom and identity.</li>
-        <li>Both show that freedom can involve sacrifice and responsibility.</li>
+        <li><strong>Resistance to Arbitrary Power:</strong> Both stories portray rulers—Pharaoh and King George III—whose stubborn refusal to compromise ultimately leads to their defeat.</li>
+        <li><strong>Leadership Through Crisis:</strong> Both Moses and Washington had to steady fearful followers during moments when failure seemed almost certain.</li>
+        <li><strong>Sacrifice Before Stability:</strong> Neither group walked straight into comfort; both endured years of hunger, uncertainty, and internal conflict.</li>
+        <li><strong>Lasting Cultural Memory:</strong> Both events became central identity stories—celebrated annually during Passover and the Fourth of July.</li>
     </ul>
 
-    <h3>Major Differences</h3>
-
+    <h3>Major Differences &amp; Historical Nuance</h3>
     <ul>
-        <li>
-            The Exodus is a religious narrative centered on God's
-            deliverance of the Israelites.
-        </li>
-        <li>
-            The American Revolution was a political and military
-            conflict between Britain and its thirteen colonies.
-        </li>
-        <li>
-            The Exodus describes a people escaping slavery, while
-            the American Revolution sought independence from British
-            political control.
-        </li>
-        <li>
-            American independence did not end slavery in the United
-            States. Slavery continued for generations after the
-            Revolution and was abolished nationally only after
-            the Civil War.
-        </li>
+        <li><strong>Divine Action vs. Human Strategy:</strong> The Exodus attributes liberation directly to God's miracles, while the American Revolution was won through military strategy, diplomacy, and human sacrifice.</li>
+        <li><strong>Escape vs. Independence in Place:</strong> The Israelites physically left Egypt to build a new homeland elsewhere, whereas the American colonists remained on their land and replaced British rule with their own government.</li>
+        <li><strong>The Unfinished Promise of Freedom:</strong> While the Israelites escaped literal slavery, the American Revolution achieved political independence while leaving hundreds of thousands of enslaved African Americans in bondage—a contradiction that would require the abolitionist movement and the Civil War to confront.</li>
     </ul>
 
     <div class="highlight">
-        <strong>One important lesson:</strong>
-        The word "freedom" can mean different things in different
-        situations. Political independence, freedom from slavery,
-        religious freedom, and equal rights are connected ideas,
-        but they are not identical.
+        <strong>Key Takeaway:</strong>
+        "Freedom" is not a single, simple concept. It encompasses physical liberation from bondage, political self-determination, religious liberty, and equal justice under law—and history shows that winning one form of freedom often opens the struggle for the next.
     </div>
 </section>
 
 <!-- ===== CONCLUSION ===== -->
 <section id="conclusion">
-    <h2>6. Conclusion: What Freedom Means</h2>
+    <h2>6. Conclusion: What Freedom Truly Means</h2>
 
     <p>
-        The Biblical Exodus and the American Revolution tell two
-        different stories about the struggle for freedom. One is
-        a religious narrative about the Israelites escaping slavery
-        in Egypt. The other is a historical revolution in which
-        thirteen colonies fought for independence from Great Britain.
+        Separated by thousands of years and vastly different cultures, the Biblical Exodus and the American Revolution remain two of history's most powerful stories about human dignity and liberation. One recounts an enslaved people rescued by divine power and shaped into a nation in the desert; the other records thirteen colonies risking everything in 1776 to prove that ordinary citizens can govern themselves without a king.
     </p>
-
     <p>
-        Moses and George Washington were very different leaders,
-        but both stories show how leadership can influence people
-        during uncertain times. The Red Sea and Delaware crossings
-        also represent moments when the future of a group seemed
-        uncertain.
+        When placed side by side, Moses and George Washington remind us that great movements rarely succeed because of flawless followers or easy victories. They succeed because leaders and communities refuse to surrender when trapped at the edge of a sea or standing on the banks of an icy river.
     </p>
-
     <p>
-        The most important lesson is that freedom is not simply
-        reaching a destination or winning a battle. It also involves
-        building a community, making difficult choices, and deciding
-        how people should treat one another.
+        Ultimately, both roads lead to the same sobering realization: freedom is never merely the absence of a ruler. Whether guided by ancient commandments at Mount Sinai or constitutional laws in Philadelphia, a free people must constantly choose justice, responsibility, and care for one another—or risk losing the very liberty they fought so hard to win.
     </p>
 
     <div class="quote">
-        Two different roads. Two different histories. One important
-        question: What does it truly mean to be free?
+        Two different roads. Two different eras. One timeless question: Once a people wins its freedom, what kind of society will they build with it?
     </div>
 </section>
+
 <!-- ===== INTERACTIVE SIDE-SCROLLING ACTION PLATFORMER SECTION ===== -->
 <section id="game">
     <h2>Two Roads To Freedom: Historical Action Platformer</h2>
@@ -1046,11 +928,11 @@ footer a {
                         <div class="mode-icon">🇺🇸</div>
                         <h4>George Washington: Road to Independence</h4>
                         <p style="font-size: 0.95rem;">
-                            Battle Redcoats, Grenadiers, Dragoons, Cannoneers &amp; Sharpshooters across 3 extended stages:
+                            Battle Redcoats, Grenadiers, Dragoons &amp; Sharpshooters across 3 extended stages inspired by <em>1776</em>:
                         </p>
                         <ul class="chapter-preview-list">
                             <li><strong>Stage 1-1: Lexington &amp; Concord</strong> — Boss: <em>Major Pitcairn</em> (Musket Volleys &amp; Bayonet Charge)</li>
-                            <li><strong>Stage 1-2: Crossing the Frozen Delaware</strong> — Boss: <em>Colonel Rall</em> (Armored Hessian Grenadier)</li>
+                            <li><strong>Stage 1-2: Crossing the Frozen Delaware</strong> — Boss: <em>Colonel Johann Rall</em> (Armored Hessian Commander)</li>
                             <li><strong>Stage 1-3: Siege of Yorktown</strong> — Final Boss: <em>Gen. Lord Cornwallis</em> (Multi-Phase Mortar &amp; Saber)</li>
                         </ul>
                     </div>
@@ -1062,7 +944,7 @@ footer a {
                         <div class="mode-icon">🏜️</div>
                         <h4>Moses: The Exodus Journey</h4>
                         <p style="font-size: 0.95rem;">
-                            Outmaneuver Taskmasters, Royal Archers, War Chariots, Scorpions &amp; Sentinels across 3 extended stages:
+                            Outmaneuver Taskmasters, Royal Archers, War Chariots &amp; Sentinels across 3 extended stages:
                         </p>
                         <ul class="chapter-preview-list">
                             <li><strong>Stage 2-1: Escape from Egypt</strong> — Boss: <em>Chief Taskmaster</em> (Whip Shockwaves &amp; Chariot Call)</li>
@@ -1119,4 +1001,942 @@ footer a {
                         <button type="button" class="touch-btn" id="btn-left">◀ Left</button>
                         <button type="button" class="touch-btn" id="btn-right">Right ▶</button>
                     </div>
-                  
+                    <div class="action-group">
+                        <button type="button" class="touch-btn btn-fire" id="btn-fire">🔥 Fire</button>
+                        <button type="button" class="touch-btn btn-jump" id="btn-jump">▲ Jump</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage Clear / Game Over Banner -->
+            <div id="stage-banner" class="level-banner hidden">
+                <h3 id="banner-title" style="margin-top: 0;">Stage Complete!</h3>
+                <p id="banner-text"></p>
+                <button type="button" id="banner-btn" onclick="handleBannerAction()">Continue to Next Stage →</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: CAMPAIGN VICTORY SUMMARY -->
+        <div id="screen-victory" class="hidden">
+            <div class="summary-box">
+                <div class="rank-emblem" id="victory-emblem">🏆</div>
+                <h3 class="rank-title" id="victory-title">Campaign Complete!</h3>
+                <p id="victory-desc" style="max-width: 680px; margin: 12px auto;"></p>
+                <div style="margin-top: 20px;">
+                    <button type="button" onclick="returnToMenu()">Play Other Hero's Campaign</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== EXPANDED QUIZ SECTION ===== -->
+<section id="quiz">
+    <h2>7. Knowledge Check: Two Roads &amp; <em>1776</em> Quiz</h2>
+    <p>
+        Test what you learned from the historical comparison, the Biblical Exodus, and David McCullough's <em>1776</em>. Select an answer for each question and click <strong>Check My Answers</strong> to see detailed explanations.
+    </p>
+
+    <form id="history-quiz">
+        <div class="quiz-question" id="q1-box">
+            <p><strong>1. According to David McCullough's <em>1776</em>, what major setback did George Washington's army suffer in the summer and fall before crossing the Delaware?</strong></p>
+            <label><input type="radio" name="q1" value="a"> They were defeated in New York (Long Island and Fort Washington) and forced to retreat across New Jersey.</label>
+            <label><input type="radio" name="q1" value="b"> They surrendered Philadelphia after a two-year winter siege.</label>
+            <label><input type="radio" name="q1" value="c"> They lost their entire fleet in the Battle of Yorktown.</label>
+            <div class="quiz-feedback hidden" id="fb-q1"></div>
+        </div>
+
+        <div class="quiz-question" id="q2-box">
+            <p><strong>2. Why was December 25–26, 1776, such an urgent deadline for Washington's attack on Trenton?</strong></p>
+            <label><input type="radio" name="q2" value="a"> King George III was scheduled to visit New Jersey on January 1.</label>
+            <label><input type="radio" name="q2" value="b"> Most Continental soldiers' enlistments were set to expire on December 31, threatening to dissolve the army.</label>
+            <label><input type="radio" name="q2" value="c"> French warships were waiting in the Delaware River to evacuate the troops.</label>
+            <div class="quiz-feedback hidden" id="fb-q2"></div>
+        </div>
+
+        <div class="quiz-question" id="q3-box">
+            <p><strong>3. Which Hessian commander was defeated and mortally wounded when Washington's troops surprised the garrison at Trenton?</strong></p>
+            <label><input type="radio" name="q3" value="a"> General Lord Cornwallis</label>
+            <label><input type="radio" name="q3" value="b"> Colonel Johann Rall</label>
+            <label><input type="radio" name="q3" value="c"> Major John Pitcairn</label>
+            <div class="quiz-feedback hidden" id="fb-q3"></div>
+        </div>
+
+        <div class="quiz-question" id="q4-box">
+            <p><strong>4. In the Biblical Exodus, why did the new Pharaoh enslave the Israelites in Egypt?</strong></p>
+            <label><input type="radio" name="q4" value="a"> The Israelites refused to pay British-style stamp taxes on grain.</label>
+            <label><input type="radio" name="q4" value="b"> He feared their rapidly growing population might side with Egypt's enemies during war.</label>
+            <label><input type="radio" name="q4" value="c"> Moses led an armed rebellion against the Egyptian palace first.</label>
+            <div class="quiz-feedback hidden" id="fb-q4"></div>
+        </div>
+
+        <div class="quiz-question" id="q5-box">
+            <p><strong>5. How do the crossings of the Red Sea and the Delaware River function similarly in both stories?</strong></p>
+            <label><input type="radio" name="q5" value="a"> Both were miraculous events in which waters parted onto dry land.</label>
+            <label><input type="radio" name="q5" value="b"> Both served as desperate, irreversible turning points when a movement appeared cornered.</label>
+            <label><input type="radio" name="q5" value="c"> Both immediately ended all conflict and established lasting peace.</label>
+            <div class="quiz-feedback hidden" id="fb-q5"></div>
+        </div>
+
+        <div class="quiz-question" id="q6-box">
+            <p><strong>6. What design did Benjamin Franklin and Thomas Jefferson propose in 1776 for the Great Seal of the United States?</strong></p>
+            <label><input type="radio" name="q6" value="a"> Washington crossing the Delaware River in a rowboat.</label>
+            <label><input type="radio" name="q6" value="b"> Moses parting the Red Sea with the motto "Rebellion to Tyrants is Obedience to God."</label>
+            <label><input type="radio" name="q6" value="c"> A bald eagle holding a copy of the Treaty of Paris.</label>
+            <div class="quiz-feedback hidden" id="fb-q6"></div>
+        </div>
+
+        <div class="quiz-question" id="q7-box">
+            <p><strong>7. Which pamphlet by Thomas Paine did Washington order read aloud to his freezing troops just before crossing the Delaware in December 1776?</strong></p>
+            <label><input type="radio" name="q7" value="a"> <em>The American Crisis</em> ("These are the times that try men's souls...")</label>
+            <label><input type="radio" name="q7" value="b"> <em>The Federalist Papers</em></label>
+            <label><input type="radio" name="q7" value="c"> <em>Letters from a Farmer in Pennsylvania</em></label>
+            <div class="quiz-feedback hidden" id="fb-q7"></div>
+        </div>
+
+        <div class="quiz-question" id="q8-box">
+            <p><strong>8. What key historical difference does this project highlight between the Exodus and the American Revolution?</strong></p>
+            <label><input type="radio" name="q8" value="a"> The Exodus happened in the 1700s, while the American Revolution happened in ancient times.</label>
+            <label><input type="radio" name="q8" value="b"> The Exodus freed an enslaved people from bondage, whereas American independence did not abolish slavery in the United States.</label>
+            <label><input type="radio" name="q8" value="c"> Moses commanded a massive cavalry army, while Washington had no soldiers.</label>
+            <div class="quiz-feedback hidden" id="fb-q8"></div>
+        </div>
+
+        <button type="button" onclick="gradeQuiz()">Check My Answers</button>
+        <button type="button" style="background: #6c757d;" onclick="resetQuiz()">Reset Quiz</button>
+    </form>
+
+    <div id="quiz-result" class="hidden"></div>
+</section>
+
+<!-- ===== SOURCES ===== -->
+<section id="sources">
+    <h2>8. Historical &amp; Literary Sources</h2>
+    <ul>
+        <li><strong>McCullough, David.</strong> <em>1776</em>. Simon &amp; Schuster, 2005. (Primary historical narrative covering George Washington, Henry Knox, Nathanael Greene, the New York campaign, and the crossing of the Delaware River.)</li>
+        <li><strong>The Hebrew Bible / Old Testament:</strong> <em>The Book of Exodus</em>, Chapters 1–20 (Oppression in Egypt, the Plagues, Passover, the Crossing of the Red Sea, and Mount Sinai).</li>
+        <li><strong>Paine, Thomas.</strong> <em>The American Crisis, No. 1</em>, December 19, 1776.</li>
+        <li><strong>The National Archives:</strong> <em>The Declaration of Independence</em> (July 4, 1776) and records of the Continental Congress.</li>
+        <li><strong>Library of Congress:</strong> <em>George Washington Papers</em> and the 1776 Great Seal Committee proposals by Benjamin Franklin and Thomas Jefferson.</li>
+    </ul>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Two Roads To Freedom</strong> — Historical Comparison &amp; Interactive Learning Project</p>
+    <p><a href="#home">Back to Top ↑</a></p>
+</footer>
+
+<script>
+/* ===== QUIZ LOGIC ===== */
+const quizAnswers = {
+    q1: {
+        correct: "a",
+        explanation: "In 1776, McCullough details how Washington's army suffered heavy losses at Long Island, Manhattan, and Fort Washington before retreating across New Jersey."
+    },
+    q2: {
+        correct: "b",
+        explanation: "Most soldiers' enlistments ended on December 31, 1776. Without a dramatic victory before the new year, the Continental Army risked dissolving."
+    },
+    q3: {
+        correct: "b",
+        explanation: "Colonel Johann Rall commanded the Hessian brigade at Trenton and was mortally wounded during Washington's dawn surprise attack on December 26, 1776."
+    },
+    q4: {
+        correct: "b",
+        explanation: "Exodus 1 explains that a new Pharaoh feared the Israelites' growing numbers and worried they would join Egypt's enemies in wartime."
+    },
+    q5: {
+        correct: "b",
+        explanation: "Both crossings took place when defeat seemed imminent and served as bold, irreversible turning points toward survival and freedom."
+    },
+    q6: {
+        correct: "b",
+        explanation: "In August 1776, Franklin and Jefferson proposed depicting Moses parting the Red Sea with the motto 'Rebellion to Tyrants is Obedience to God.'"
+    },
+    q7: {
+        correct: "a",
+        explanation: "Washington had Thomas Paine's 'The American Crisis' read aloud to every regiment on December 23, 1776, to rally morale before crossing the Delaware."
+    },
+    q8: {
+        correct: "b",
+        explanation: "While the Exodus freed the Israelites from chattel slavery, American independence won political liberty from Britain while slavery remained legal in the U.S. until the Civil War."
+    }
+};
+
+function gradeQuiz() {
+    let score = 0;
+    const total = Object.keys(quizAnswers).length;
+
+    for (const [qKey, data] of Object.entries(quizAnswers)) {
+        const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+        const fb = document.getElementById(`fb-${qKey}`);
+        fb.classList.remove("hidden", "correct", "incorrect");
+
+        if (selected && selected.value === data.correct) {
+            score++;
+            fb.classList.add("correct");
+            fb.textContent = "✅ Correct! " + data.explanation;
+        } else {
+            fb.classList.add("incorrect");
+            fb.textContent = "❌ Not quite. " + data.explanation;
+        }
+    }
+
+    const res = document.getElementById("quiz-result");
+    res.classList.remove("hidden");
+    res.textContent = `You scored ${score} out of ${total} (${Math.round((score / total) * 100)}%)! Review the explanations above to see how the Exodus and 1776 connect.`;
+}
+
+function resetQuiz() {
+    document.getElementById("history-quiz").reset();
+    document.getElementById("quiz-result").classList.add("hidden");
+    for (const qKey of Object.keys(quizAnswers)) {
+        document.getElementById(`fb-${qKey}`).classList.add("hidden");
+    }
+}
+
+/* ===== SIDE-SCROLLING ACTION PLATFORMER ENGINE ===== */
+let soundEnabled = true;
+let audioCtx = null;
+
+function playTone(freq, type, duration, vol = 0.08) {
+    if (!soundEnabled) return;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("btn-sound-toggle").textContent = soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+}
+
+const badgesUnlocked = { revolution: false, exodus: false };
+
+function updateBadges() {
+    if (badgesUnlocked.revolution) document.getElementById("badge-rev-hero").classList.add("unlocked");
+    if (badgesUnlocked.exodus) document.getElementById("badge-exodus-hero").classList.add("unlocked");
+    if (badgesUnlocked.revolution && badgesUnlocked.exodus) {
+        document.getElementById("badge-master").classList.add("unlocked");
+    }
+}
+
+const CAMPAIGNS = {
+    revolution: {
+        heroName: "WASHINGTON",
+        collectLabel: "STARS",
+        collectIcon: "⭐",
+        powerName: "FLINTLOCK",
+        heroColor: "#1d3557",
+        hatColor: "#0f1e29",
+        trimColor: "#e63946",
+        stages: [
+            {
+                world: "1-1",
+                title: "Lexington & Concord (April 1775)",
+                sky: "#6ba4ff",
+                groundColor: "#386641",
+                dirtColor: "#6f4e37",
+                bossName: "Major John Pitcairn",
+                bossColor: "#c1121f",
+                bossHp: 6,
+                fact: "At dawn on April 19, 1775, colonial minutemen faced Major Pitcairn's British regulars at Lexington Green, igniting the Revolutionary War."
+            },
+            {
+                world: "1-2",
+                title: "Crossing the Frozen Delaware (Dec 25, 1776)",
+                sky: "#2b4162",
+                groundColor: "#caf0f8",
+                dirtColor: "#4a6fa5",
+                bossName: "Colonel Johann Rall",
+                bossColor: "#1b4332",
+                bossHp: 8,
+                fact: "As chronicled in 1776, Washington ferried 2,400 soldiers through sleet and floating river ice on Christmas night to defeat Colonel Rall's Hessians at Trenton."
+            },
+            {
+                world: "1-3",
+                title: "Siege of Yorktown (October 1781)",
+                sky: "#e07a5f",
+                groundColor: "#588157",
+                dirtColor: "#5c4033",
+                bossName: "Gen. Lord Cornwallis",
+                bossColor: "#9b2226",
+                bossHp: 10,
+                fact: "Trapped by Washington's Continental Army and the French fleet at Yorktown, General Cornwallis surrendered on October 19, 1781, securing American independence."
+            }
+        ]
+    },
+    exodus: {
+        heroName: "MOSES",
+        collectLabel: "MANNA",
+        collectIcon: "✦",
+        powerName: "STAFF BLAST",
+        heroColor: "#7f4f24",
+        hatColor: "#e9c46a",
+        trimColor: "#f4a261",
+        stages: [
+            {
+                world: "2-1",
+                title: "Escape from Egypt",
+                sky: "#f4a261",
+                groundColor: "#e9c46a",
+                dirtColor: "#bc6c25",
+                bossName: "Chief Taskmaster",
+                bossColor: "#6a040f",
+                bossHp: 6,
+                fact: "After the tenth plague and the Passover night, Pharaoh finally ordered Moses and the Israelites to depart Egypt after generations of forced labor."
+            },
+            {
+                world: "2-2",
+                title: "Parting of the Red Sea",
+                sky: "#0077b6",
+                groundColor: "#e09f3e",
+                dirtColor: "#9e2a2b",
+                bossName: "Captain of Pharaoh's Chariots",
+                bossColor: "#d00000",
+                bossHp: 8,
+                fact: "Cornered at the Red Sea, Moses stretched his staff over the waters, opening a dry path between walls of water while Pharaoh's pursuing chariots were swept away."
+            },
+            {
+                world: "2-3",
+                title: "Ascent of Mount Sinai",
+                sky: "#3d405b",
+                groundColor: "#8d99ae",
+                dirtColor: "#4a4e69",
+                bossName: "Desert Colossus",
+                bossColor: "#e85d04",
+                bossHp: 10,
+                fact: "At Mount Sinai, Moses received the Ten Commandments and the laws that transformed a newly freed people into a covenant community."
+            }
+        ]
+    }
+};
+
+const canvas = document.getElementById("platformer-canvas");
+const ctx = canvas.getContext("2d");
+
+let gameState = {
+    active: false,
+    campaignKey: "revolution",
+    stageIndex: 0,
+    score: 0,
+    coins: 0,
+    lives: 4,
+    powered: false,
+    cameraX: 0,
+    levelLength: 3200,
+    player: null,
+    platforms: [],
+    crates: [],
+    collectibles: [],
+    enemies: [],
+    projectiles: [],
+    boss: null,
+    stageCleared: false,
+    gameOver: false
+};
+
+const keys = { left: false, right: false, jump: false };
+
+function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width || 800;
+    canvas.height = rect.height || 400;
+}
+window.addEventListener("resize", resizeCanvas);
+
+function startCampaign(key) {
+    gameState.campaignKey = key;
+    gameState.stageIndex = 0;
+    gameState.score = 0;
+    gameState.coins = 0;
+    gameState.lives = 4;
+    gameState.powered = false;
+
+    document.getElementById("screen-select").classList.add("hidden");
+    document.getElementById("screen-victory").classList.add("hidden");
+    document.getElementById("screen-play").classList.remove("hidden");
+
+    resizeCanvas();
+    loadStage(0);
+}
+
+function returnToMenu() {
+    gameState.active = false;
+    document.getElementById("screen-play").classList.add("hidden");
+    document.getElementById("screen-victory").classList.add("hidden");
+    document.getElementById("screen-select").classList.remove("hidden");
+}
+
+function loadStage(idx) {
+    gameState.stageIndex = idx;
+    gameState.stageCleared = false;
+    gameState.gameOver = false;
+    gameState.cameraX = 0;
+    gameState.projectiles = [];
+    document.getElementById("stage-banner").classList.add("hidden");
+
+    const camp = CAMPAIGNS[gameState.campaignKey];
+    const stage = camp.stages[idx];
+    const groundY = canvas.height - 54;
+
+    gameState.player = {
+        x: 70,
+        y: groundY - 46,
+        w: 30,
+        h: 46,
+        vx: 0,
+        vy: 0,
+        onGround: false,
+        facing: 1,
+        invuln: 0
+    };
+
+    // Build ground segments with pits
+    gameState.platforms = [
+        { x: 0, y: groundY, w: 680, h: 54, type: "ground" },
+        { x: 770, y: groundY, w: 650, h: 54, type: "ground" },
+        { x: 1510, y: groundY, w: 680, h: 54, type: "ground" },
+        { x: 2270, y: groundY, w: 980, h: 54, type: "ground" },
+        // Elevated platforms
+        { x: 240, y: groundY - 95, w: 130, h: 20, type: "ledge" },
+        { x: 460, y: groundY - 155, w: 140, h: 20, type: "ledge" },
+        { x: 880, y: groundY - 105, w: 150, h: 20, type: "ledge" },
+        { x: 1120, y: groundY - 165, w: 140, h: 20, type: "ledge" },
+        { x: 1620, y: groundY - 100, w: 160, h: 20, type: "ledge" },
+        { x: 1890, y: groundY - 155, w: 150, h: 20, type: "ledge" },
+        { x: 2400, y: groundY - 110, w: 140, h: 20, type: "ledge" }
+    ];
+
+    // Bumpable power-up crates
+    gameState.crates = [
+        { x: 300, y: groundY - 185, w: 32, h: 32, opened: false },
+        { x: 1170, y: groundY - 255, w: 32, h: 32, opened: false },
+        { x: 1950, y: groundY - 245, w: 32, h: 32, opened: false }
+    ];
+
+    // Collectibles
+    gameState.collectibles = [];
+    const starPositions = [260, 300, 340, 490, 530, 910, 950, 1150, 1650, 1690, 1920, 2430, 2470];
+    starPositions.forEach((sx, i) => {
+        gameState.collectibles.push({
+            x: sx,
+            y: groundY - (i % 2 === 0 ? 135 : 195),
+            r: 10,
+            collected: false
+        });
+    });
+
+    // Patrolling Enemies
+    const speedBoost = 1 + idx * 0.25;
+    gameState.enemies = [
+        { x: 420, y: groundY - 38, w: 32, h: 38, minX: 340, maxX: 630, vx: 1.4 * speedBoost, alive: true },
+        { x: 960, y: groundY - 38, w: 32, h: 38, minX: 810, maxX: 1360, vx: -1.6 * speedBoost, alive: true },
+        { x: 1240, y: groundY - 38, w: 32, h: 38, minX: 900, maxX: 1380, vx: 1.8 * speedBoost, alive: true },
+        { x: 1740, y: groundY - 38, w: 32, h: 38, minX: 1540, maxX: 2120, vx: -1.7 * speedBoost, alive: true },
+        { x: 2020, y: groundY - 38, w: 32, h: 38, minX: 1600, maxX: 2140, vx: 1.9 * speedBoost, alive: true }
+    ];
+
+    // End-of-stage Boss
+    gameState.boss = {
+        name: stage.bossName,
+        x: 2880,
+        y: groundY - 68,
+        w: 48,
+        h: 68,
+        minX: 2560,
+        maxX: 3060,
+        vx: -2.1 * speedBoost,
+        hp: stage.bossHp,
+        maxHp: stage.bossHp,
+        color: stage.bossColor,
+        shootTimer: 90,
+        alive: true
+    };
+
+    updateHud();
+    if (!gameState.active) {
+        gameState.active = true;
+        requestAnimationFrame(gameLoop);
+    }
+}
+
+function updateHud() {
+    const camp = CAMPAIGNS[gameState.campaignKey];
+    const stage = camp.stages[gameState.stageIndex];
+    document.getElementById("hud-hero-name").textContent = camp.heroName;
+    document.getElementById("hud-score").textContent = String(gameState.score).padStart(6, "0");
+    document.getElementById("hud-collect-label").textContent = camp.collectLabel;
+    document.getElementById("hud-coins").textContent = `${camp.collectIcon} x${String(gameState.coins).padStart(2, "0")}`;
+    document.getElementById("hud-world").textContent = stage.world;
+    document.getElementById("hud-power").textContent = gameState.powered ? camp.powerName : "STANDARD";
+    document.getElementById("hud-lives").textContent = `❤️ x${gameState.lives}`;
+}
+
+function fireWeapon() {
+    if (!gameState.active || gameState.stageCleared || gameState.gameOver || !gameState.powered) return;
+    const p = gameState.player;
+    gameState.projectiles.push({
+        x: p.facing === 1 ? p.x + p.w : p.x - 10,
+        y: p.y + 18,
+        w: 12,
+        h: 6,
+        vx: 8 * p.facing,
+        fromPlayer: true
+    });
+    playTone(620, "square", 0.08);
+}
+
+function hurtPlayer() {
+    const p = gameState.player;
+    if (p.invuln > 0) return;
+
+    if (gameState.powered) {
+        gameState.powered = false;
+        p.invuln = 75;
+        playTone(220, "sawtooth", 0.25);
+        updateHud();
+        return;
+    }
+
+    gameState.lives--;
+    p.invuln = 90;
+    playTone(150, "sawtooth", 0.35);
+    updateHud();
+
+    if (gameState.lives <= 0) {
+        gameState.gameOver = true;
+        showBanner(
+            "Out of Resolve!",
+            "Your campaign stalled, but history rewards perseverance. Click below to retry this stage.",
+            "Retry Stage ↻"
+        );
+    }
+}
+
+function showBanner(title, text, btnLabel) {
+    const banner = document.getElementById("stage-banner");
+    document.getElementById("banner-title").textContent = title;
+    document.getElementById("banner-text").textContent = text;
+    document.getElementById("banner-btn").textContent = btnLabel;
+    banner.classList.remove("hidden");
+}
+
+function handleBannerAction() {
+    if (gameState.gameOver) {
+        gameState.lives = 4;
+        gameState.powered = false;
+        loadStage(gameState.stageIndex);
+        return;
+    }
+
+    const camp = CAMPAIGNS[gameState.campaignKey];
+    if (gameState.stageIndex + 1 < camp.stages.length) {
+        loadStage(gameState.stageIndex + 1);
+    } else {
+        badgesUnlocked[gameState.campaignKey] = true;
+        updateBadges();
+        gameState.active = false;
+        document.getElementById("screen-play").classList.add("hidden");
+        document.getElementById("screen-victory").classList.remove("hidden");
+
+        const isRev = gameState.campaignKey === "revolution";
+        document.getElementById("victory-emblem").textContent = isRev ? "🎖️" : "📜";
+        document.getElementById("victory-title").textContent = isRev
+            ? "Liberty Champion — American Independence Won!"
+            : "Exodus Champion — Freedom Beyond the Wilderness!";
+        document.getElementById("victory-desc").textContent =
+            `Final Score: ${gameState.score} | Collectibles: ${gameState.coins}. ` +
+            (isRev
+                ? "From Lexington Green to the icy Delaware River of 1776 and the victory at Yorktown, you led the Continental Army to independence!"
+                : "From bondage in Egypt through the parted waters of the Red Sea to Mount Sinai, you guided the Israelites on the road to freedom!");
+    }
+}
+
+function rectsOverlap(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function updateGame() {
+    if (!gameState.active || gameState.stageCleared || gameState.gameOver) return;
+
+    const p = gameState.player;
+    if (p.invuln > 0) p.invuln--;
+
+    // Horizontal movement
+    if (keys.left) {
+        p.vx = -4.3;
+        p.facing = -1;
+    } else if (keys.right) {
+        p.vx = 4.3;
+        p.facing = 1;
+    } else {
+        p.vx *= 0.78;
+        if (Math.abs(p.vx) < 0.2) p.vx = 0;
+    }
+
+    // Jump
+    if (keys.jump && p.onGround) {
+        p.vy = -12.2;
+        p.onGround = false;
+        playTone(440, "sine", 0.12);
+    }
+
+    // Gravity
+    p.vy += 0.56;
+    if (p.vy > 13) p.vy = 13;
+
+    // Move X & collide
+    p.x += p.vx;
+    if (p.x < 0) p.x = 0;
+    if (p.x > gameState.levelLength - p.w) p.x = gameState.levelLength - p.w;
+
+    for (const plat of gameState.platforms) {
+        if (rectsOverlap(p, plat)) {
+            if (p.vx > 0) p.x = plat.x - p.w;
+            else if (p.vx < 0) p.x = plat.x + plat.w;
+        }
+    }
+
+    // Move Y & collide
+    p.y += p.vy;
+    p.onGround = false;
+
+    for (const plat of gameState.platforms) {
+        if (rectsOverlap(p, plat)) {
+            if (p.vy > 0) {
+                p.y = plat.y - p.h;
+                p.vy = 0;
+                p.onGround = true;
+            } else if (p.vy < 0) {
+                p.y = plat.y + plat.h;
+                p.vy = 0;
+            }
+        }
+    }
+
+    // Bumpable crates
+    for (const crate of gameState.crates) {
+        if (rectsOverlap(p, crate)) {
+            if (p.vy < 0 && p.y > crate.y) {
+                p.y = crate.y + crate.h;
+                p.vy = 1;
+                if (!crate.opened) {
+                    crate.opened = true;
+                    gameState.powered = true;
+                    gameState.score += 250;
+                    playTone(780, "triangle", 0.25);
+                    updateHud();
+                }
+            } else if (p.vy > 0 && p.y + p.h - p.vy <= crate.y + 4) {
+                p.y = crate.y - p.h;
+                p.vy = 0;
+                p.onGround = true;
+            }
+        }
+    }
+
+    // Pit fall check
+    if (p.y > canvas.height + 30) {
+        gameState.powered = false;
+        hurtPlayer();
+        if (!gameState.gameOver) {
+            p.x = Math.max(60, p.x - 160);
+            p.y = 80;
+            p.vy = 0;
+        }
+    }
+
+    // Collectibles
+    for (const c of gameState.collectibles) {
+        if (!c.collected && rectsOverlap(p, { x: c.x - c.r, y: c.y - c.r, w: c.r * 2, h: c.r * 2 })) {
+            c.collected = true;
+            gameState.coins++;
+            gameState.score += 100;
+            playTone(880, "sine", 0.09);
+            updateHud();
+        }
+    }
+
+    // Enemies
+    for (const e of gameState.enemies) {
+        if (!e.alive) continue;
+        e.x += e.vx;
+        if (e.x <= e.minX || e.x + e.w >= e.maxX) e.vx *= -1;
+
+        if (rectsOverlap(p, e)) {
+            if (p.vy > 0 && p.y + p.h - p.vy <= e.y + 14) {
+                e.alive = false;
+                p.vy = -9;
+                gameState.score += 200;
+                playTone(520, "square", 0.12);
+                updateHud();
+            } else {
+                hurtPlayer();
+            }
+        }
+    }
+
+    // Boss logic
+    const boss = gameState.boss;
+    if (boss && boss.alive) {
+        boss.x += boss.vx;
+        if (boss.x <= boss.minX || boss.x + boss.w >= boss.maxX) boss.vx *= -1;
+
+        // Boss ranged attack when player is near
+        if (Math.abs(p.x - boss.x) < 520) {
+            boss.shootTimer--;
+            if (boss.shootTimer <= 0) {
+                boss.shootTimer = 95;
+                const dir = p.x < boss.x ? -1 : 1;
+                gameState.projectiles.push({
+                    x: boss.x + boss.w / 2,
+                    y: boss.y + 28,
+                    w: 14,
+                    h: 8,
+                    vx: 4.8 * dir,
+                    fromPlayer: false
+                });
+            }
+        }
+
+        if (rectsOverlap(p, boss)) {
+            if (p.vy > 0 && p.y + p.h - p.vy <= boss.y + 18) {
+                boss.hp--;
+                p.vy = -10.5;
+                gameState.score += 300;
+                playTone(340, "square", 0.15);
+                checkBossDefeated();
+                updateHud();
+            } else {
+                hurtPlayer();
+            }
+        }
+    }
+
+    // Projectiles
+    for (let i = gameState.projectiles.length - 1; i >= 0; i--) {
+        const proj = gameState.projectiles[i];
+        proj.x += proj.vx;
+
+        if (proj.x < gameState.cameraX - 50 || proj.x > gameState.cameraX + canvas.width + 50) {
+            gameState.projectiles.splice(i, 1);
+            continue;
+        }
+
+        if (proj.fromPlayer) {
+            let hit = false;
+            for (const e of gameState.enemies) {
+                if (e.alive && rectsOverlap(proj, e)) {
+                    e.alive = false;
+                    hit = true;
+                    gameState.score += 200;
+                    playTone(500, "square", 0.1);
+                    updateHud();
+                    break;
+                }
+            }
+            if (!hit && boss && boss.alive && rectsOverlap(proj, boss)) {
+                boss.hp--;
+                hit = true;
+                gameState.score += 250;
+                playTone(360, "square", 0.12);
+                checkBossDefeated();
+                updateHud();
+            }
+            if (hit) gameState.projectiles.splice(i, 1);
+        } else {
+            if (rectsOverlap(proj, p)) {
+                gameState.projectiles.splice(i, 1);
+                hurtPlayer();
+            }
+        }
+    }
+
+    // Camera follow
+    gameState.cameraX = Math.max(0, Math.min(gameState.levelLength - canvas.width, p.x - canvas.width * 0.35));
+}
+
+function checkBossDefeated() {
+    const boss = gameState.boss;
+    if (boss.hp <= 0) {
+        boss.alive = false;
+        gameState.stageCleared = true;
+        gameState.score += 1000;
+        playTone(660, "triangle", 0.4);
+        const camp = CAMPAIGNS[gameState.campaignKey];
+        const stage = camp.stages[gameState.stageIndex];
+        const isLast = gameState.stageIndex + 1 >= camp.stages.length;
+        showBanner(
+            `Stage ${stage.world} Cleared: ${stage.title}!`,
+            `${boss.name} defeated! Historical Note: ${stage.fact}`,
+            isLast ? "Claim Campaign Victory 🏆" : "Advance to Next Stage →"
+        );
+    }
+}
+
+function drawGame() {
+    const camp = CAMPAIGNS[gameState.campaignKey];
+    const stage = camp.stages[gameState.stageIndex];
+    const cam = gameState.cameraX;
+
+    // Sky
+    ctx.fillStyle = stage.sky;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Distant hills/pyramids
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    for (let i = 0; i < 8; i++) {
+        const hx = i * 480 - (cam * 0.3) % 480;
+        ctx.beginPath();
+        ctx.moveTo(hx, canvas.height - 54);
+        ctx.lineTo(hx + 160, canvas.height - 190);
+        ctx.lineTo(hx + 320, canvas.height - 54);
+        ctx.fill();
+    }
+
+    ctx.save();
+    ctx.translate(-cam, 0);
+
+    // Platforms
+    for (const plat of gameState.platforms) {
+        ctx.fillStyle = stage.dirtColor;
+        ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+        ctx.fillStyle = stage.groundColor;
+        ctx.fillRect(plat.x, plat.y, plat.w, 10);
+    }
+
+    // Crates
+    for (const crate of gameState.crates) {
+        ctx.fillStyle = crate.opened ? "#8d99ae" : "#e9c46a";
+        ctx.fillRect(crate.x, crate.y, crate.w, crate.h);
+        ctx.strokeStyle = "#172b3a";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(crate.x, crate.y, crate.w, crate.h);
+        ctx.fillStyle = "#172b3a";
+        ctx.font = "bold 18px Georgia";
+        ctx.fillText(crate.opened ? "✓" : "★", crate.x + 8, crate.y + 23);
+    }
+
+    // Collectibles
+    for (const c of gameState.collectibles) {
+        if (c.collected) continue;
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#9b2226";
+        ctx.stroke();
+    }
+
+    // Enemies
+    for (const e of gameState.enemies) {
+        if (!e.alive) continue;
+        ctx.fillStyle = gameState.campaignKey === "revolution" ? "#c1121f" : "#6a040f";
+        ctx.fillRect(e.x, e.y, e.w, e.h);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(e.x + 6, e.y + 8, 6, 6);
+        ctx.fillRect(e.x + 18, e.y + 8, 6, 6);
+    }
+
+    // Boss
+    const boss = gameState.boss;
+    if (boss && boss.alive) {
+        ctx.fillStyle = boss.color;
+        ctx.fillRect(boss.x, boss.y, boss.w, boss.h);
+        ctx.fillStyle = "#ffd166";
+        ctx.fillRect(boss.x + 8, boss.y - 8, boss.w - 16, 10);
+
+        // Boss HP Bar
+        const barW = 70;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(boss.x - 11, boss.y - 24, barW, 8);
+        ctx.fillStyle = "#ef476f";
+        ctx.fillRect(boss.x - 11, boss.y - 24, barW * (boss.hp / boss.maxHp), 8);
+
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 12px Courier New";
+        ctx.fillText(boss.name, boss.x - 25, boss.y - 30);
+    }
+
+    // Projectiles
+    for (const proj of gameState.projectiles) {
+        ctx.fillStyle = proj.fromPlayer ? "#ffd166" : "#ff4d6d";
+        ctx.fillRect(proj.x, proj.y, proj.w, proj.h);
+    }
+
+    // Player
+    const p = gameState.player;
+    if (p.invuln % 6 < 4) {
+        ctx.fillStyle = camp.heroColor;
+        ctx.fillRect(p.x, p.y + 12, p.w, p.h - 12);
+        // Head & Hat/Headdress
+        ctx.fillStyle = "#f4cbb2";
+        ctx.fillRect(p.x + 5, p.y + 4, p.w - 10, 12);
+        ctx.fillStyle = camp.hatColor;
+        ctx.fillRect(p.x + 2, p.y, p.w - 4, 6);
+        if (gameState.powered) {
+            ctx.strokeStyle = "#ffd166";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(p.x - 2, p.y - 2, p.w + 4, p.h + 4);
+        }
+    }
+
+    ctx.restore();
+}
+
+function gameLoop() {
+    updateGame();
+    drawGame();
+    if (gameState.active) requestAnimationFrame(gameLoop);
+}
+
+// Keyboard Controls
+window.addEventListener("keydown", (e) => {
+    if (["ArrowLeft", "KeyA"].includes(e.code)) keys.left = true;
+    if (["ArrowRight", "KeyD"].includes(e.code)) keys.right = true;
+    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) {
+        if (gameState.active) e.preventDefault();
+        keys.jump = true;
+    }
+    if (["KeyF", "KeyZ", "ShiftLeft", "ShiftRight"].includes(e.code)) fireWeapon();
+    if (e.code === "KeyR" && gameState.active) loadStage(gameState.stageIndex);
+});
+
+window.addEventListener("keyup", (e) => {
+    if (["ArrowLeft", "KeyA"].includes(e.code)) keys.left = false;
+    if (["ArrowRight", "KeyD"].includes(e.code)) keys.right = false;
+    if (["Space", "ArrowUp", "KeyW"].includes(e.code)) keys.jump = false;
+});
+
+// Touch / Button Controls
+function bindTouchBtn(id, onDown, onUp) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("mousedown", onDown);
+    el.addEventListener("mouseup", onUp);
+    el.addEventListener("mouseleave", onUp);
+    el.addEventListener("touchstart", (e) => { e.preventDefault(); onDown(); });
+    el.addEventListener("touchend", (e) => { e.preventDefault(); onUp(); });
+}
+
+bindTouchBtn("btn-left", () => { keys.left = true; }, () => { keys.left = false; });
+bindTouchBtn("btn-right", () => { keys.right = true; }, () => { keys.right = false; });
+bindTouchBtn("btn-jump", () => { keys.jump = true; }, () => { keys.jump = false; });
+bindTouchBtn("btn-fire", () => { fireWeapon(); }, () => {});
+</script>
+
+</body>
+</html>
