@@ -210,7 +210,7 @@ footer{background:#172b3a;color:#fff;text-align:center;padding:35px 20px}footer 
 
 <section id="game">
     <h2>Two Roads Mission RPG: Open-World Historical Adventure</h2>
-    <p>Inspired by <em>Mission US</em>, step into two big open worlds. Walk the map, <strong>enter houses</strong>, open chests, take <strong>nine missions per campaign</strong>, and fight real-time battles and bosses as you follow the history from this site. The game opens full screen, and the Menu button brings you back here.</p>
+    <p>Inspired by <em>Mission US</em>, step into two big open worlds. Walk the map, <strong>enter houses</strong>, open chests, take <strong>nine missions per campaign</strong>, and fight real-time battles and bosses, with animated story cutscenes and long conversations between the action, as you follow the history from this site. The game opens full screen, and the Menu button brings you back here.</p>
     <div class="mode-grid">
         <div class="mode-card"><div>
             <div class="mode-icon">🇺🇸</div><h4>Campaign 1: George Washington &amp; <em>1776</em></h4>
@@ -524,6 +524,137 @@ document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k;b.addEventListe
 
 function leave(){run=0;pz=0;$('dlg').style.display='none';$('menu').style.display='none';$('gw').style.display='none';document.body.style.overflow='';const s=document.getElementById('game');s&&s.scrollIntoView()}
 
+</script>
+<script>
+/* ===== STORY LAYER: cutscenes, long dialogue, boss intros ===== */
+let cn=null,bt=0,bn='',lastSay=0;
+const _say=say;say=function(a,b,c,d){lastSay=performance.now();_say(a,b,c,d)};
+const _cd=closeDlg;closeDlg=function(){if(performance.now()-lastSay<300)return;_cd()};
+const rnd=i=>hr(i,7.3),CR=['#6a4c93','#8a6a4a','#2a6f7a'];
+function story(q,sn,cap,bs,cb){cn=sn?{s:sn,cap,t0:performance.now()}:null;let i=0;
+const nx=()=>{if(i>=bs.length){cn=null;cb&&cb();return}const b=bs[i++],k=b[0];
+const w=k===''&&q?[q.n,q.ic]:k==='H'?[C.hero,C.id=='rev'?'🎖️':'🪄']:(k==='N'||k==='')?['Narrator','📜']:[k,'🗣️'];say(w[0],w[1],b[1],nx)};nx()}
+function talk(j){const q=Q[j];
+if(j<qi)return say(q.n,q.ic,'Good fortune on the road ahead, friend.');
+if(j>qi)return say(q.n,q.ic,'Not yet. First seek <b>'+Q[qi].n+'</b>.');
+if(!q.st){q.st=1;q.kc=0;const go=()=>{if(q.sp)spawn(...q.sp);if(q.b){bt=170;bn=q.sp[5];sh=18}
+say(q.n,q.ic,q.i+'<br><br><b style="color:#e0b45c">Mission:</b> '+prog(q))};return q.pr?story(q,q.ps,q.pc,q.pr,go):go()}
+if(done(q)){const fin=()=>{score+=300;P.hp=Math.min(100,P.hp+40);if(q.o=='river'){rv=1;spk(1200,1250,70,'#9fe8ff')}if(q.o=='gate')gt=1;qi++;
+say('Mission complete','✅','<b style="color:#5fbf8f">+300 points, +40 health.</b> '+(Q[qi]?'Next: <b>'+Q[qi].n+'</b>.':''),()=>{if(qi>=Q.length)win()})};
+return q.ep?story(q,q.es,q.ec,q.ep,fin):fin()}
+say(q.n,q.ic,'Not finished yet. '+prog(q))}
+/* --- scene helpers --- */
+function sky(a,b){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,W,H)}
+function stars(t,n){g.fillStyle='#fff';for(let i=0;i<(n||90);i++){g.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.5+i));g.fillRect(rnd(i)*W,rnd(i+99)*H*.55,2,2)}g.globalAlpha=1}
+function moon(x,y,r){g.fillStyle='rgba(244,241,222,.1)';g.beginPath();g.arc(x,y,r*2.4,0,7);g.fill();g.fillStyle='#f4f1de';g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function snw(t){g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<130;i++){const s=1+rnd(i+5)*2;g.fillRect(((rnd(i)*W-t*40*s)%W+W)%W,(rnd(i+3)*H+t*60*s)%H,s,s)}}
+function sil(x,y,s,c,hat){g.fillStyle=c;g.beginPath();g.ellipse(x,y-14*s,6*s,14*s,0,0,7);g.fill();g.beginPath();g.arc(x,y-32*s,5*s,0,7);g.fill();if(hat)g.fillRect(x-9*s,y-38*s,18*s,4*s)}
+function fire(x,y,t,s){s=s||1;g.fillStyle='rgba(255,140,40,.22)';g.beginPath();g.arc(x,y-8*s,36*s,0,7);g.fill();['#e63946','#ff9f1c','#ffd166'].forEach((c,i)=>{g.fillStyle=c;const h=(18-i*5)*s+Math.sin(t*9+i+x)*4*s;g.beginPath();g.moveTo(x-(10-i*3)*s,y);g.quadraticCurveTo(x,y-h*1.7,x+(10-i*3)*s,y);g.fill()})}
+function hill(c,y,a,f,ph){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20)g.lineTo(x,y+Math.sin(x*f+ph)*a);g.lineTo(W,H);g.fill()}
+function bld(x,y,w,h,c,rc){g.fillStyle=c;g.fillRect(x,y-h,w,h);g.fillStyle=rc;g.beginPath();g.moveTo(x-6,y-h);g.lineTo(x+w/2,y-h-w*.35);g.lineTo(x+w+6,y-h);g.fill()}
+const SC={
+camp(t){sky('#0b1830','#26496e');stars(t);moon(W*.82,H*.18,32);hill('#16283c',H*.62,22,.004,1);hill('#e3edf2',H*.72,10,.006,2);
+for(let i=0;i<4;i++){const x=W*(.14+.2*i);g.fillStyle='#d9d2bf';g.beginPath();g.moveTo(x,H*.62);g.lineTo(x+60,H*.76);g.lineTo(x-60,H*.76);g.fill();fire(x+W*.08,H*.8,t,1.1);sil(x+W*.08-30,H*.8,1.5,'#0b1118',1);sil(x+W*.08+34,H*.81,1.4,'#0b1118',1)}
+const wx=W*.84,wy=H*.74;sil(wx,wy,2.8,'#070b10',1);g.fillStyle='#070b10';g.beginPath();g.moveTo(wx-12,wy-80);g.lineTo(wx-40,wy);g.lineTo(wx+40,wy);g.lineTo(wx+12,wy-80);g.fill();snw(t)},
+cross(t){sky('#0a1426','#1d3a5e');stars(t,60);moon(W*.2,H*.16,30);hill('#0c1522',H*.46,16,.005,3);
+const rq=g.createLinearGradient(0,H*.5,0,H);rq.addColorStop(0,'#0f2b4a');rq.addColorStop(1,'#1f4f7e');g.fillStyle=rq;g.fillRect(0,H*.5,W,H*.5);
+g.fillStyle='rgba(220,240,255,.8)';for(let i=0;i<16;i++){const x=((rnd(i)*W+t*18*(.4+rnd(i+1)))%(W+160))-80,y=H*.53+rnd(i+2)*H*.44;g.beginPath();g.ellipse(x,y,36+rnd(i+4)*50,8+rnd(i+6)*8,.1,0,7);g.fill()}
+for(let i=0;i<3;i++){const x=((t*38+i*W*.36)%(W+300))-150,y=H*.66+i*H*.1+Math.sin(t*2+i)*4;g.fillStyle='#34261a';g.beginPath();g.moveTo(x-110,y);g.lineTo(x+110,y);g.lineTo(x+80,y+22);g.lineTo(x-80,y+22);g.fill();for(let k=0;k<5;k++)sil(x-70+k*32,y,1.2,'#0a0f18',1);g.fillStyle='#222';g.fillRect(x+60,y-14,40,10)}snw(t)},
+trenton(t){sky('#2c2b5a','#ffa05a');g.fillStyle='#ffd27a';g.beginPath();g.arc(W*.7,H*.6-Math.min(t*5,40),44,0,7);g.fill();hill('#1a1b2e',H*.58,10,.01,0);
+for(let i=0;i<9;i++)bld(W*(.4+.07*i),H*.64,W*.05,28+rnd(i)*30,'#241f33','#15121f');g.fillStyle='#241f33';g.fillRect(W*.55,H*.64-130,16,130);hill('#2c3a30',H*.74,6,.01,1);
+for(let i=0;i<14;i++){const x=((t*24+i*52)%(W*.55))-20,y=H*.8+(i%3)*18;sil(x,y,1.5,'#0a1522',1);g.fillStyle='#aab';g.fillRect(x+7,y-62,2,34)}
+if(Math.sin(t*2.2)>.8){g.fillStyle='rgba(255,230,150,.9)';g.beginPath();g.arc(W*.1,H*.76,24,0,7);g.fill()}
+g.fillStyle='rgba(200,200,210,.25)';for(let i=0;i<6;i++){g.beginPath();g.ellipse(W*.12+((t*30+i*60)%240),H*.72-((t*12+i*20)%90),30+i*4,18,0,0,7);g.fill()}snw(t*1.5)},
+night(t){sky('#080c1a','#1b2745');stars(t);moon(W*.15,H*.15,22);hill('#10192b',H*.6,18,.005,4);g.fillStyle='#0a0f1a';g.fillRect(0,H*.72,W,H);g.fillStyle='rgba(220,60,50,.18)';g.beginPath();g.arc(W*.92,H*.7,W*.2,0,7);g.fill();
+for(let i=0;i<9;i++)fire(W*(.06+.105*i),H*.76+(i%2)*H*.06,t,.9);
+for(let i=0;i<10;i++){const x=W-((t*36+i*64)%(W*.9)),y=H*.62+(i%2)*8;sil(x,y,1,'#02040a',1)}snw(t*.5)},
+princeton(t){sky('#7b8fb8','#f5c985');g.fillStyle='#fff3c4';g.beginPath();g.arc(W*.5,H*.5,50,0,7);g.fill();hill('#6c7f55',H*.66,8,.01,2);
+for(let i=0;i<7;i++){const x=W*(.1+.13*i),y=H*.66+(i%2)*10;g.fillStyle='#4a3626';g.fillRect(x-4,y-40,8,40);g.fillStyle='#3d5a34';g.beginPath();g.ellipse(x,y-58,40,32,0,0,7);g.fill()}
+hill('#7d9060',H*.76,5,.012,5);
+for(let i=0;i<9;i++){const o=Math.sin(t*2+i)*6,y=H*.84+(i%3)*14;sil(W*.3-i*18+o,y,1.6,'#1f3a6b',1);sil(W*.7+i*18-o,y,1.6,'#a31621',1)}
+g.fillStyle='rgba(220,220,225,.35)';for(let i=0;i<7;i++){g.beginPath();g.ellipse(W*.5+Math.sin(t+i)*90,H*.78-((t*14+i*30)%110),44,24,0,0,7);g.fill()}
+const hx=W*.5,hy=H*.88;g.fillStyle='#5a3a22';g.beginPath();g.ellipse(hx,hy-34,46,22,0,0,7);g.fill();g.fillRect(hx-40,hy-30,6,34);g.fillRect(hx+32,hy-30,6,34);g.beginPath();g.moveTo(hx+30,hy-44);g.lineTo(hx+60,hy-72);g.lineTo(hx+68,hy-60);g.lineTo(hx+40,hy-30);g.fill();
+sil(hx,hy-52,2,'#14213d',1);g.strokeStyle='#dfe6ea';g.lineWidth=4;g.beginPath();g.moveTo(hx+6,hy-110);g.lineTo(hx+34+Math.sin(t*3)*6,hy-170);g.stroke()},
+passover(t){sky('#050a1f','#241a4d');stars(t,120);moon(W*.82,H*.16,26);const pg=g.createLinearGradient(0,0,0,H*.75);pg.addColorStop(0,'rgba(255,150,40,0)');pg.addColorStop(1,'rgba(255,150,40,.45)');g.fillStyle=pg;g.fillRect(W*.9-18,0,36,H*.75);
+hill('#1a1330',H*.64,14,.006,1);g.fillStyle='#2a2036';g.fillRect(0,H*.74,W,H);
+for(let i=0;i<5;i++){const x=W*(.05+.17*i),w=W*.13,y=H*.76;bld(x,y,w,H*.16,'#7a5a3a','#5a3f26');g.fillStyle='#ffb347';g.fillRect(x+w*.4,y-H*.1,w*.2,H*.1);g.fillStyle='#b3202a';g.fillRect(x+w*.4-5,y-H*.1,5,H*.1);g.fillRect(x+w*.6,y-H*.1,5,H*.1);g.fillRect(x+w*.4-5,y-H*.1-6,w*.2+10,6)}
+for(let i=0;i<9;i++){const x=(t*22+i*W*.13)%W,y=H*.86+(i%3)*12;sil(x,y,1.6,i%2?'#8a6a4a':'#6a4c93');g.fillStyle='#d9c9a0';g.fillRect(x+4,y-36,12,10)}},
+sea(t){sky('#0c1a30','#3d5e80');const pc=g.createLinearGradient(0,0,0,H*.7);pc.addColorStop(0,'rgba(255,170,60,.9)');pc.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=pc;g.fillRect(W*.5-26,0,52,H*.7);
+g.fillStyle='rgba(30,30,40,.5)';for(let i=0;i<8;i++){g.beginPath();g.ellipse(W*.5+Math.sin(t*.4+i)*W*.2,H*.1+i*6,90,22,0,0,7);g.fill()}
+g.fillStyle='#caa86a';g.fillRect(0,H*.72,W,H);g.fillStyle='rgba(0,0,0,.12)';for(let i=0;i<30;i++)g.fillRect(rnd(i)*W,H*.74+rnd(i+1)*H*.24,60,3);
+[0,1].forEach(s=>{const x0=s?W*.74:0,x1=s?W:W*.26,ex=s?x0:x1,gr=g.createLinearGradient(x0,0,x1,0);gr.addColorStop(s?1:0,'#04364a');gr.addColorStop(s?0:1,'#1286a8');g.fillStyle=gr;g.beginPath();g.moveTo(ex,H*.05);for(let y=H*.05;y<=H*.72;y+=16)g.lineTo(ex+Math.sin(y*.05+t*2)*10,y);g.lineTo(ex,H*.72);g.lineTo(s?W:0,H*.72);g.lineTo(s?W:0,H*.05);g.fill();
+g.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++)g.fillRect(x0+rnd(i+s*20)*(x1-x0),H*.1+((t*40+i*60)%(H*.6)),3,12)});
+for(let i=0;i<14;i++){const x=((t*45+i*W*.07)%(W+80))-40,y=H*.86+(i%3)*12;sil(x,y,1.5,CR[i%3])}
+sil(W*.5,H*.8,3.2,'#7a4a24');g.strokeStyle='#ffd166';g.lineWidth=5;g.beginPath();g.moveTo(W*.5+14,H*.8-60);g.lineTo(W*.5+26,H*.8-190);g.stroke();g.fillStyle='rgba(255,209,102,.3)';g.beginPath();g.arc(W*.5+26,H*.8-190,30+Math.sin(t*4)*5,0,7);g.fill()},
+marah(t){sky('#d98c5a','#f7d9a0');g.fillStyle='#fff2c4';g.beginPath();g.arc(W*.8,H*.3,50,0,7);g.fill();hill('#c99a5e',H*.58,18,.006,1);hill('#b98450',H*.7,12,.008,3);
+const k=Math.min(1,Math.max(0,(t-3)/3));g.fillStyle='rgb('+Math.round(107-65*k)+','+Math.round(79+87*k)+','+Math.round(42+159*k)+')';g.beginPath();g.ellipse(W*.5,H*.8,W*.2,H*.07,0,0,7);g.fill();
+if(t>2&&t<3){g.strokeStyle='#4a3020';g.lineWidth=5;const y=H*.2+(t-2)*H*.6;g.beginPath();g.moveTo(W*.5-14,y);g.lineTo(W*.5+14,y+10);g.stroke()}
+if(t>3){g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=2;for(let i=0;i<3;i++){g.beginPath();g.ellipse(W*.5,H*.8,((t-3)*60+i*40)%(W*.2),((t-3)*14+i*8)%(H*.07),0,0,7);g.stroke()}}
+for(let i=0;i<7;i++)sil(W*.18+i*W*.1,H*.92,1.6,CR[i%3]);
+g.strokeStyle='#5a3f26';g.lineWidth=8;g.beginPath();g.moveTo(W*.12,H*.78);g.quadraticCurveTo(W*.14,H*.5,W*.1,H*.34);g.stroke();g.strokeStyle='#3f8a3a';g.lineWidth=6;for(let i=0;i<6;i++){g.beginPath();g.moveTo(W*.1,H*.34);g.quadraticCurveTo(W*.1+Math.cos(i)*50,H*.28,W*.1+Math.cos(i)*90,H*.38+Math.sin(i)*20);g.stroke()}},
+manna(t){sky('#f2a65a','#fde8b2');g.fillStyle='#fff6d0';g.beginPath();g.arc(W*.5,H*.62-Math.min(t*8,60),60,0,7);g.fill();hill('#d9b078',H*.62,14,.007,2);hill('#cfa468',H*.74,10,.01,5);
+g.fillStyle='rgba(255,248,220,.9)';for(let i=0;i<80;i++){g.beginPath();g.arc(rnd(i)*W,(t*30*(.5+rnd(i))+rnd(i+3)*H)%(H*.95),2+rnd(i+7)*2,0,7);g.fill()}
+for(let i=0;i<9;i++){const x=W*(.06+.11*i),y=H*.9;sil(x,y,1.5,CR[i%3]);g.fillStyle='#b8860b';g.fillRect(x+8,y-18,9,12)}},
+sinai(t){const fl=Math.sin(t*1.7)>.96||Math.sin(t*5.3)>.985;sky(fl?'#aab4ff':'#0b0d1a','#2b2f55');
+g.fillStyle='#4b4a56';g.beginPath();g.moveTo(W*.2,H*.78);g.lineTo(W*.5,H*.18);g.lineTo(W*.8,H*.78);g.fill();g.fillStyle='#6a6978';g.beginPath();g.moveTo(W*.5,H*.18);g.lineTo(W*.8,H*.78);g.lineTo(W*.52,H*.78);g.fill();
+g.fillStyle='rgba(20,20,30,.82)';for(let i=0;i<9;i++){g.beginPath();g.ellipse(W*.5+Math.sin(t*.3+i)*W*.16,H*.2+i*H*.02,W*.14,H*.045,0,0,7);g.fill()}
+fire(W*.5,H*.26,t,2.4);if(fl){g.fillStyle='rgba(255,255,255,.55)';g.fillRect(0,0,W,H)}
+g.fillStyle='#8f7a55';g.fillRect(0,H*.78,W,H);for(let i=0;i<22;i++)sil(W*.06+i*W*.043,H*.9+(i%3)*10,1.2,CR[i%3])}};
+function cine(){const t=(performance.now()-cn.t0)/1000;SC[cn.s](t);const bh=H*.11;g.fillStyle='#000';g.fillRect(0,0,W,bh);g.fillRect(0,H-bh,W,bh);
+g.fillStyle='#e0b45c';g.font='bold '+Math.max(14,Math.min(26,W/42))+'px Georgia';g.textAlign='center';g.fillText(cn.cap||'',W/2,bh*.62);g.textAlign='left';
+const v=g.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,H*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+if(t<1){g.fillStyle='rgba(0,0,0,'+(1-t)+')';g.fillRect(0,0,W,H)}}
+const _draw=draw;draw=function(){$('hud').style.display=cn?'none':'';if(cn){cine();return}_draw();
+if(bt>0){bt--;g.globalAlpha=Math.min(1,bt/40);g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,H*.22,W,90);g.fillStyle='#d1495b';g.font='bold '+Math.min(44,W/16)+'px Georgia';g.textAlign='center';g.fillText('⚔ '+bn,W/2,H*.22+52);g.fillStyle='#f6ecd8';g.font='16px Georgia';g.fillText('BOSS BATTLE',W/2,H*.22+78);g.textAlign='left';g.globalAlpha=1}};
+/* --- story content --- */
+const S={
+rev:{is:'camp',ic:'December 25, 1776 · McConkey’s Ferry, Pennsylvania',i:[
+['N','Winter, 1776. The Declaration of Independence is only five months old, and the army meant to defend it is falling apart. Washington has lost New York, lost Fort Washington, and retreated across the whole of New Jersey.'],
+['N','Most of his soldiers’ enlistments end on December 31st. If nothing changes, the Continental Army will simply go home.'],
+['H','Tonight we cross the Delaware and strike the Hessians at Trenton. If we fail, there will be no army left to fail.']],
+q:[
+{pr:[['','General! I have eighteen cannon to get across a river full of ice. Colonel Glover says the boats can take them, but a cannon without dry powder is only a heavy ornament.'],['H','Henry, I watched you drag these guns three hundred miles from Ticonderoga. If anyone can ferry them tonight, it is you.'],['','Then give me dry powder. The Thompson farmhouse north of the road kept a few kegs out of the sleet.']],
+ es:'camp',ec:'Night · The ferry landing',ep:[['','Dry powder at last. I will aim every gun down King Street and Queen Street, the two roads out of Trenton. A Hessian who tries to form his ranks will find a cannon looking back at him.'],['H','Good. Surprise is our best weapon tonight. Keep the men quiet and the guns covered.']]},
+{pr:[['','General, I have been writing by drumhead and candlelight. The pamphlet is called The American Crisis. It begins: “These are the times that try men’s souls.”'],['H','Men do not fight on words alone, Mr. Paine.'],['','No, but they will not fight at all without them. Let me read it to the troops tonight, if the British scouts will let us.']],
+ ep:[['','Every regiment has heard it read aloud. I watched a man who meant to leave on the 31st put his hand back on his musket.'],['H','Then we cross with something better than a promise. We cross with a reason.']]},
+{pr:[['','General, my men are fishermen and sailors from Marblehead. We have crossed worse water in worse weather. But I will not lie to you: the ice is thick tonight.'],['H','How long will the crossing take?'],['','Nine hours, if the storm does not get worse. Clear the pickets on this bank so no one fires on the boats.']],
+ es:'cross',ec:'December 25–26, 1776 · The Delaware River',ep:[['N','Through sleet and driving snow, the Marblehead men poled and rowed boat after boat through the ice. Twenty-four hundred soldiers, their horses, and eighteen cannon crossed, and no one was lost in the river.'],['','General, the last gun is ashore. It is nearly four in the morning.'],['H','Then we are three hours behind. We march anyway. Nine miles to Trenton.']]},
+{pr:[['','I lived in Trenton as a loyalist cattle dealer. The Hessians trust me, because I let them think I am a Tory.'],['H','And Colonel Rall?'],['','Rall thinks the rebels are finished. He has built no earthworks. He believes you will not come. Clear the pickets on the road and I will tell you the rest.']],
+ ep:[['','The brigade has three regiments, and they will have celebrated Christmas hard. Strike at dawn, down both main streets, before they can form.'],['H','Then they will not know we are there until we are already in the town.']]},
+{ps:'trenton',pc:'December 26, 1776 · Dawn · Trenton, New Jersey',pr:[['','The sleet has turned to a blizzard, and it is in their faces, not ours. The men can barely keep their powder dry.'],['H','Keep the muskets under your coats. Bayonets, if you must.'],['N','At eight in the morning the first American guns opened on Trenton. Colonel Rall tried to rally his brigade in King Street.']],
+ es:'trenton',ec:'Trenton · The surrender',ep:[['N','Rall was mortally wounded while trying to counterattack. Within an hour nearly 900 Hessians had surrendered, and only a handful of Americans were wounded.'],['','General, you have done in an hour what this army has failed to do for months.'],['H','It was won by men who crossed a river in the dark. Remember that.']]},
+{pr:[['','Cornwallis has marched out of Princeton with thousands of regulars to retake Trenton. We hold the far bank of Assunpink Creek, and he cannot cross the bridge without paying for it.'],['H','And if he waits until morning?'],['','Then he finishes us at dawn. We cannot stay, and we cannot retreat across a frozen river. There is one road he will not expect.']],
+ es:'night',ec:'January 2, 1777 · Night · Assunpink Creek',ep:[['N','The British attacked the bridge three times at dusk and were driven back. Cornwallis decided to finish the job in the morning.'],['','Campfires lit along the whole line, General. Sentries walking the creek. The wheels of the guns are muffled in rags.'],['H','Then leave the fires burning and march. Quietly. By morning we should be behind him.']]},
+{pr:[['','General, we marched all night on frozen farm roads. The mud froze solid just before dawn, which is the only luck we have had.'],['H','Where is the enemy?'],['','Somewhere ahead on the Post Road. Their 17th Regiment is moving toward Trenton. Fetch the map and clear the pickets, or we walk into them blind.']],
+ ep:[['','I will take my brigade into the orchard on the right. If I have to, I will hold them there myself.'],['H','Hugh, be careful.'],['','There is no careful left, General. There is only the next hill.']]},
+{pr:[['','General Mercer is down, sir. The British charged with bayonets and our militia is breaking. I have the Philadelphia Associators, but we are short of cartridges.'],['H','Where can we get them?'],['','The farmhouse behind us. Bring them, and we will make a stand at the orchard fence.']],
+ ep:[['N','The line steadied. Then Washington himself rode forward between the two armies, within thirty yards of the British muskets.'],['','The General is in the line, sir! He has not even drawn a pistol!'],['H','Parade with me, my brave fellows! We will have them directly!']]},
+{pr:[['','The 17th Regiment is charging, sir. Their colonel, Mawhood, is leading from the front with his bayonets.'],['H','Then we answer him. Rally the militia and fire as one!']],
+ es:'princeton',ec:'January 3, 1777 · Morning · Princeton, New Jersey',ep:[['N','The British broke and fled. In ten days Washington had taken the war from the edge of collapse to two victories, and the army he had nearly lost in December was still alive.'],['N','General Mercer, wounded in the orchard, was carried to a nearby farmhouse. He died nine days later.'],['H','It is not the end of the war. But it is not the end of us, either.']]}]},
+exo:{is:'passover',ic:'Egypt · The night of the tenth plague',i:[
+['N','For generations the descendants of Jacob have lived in Egypt. They arrived as guests, and they are held as slaves, making bricks for a Pharaoh who does not remember Joseph.'],
+['N','Nine plagues have struck the land. Tonight the tenth will come. Moses has told every family to mark its doorposts and be ready to leave.'],
+['H','Eat in haste, with your sandals on and your staff in your hand. Tonight we are leaving.']],
+q:[
+{pr:[['','Moses, we have been told to eat the lamb standing up, with our cloaks tucked into our belts. Is it true? Do we really leave tonight?'],['H','The Lord has said it. When the sign is on the door, the destroyer will pass over.'],['','The families need unleavened bread, because there will be no time for dough to rise. Go to the Hebrew home and bring it.']],
+ es:'passover',ec:'Midnight · Goshen, Egypt',ep:[['N','At midnight a great cry went up across Egypt. Pharaoh called for Moses and Aaron in the night and told them to go, taking their flocks and herds with them.'],['','The children are asleep on their mothers’ shoulders, and the bread is on our backs. We are ready, Moses.'],['H','Then we march. Together, family by family, with the Lord before us.']]},
+{pr:[['','Brother, the taskmasters are still lashing the brickmakers in Goshen, as if nothing has happened. They do not believe it is over.'],['H','Nine plagues, and still they do not believe.'],['','Pharaoh’s heart has been hard every time. Clear them from the road so the families can gather. I will go back to the people.']],
+ ep:[['','It is done. The tenth plague has struck, and Pharaoh himself has told us to go. I never thought I would hear him say it.'],['H','He will change his mind before dawn. We must be across the border before then.']]},
+{pr:[['','Moses! Look behind us. Dust on the horizon, and the glint of bronze. Pharaoh has sent his chariots after us.'],['H','Where are the people?'],['','Pinned against the water, afraid, and angry. Some are saying it would have been better to stay slaves in Egypt than to die in the desert. Hold the raiders off.']],
+ es:'sea',ec:'The Red Sea · The night of the crossing',ep:[['N','Moses stretched out his hand over the sea, and a strong east wind drove the water back all night. The Israelites went into the sea on dry ground, with a wall of water on their right and on their left.'],['','They are walking, Moses! Mothers with babies, old men with staffs, flocks and herds, all on dry ground!'],['H','Do not look at the walls. Look at the person in front of you, and keep walking.']]},
+{pr:[['','Three days into the wilderness and we have found no water. Then at Marah we found a pool at last, and it is bitter. Nobody can drink it.'],['H','And the people?'],['','Complaining, Moses. They say you brought them out here to die. I have only come to ask what you will do.']],
+ es:'marah',ec:'Marah · Three days into the wilderness',ep:[['H','The Lord showed me a piece of wood. I will throw it into the water.'],['N','Moses threw the branch into the pool, and the water became sweet. There the Lord gave the people a statute and a rule, and tested them.'],['','Sweet! It is sweet! Drink, everyone, drink!']]},
+{pr:[['','The sea has closed behind us, Moses, but some of Pharaoh’s charioteers did not follow it. Their captain survived, and he is leading the last of them along the shore.'],['H','Then we turn and face him. We will not be hunted across the desert.']],
+ ep:[['N','When the people saw the great power the Lord had used against the Egyptians, they feared the Lord and believed in him and in his servant Moses.'],['H','Miriam, take the women and sing. They have earned it.']]},
+{pr:[['','Moses, it has been six weeks, and the food we carried out of Egypt is gone. The people remember the meat pots and the bread of Egypt. They say you are starving them.'],['H','Slavery fed them. Freedom has to teach them to trust.'],['','Then give them something to trust. Bring the jar from the Elim tent, and keep the raiders off this camp.']],
+ es:'manna',ec:'The Wilderness of Sin · Morning',ep:[['N','In the morning there was a layer of dew around the camp, and when it lifted there was a fine flaky substance on the ground. The people called it manna.'],['','Gather what each family needs for one day, no more. On the sixth day gather twice as much, because the seventh is a day of rest.'],['H','A people who learned in Egypt to take as much as they could carry must now learn to take only what they need.']]},
+{pr:[['','Moses, my son-in-law, I have watched you sit from morning to evening judging every quarrel in this camp. You will wear yourself out, and the people with you.'],['H','They come to me to learn God’s decrees. Who else can answer them?'],['','Many others, if you teach them. Get the charter from my tent, and guard the elders while they are chosen.']],
+ ep:[['','Choose capable men who fear God and hate dishonest gain. Make them rulers over thousands, hundreds, fifties and tens. Let them judge the small cases, and bring the great ones to you.'],['H','You are right, Jethro. A free people cannot depend on one man’s patience.']]},
+{pr:[['','The Amalekites have attacked our stragglers at Rephidim, Moses, the old and the weak at the rear. They did not even fear God.'],['H','Joshua, choose your men. Tomorrow I will stand on the hill with the staff of God in my hand.'],['','Then I will fight, and I will fight better knowing you are watching, as long as your hands are raised.']],
+ ep:[['N','As long as Moses held up his hands, Israel prevailed. When his arms grew weary, Aaron and Hur held them up, one on each side, until sunset.'],['','They are routed, Moses. The way to the mountain is open.'],['H','A people held up by one another cannot easily be defeated.']]},
+{pr:[['','Moses, the people are camped at the foot of the mountain. They have been told to wash their clothes and wait. Three days.'],['H','And the mountain?'],['','Smoke and thunder. Nobody has dared to touch it. The altar tent has the tablets, if you are ready to carry them down.']],
+ es:'sinai',ec:'Mount Sinai · The third month',ep:[['N','On the third day there was thunder and lightning, a thick cloud on the mountain, and a trumpet blast so loud that all the people trembled.'],['N','There Moses received the Ten Commandments, the heart of a covenant that would turn a crowd of freed slaves into a nation governed by law.'],['H','We were slaves in Egypt. Now we must learn what it means to be free, and to be just.']]}]}};
+const _start=start;start=function(k){_start(k);$('dlg').style.display='none';pz=0;dcb=0;const s=S[k];Q.forEach((q,j)=>Object.assign(q,s.q[j]||{}));story(null,s.is,s.ic,s.i,null)};
 </script>
 </body>
 </html>
